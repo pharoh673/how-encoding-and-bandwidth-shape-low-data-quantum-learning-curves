@@ -1,0 +1,117 @@
+{
+ "rule": "DECISIONS.md #37: 12 contrasts (QSVM-ZZ vs RBF-SVM, QKRR-ZZ vs RBF-KRR; widened grid; 6 non-Ad-hoc panels); A if median paired AULC difference >= -0.01 in >= 10/12, B if < -0.01 in >= 10/12",
+ "n_contrasts": 12,
+ "n_within_0.01_or_better": 4,
+ "n_below_minus_0.01": 8,
+ "branch": "mixed",
+ "contrasts": [
+  {
+   "dataset": "hidden_manifold",
+   "d": 4,
+   "model_a": "QSVM-ZZ",
+   "model_b": "RBF-SVM",
+   "median_diff": -0.0014949285714287441,
+   "ci_lo": -0.006477000000000177,
+   "ci_hi": -0.0010602857142856248
+  },
+  {
+   "dataset": "hidden_manifold",
+   "d": 4,
+   "model_a": "QKRR-ZZ",
+   "model_b": "RBF-KRR",
+   "median_diff": -0.004870428571428609,
+   "ci_lo": -0.0160419285714285,
+   "ci_hi": -0.0010646428571428057
+  },
+  {
+   "dataset": "hidden_manifold",
+   "d": 8,
+   "model_a": "QSVM-ZZ",
+   "model_b": "RBF-SVM",
+   "median_diff": -0.025912642857142898,
+   "ci_lo": -0.0331850714285713,
+   "ci_hi": -0.016608499999999804
+  },
+  {
+   "dataset": "hidden_manifold",
+   "d": 8,
+   "model_a": "QKRR-ZZ",
+   "model_b": "RBF-KRR",
+   "median_diff": -0.020609357142857387,
+   "ci_lo": -0.028832499999999928,
+   "ci_hi": -0.014570000000000194
+  },
+  {
+   "dataset": "two_curves",
+   "d": 4,
+   "model_a": "QSVM-ZZ",
+   "model_b": "RBF-SVM",
+   "median_diff": -0.016366214285714387,
+   "ci_lo": -0.031211428571428446,
+   "ci_hi": -0.004184857142857212
+  },
+  {
+   "dataset": "two_curves",
+   "d": 4,
+   "model_a": "QKRR-ZZ",
+   "model_b": "RBF-KRR",
+   "median_diff": -0.019851071428571454,
+   "ci_lo": -0.03081200000000006,
+   "ci_hi": -0.008929142857142747
+  },
+  {
+   "dataset": "two_curves",
+   "d": 8,
+   "model_a": "QSVM-ZZ",
+   "model_b": "RBF-SVM",
+   "median_diff": -0.005058428571428575,
+   "ci_lo": -0.010958285714285698,
+   "ci_hi": 0.006209785714285765
+  },
+  {
+   "dataset": "two_curves",
+   "d": 8,
+   "model_a": "QKRR-ZZ",
+   "model_b": "RBF-KRR",
+   "median_diff": -0.008263785714285654,
+   "ci_lo": -0.016275928571428455,
+   "ci_hi": 0.005810857142857007
+  },
+  {
+   "dataset": "magic",
+   "d": 4,
+   "model_a": "QSVM-ZZ",
+   "model_b": "RBF-SVM",
+   "median_diff": -0.015518452803299887,
+   "ci_lo": -0.021829027092706066,
+   "ci_hi": -0.009710760352928949
+  },
+  {
+   "dataset": "magic",
+   "d": 4,
+   "model_a": "QKRR-ZZ",
+   "model_b": "RBF-KRR",
+   "median_diff": -0.018570233465707298,
+   "ci_lo": -0.029476713635725127,
+   "ci_hi": -0.010576184330218896
+  },
+  {
+   "dataset": "magic",
+   "d": 8,
+   "model_a": "QSVM-ZZ",
+   "model_b": "RBF-SVM",
+   "median_diff": -0.0288087152082116,
+   "ci_lo": -0.037797173514813154,
+   "ci_hi": -0.01991348667782955
+  },
+  {
+   "dataset": "magic",
+   "d": 8,
+   "model_a": "QKRR-ZZ",
+   "model_b": "RBF-KRR",
+   "median_diff": -0.024806063517262333,
+   "ci_lo": -0.03853417626385691,
+   "ci_hi": -0.015835627043999212
+  }
+ ]
+}

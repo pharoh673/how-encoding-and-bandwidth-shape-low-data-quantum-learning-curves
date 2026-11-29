@@ -1,0 +1,19 @@
+# Python 3.12. These are the direct dependencies of the paper workflow.
+-r requirements-replay.txt
+
+# Official CPU wheels. CUDA users may install the matched backend separately.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.10.0+cpu ; sys_platform == "win32" or sys_platform == "linux"
+torch==2.10.0 ; sys_platform == "darwin"
+
+scikit-learn==1.8.0
+pennylane==0.43.2
+pennylane-lightning==0.43.0
+autoray==0.8.0
+autograd==1.8.0
+diastatic-malt==2.15.2
+gast==0.7.0
+filelock==4.3.2
+joblib==1.5.3
+threadpoolctl==3.6.0
+pytest==9.1.1

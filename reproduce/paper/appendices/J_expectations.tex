@@ -1,0 +1,155 @@
+% appendices/J_expectations.tex -- Appendix J, every registered expectation in full
+% (handoff Part C.6 App. J, tables/table3_expectations.csv). The list between the markers is written by
+% tools/make_tables.py from the same entries as Table 3, so the two cannot disagree.
+\section{Every registered expectation}\label{app:expectations}
+
+This appendix lists every expectation registered before its runs in the recorded repository sequence, with its decision rule, outcome and key
+numbers: the preregistered hypotheses H1--H4 and the amendment of the main experiment, and the two sets of
+registered follow-ups, including the run-time fallback that was not needed. A post hoc rule from the internal
+review closes the list. Status labels
+are those of Section~\ref{ext-sec:stats}; codes in parentheses name the entries of the decision log.
+
+% <<TABLE:I>>
+\subsection*{Preregistered (main experiment)}
+\noindent\textbf{H1a} (preregistered; Sec.~\ref{ext-sec:rq3}). \emph{Expectation:} QSVMs at least as sample-efficient as VQCs, $N\le64$. % DES.h1_max_N
+\emph{Rule:} Partial AULC over $N=8$--$64$; the 32 contrasts of \m{QSVM-ZZ} and \m{QSVM-Angle} against \m{VQC-L1} and \m{VQC-L4} in the 8 panels, Wilcoxon tests with Holm's correction over the 32; supported if no VQC is significantly better and the median paired difference QSVM $-$ VQC is at least zero in at least 24 of the 32. % DES.N.min DES.h1_max_N DES.H1.contrasts DES.panels.all DES.H1.contrasts DES.H1a.min_contrasts DES.H1.contrasts
+\emph{Outcome:} Not supported; all significant VQC wins are against \m{QSVM-ZZ}.
+\emph{Key numbers:} A VQC is significantly better in 10 of 32 contrasts, 10 against \m{QSVM-ZZ} and 0 against \m{QSVM-Angle}; QSVM $-$ VQC is at least zero in 16 of 32. % T1.H1.vqc_sig_better DES.H1.contrasts T1.H1.vqc_better.QSVM-ZZ T1.H1.vqc_better.QSVM-Angle T1.H1.median_nonneg DES.H1.contrasts
+\par\smallskip
+\noindent\textbf{H1b} (preregistered; Sec.~\ref{ext-sec:rq3}). \emph{Expectation:} QSVMs vary less across seeds, $N\le64$. % DES.h1_max_N
+\emph{Rule:} The interquartile range over seeds of the test AUC, averaged over $N\le64$, is lower for the QSVM than for the VQC in at least 24 of the 32 contrasts. % DES.h1_max_N DES.H1b.min_contrasts DES.H1.contrasts
+\emph{Outcome:} Not supported.
+\emph{Key numbers:} Lower for the QSVM in 15 of 32 (\m{QSVM-ZZ} 4, \m{QSVM-Angle} 11). % T1.H1.lower_iqr DES.H1.contrasts T1.H1.lower_iqr.QSVM-ZZ T1.H1.lower_iqr.QSVM-Angle
+\par\smallskip
+\noindent\textbf{H1c} (preregistered; Sec.~\ref{app:curves}). \emph{Expectation:} a re-uploading VQC may overtake the QSVM at larger $N$.
+\emph{Rule:} No decision rule; $N^\ast$ is the smallest $N$ from which the median test-AUC difference VQC $-$ QSVM stays above zero.
+\emph{Outcome:} Descriptive, no decision rule.
+\emph{Key numbers:} $N^\ast=8$ in 9 contrasts against \m{QSVM-ZZ}; \m{VQC-L4} ahead of \m{QSVM-Angle} from $N^\ast=128$ in 4 panels; \m{VQC-L1} never overtakes \m{QSVM-Angle} on a panel without quantum structure. % DES.N.min T1.H1c.zz_N8 DES.N.grid.128 T1.H1c.angle_l4_N128_panels
+\par\smallskip
+\noindent\textbf{H2a} (preregistered; Sec.~\ref{ext-sec:spectrum}, App.~\ref{app:spectral}). \emph{Expectation:} eigenlearning theory predicts the kernel-ridge test error, $R^2\ge0.90$. % DES.H2a.R2_threshold
+\emph{Rule:} Prediction $R^2$ on log seed-mean test MSE using the unrefitted primary eigenlearning prediction, pooled over panels, kernels, bandwidths and $N$, is at least 0.90. % DES.H2a.R2_threshold
+\emph{Outcome:} Supported; weakest on MAGIC.
+\emph{Key numbers:} $R^2=0.966$ over 576 points (0.926 with the uncorrected prediction); MAGIC 0.559; \m{QKRR-ZZ} 0.878. % T1.H2a.R2.all.all T1.H2a.npoints T1.H2a.R2raw.all.all T1.H2a.R2.dataset.magic T1.H2a.R2.kernel.QKRR-ZZ
+\par\smallskip
+\noindent\textbf{H2b} (preregistered; Sec.~\ref{ext-sec:rq2}, App.~\ref{app:lightcone}). \emph{Expectation:} depth helps the VQC most on Two Curves.
+\emph{Rule:} At both $d$ the median per-seed AULC gain \m{VQC-L4} $-$ \m{VQC-L1} is largest on Two Curves, and the 95\,\% CI of (gain on Two Curves $-$ gain on $X$) lies above zero for each other dataset $X$ (at $d=8$ over $N\le512$). % DES.ci_level DES.qubits.d8 DES.amend1.max_N
+\emph{Outcome:} Supported. The separate readout comparison on Two Curves at $d=4$ does not decompose this contrast into causal components. % DES.qubits.d4
+\emph{Key numbers:} Gain $+0.204$ $[+0.186, +0.221]$ at $d=4$ and $+0.135$ $[+0.129, +0.168]$ at $d=8$; smallest difference to another dataset $+0.125$ $[+0.119, +0.159]$; at $d=4$, $+0.090$ $[+0.085, +0.111]$ is the paired difference for \m{VQC-L1-AllZ} minus \m{VQC-L1}. % T1.H2b.gain.TC-4 DES.qubits.d4 T1.H2b.gain.TC-8 DES.qubits.d8 T1.H2b.tc_minus.HM-8 DES.qubits.d4 R6.VQC-L1-AllZ-VQC-L1
+\par\smallskip
+\noindent\textbf{H3} (preregistered; Sec.~\ref{ext-sec:rq3}). \emph{Expectation:} quantum models beat the best classical model only on Ad-hoc ZZ.
+\emph{Rule:} In each panel the classical comparator is selected retrospectively by highest median test AULC, using the preregistered rule; each quantum model is compared with it on per-seed AULC (Wilcoxon and Holm over all these contrasts, treating the selected identity as fixed; tie denotes no Holm-significant difference detected); supported if a quantum model wins on Ad-hoc ZZ at both $d$ and none wins on Hidden Manifold, Two Curves or MAGIC.
+\emph{Outcome:} Supported; a positive control, not an advantage on ordinary data.
+\emph{Key numbers:} 4 wins, all by the ZZ kernels on Ad-hoc ZZ (\m{QSVM-ZZ} $+0.358$ $[+0.334, +0.369]$ at $d=4$, $+0.038$ $[+0.029, +0.043]$ at $d=8$); off Ad-hoc ZZ 0 wins, 26 losses and 10 ties. % T1.H3.count.win T1.H3.ADHOC-4.QSVM-ZZ DES.qubits.d4 T1.H3.ADHOC-8.QSVM-ZZ DES.qubits.d8 T1.H3.count_offadhoc.win T1.H3.count_offadhoc.loss T1.H3.count_offadhoc.tie
+\par\smallskip
+\noindent\textbf{H4a} (preregistered; Sec.~\ref{app:spectral}). \emph{Expectation:} all models fit random labels at $N=16$. % DES.random_label_N.16
+\emph{Rule:} At $N=16$ the median random-label training accuracy at the zero threshold is at least 0.90 for every model in every panel. % DES.random_label_N.16 DES.H4a.acc_threshold
+\emph{Outcome:} Not supported. Neither \m{LogReg} nor \m{VQC-L1} met the rule in any tested panel.
+\emph{Key numbers:} 57 model--panel cells meet it (64.8\,\%); \m{LogReg} and \m{VQC-L1} in 0 and 0 panels; random-label test AUC 0.419--0.558. % T1.H4a.cells_met T1.H4a.fraction T1.H4a.panels_fit.LogReg T1.H4a.panels_fit.VQC-L1 T1.H4a.test_auc_min T1.H4a.test_auc_max
+\par\smallskip
+\noindent\textbf{H4b} (preregistered; Sec.~\ref{app:spectral}). \emph{Expectation:} the gap tracks $\sqrt{s_K/N}$ better than $\sqrt{T/N}$.
+\emph{Rule:} Over all true-label runs of the six kernel models, the Spearman correlation of the generalisation gap with $\sqrt{s_K/N}$ exceeds that with $\sqrt{T/N}$, and the 95\,\% seed-cluster bootstrap CI of the difference excludes zero. % DES.ci_level
+\emph{Outcome:} Not supported; opposite sign.
+\emph{Key numbers:} $\rho=-0.157$ with $\sqrt{s_K/N}$ and $+0.448$ with $\sqrt{T/N}$; difference $-0.605$ $[-0.636, -0.571]$. % T1.H4b.rho_sK.all T1.H4b.rho_T.all T1.H4b.diff.all
+\par\smallskip
+\noindent\textbf{Amendment~1} (preregistered; Sec.~\ref{sec:prereg}). \emph{Expectation:} capping the VQCs at $d=8$ to $N\le512$ changes no verdict. % ref:1 DES.qubits.d8 DES.amend1.max_N
+\emph{Rule:} Pre-specified sensitivity analysis: every model and panel truncated at $N\le512$ and the preregistered rules applied again. % DES.amend1.max_N
+\emph{Outcome:} Met.
+\emph{Key numbers:} All 7 verdicts unchanged. % T1.sens.unchanged
+\par\smallskip
+\subsection*{Registered follow-ups, first set}
+\noindent\textbf{Widened grid (M1)} (registered follow-up; Sec.~\ref{ext-sec:why}, App.~\ref{app:bandwidth}). \emph{Expectation:} does a wider bandwidth grid close the ZZ shortfall to RBF?
+\emph{Rule:} On the widened grid, the 12 contrasts \m{QSVM-ZZ} $-$ \m{RBF-SVM} and \m{QKRR-ZZ} $-$ \m{RBF-KRR} in the 6 panels without quantum structure (median paired AULC difference): ``collapse'' if at or above $-0.01$ in at least 10 of them, ``misaligned'' if below in at least 10, otherwise ``mixed''. % DES.M1.branch.contrasts DES.panels.ordinary DES.M1.branch.threshold DES.M1.branch.min_contrasts DES.M1.branch.min_contrasts
+\emph{Outcome:} Mixed; widening recovers part of the shortfall.
+\emph{Key numbers:} 4 of 12 at or above $-0.01$; widening raises the ZZ kernels by $+0.022$ to $+0.106$ AULC on these panels. % M1.branch.n_within DES.M1.branch.contrasts DES.M1.branch.threshold M1.zz_gain_from_widening.TC-4.QSVM-ZZ[widened]-QSVM-ZZ[preregistered] M1.zz_gain_from_widening.HM-8.QKRR-ZZ[widened]-QKRR-ZZ[preregistered]
+\par\smallskip
+\noindent\textbf{Spectral test (M2)} (registered follow-up; App.~\ref{app:spectral}). \emph{Expectation:} is the under-prediction on MAGIC (H2a) an eigen-sample artefact?
+\emph{Rule:} Eigenlearning on MAGIC is recomputed with larger eigen-samples and, as a diagnostic, with the test set as eigen-sample; the under-prediction is an eigen-sample artefact if the median signed relative error moves at least halfway to zero with the largest eigen-sample or with the test set.
+\emph{Outcome:} No.
+\emph{Key numbers:} Median signed relative error $-0.097$ with the original eigen-sample, $-0.083$ with the largest and $-0.094$ with the test set. % M2.magic.tier1_M2000.pred_raw.relerr M2.magic.M8000.pred_raw.relerr M2.magic.test_set_M5000.pred_raw.relerr
+\par\smallskip
+\noindent\textbf{Scaling with $d$ (M3)} (registered follow-up; Sec.~\ref{sec:why_qubits}). \emph{Expectation:} ZZ kernel variance and VQC gradients decay exponentially with $d$, the angle kernel at small $\gamma$ not.
+\emph{Rule:} Expected, no decision rule; log variance fitted against $d$ for $d\ge4$ in a training-free sweep up to $d=12$. % DES.M3.fit_dmin DES.M3.d_max
+\emph{Outcome:} As expected.
+\emph{Key numbers:} ZZ off-diagonal variance $\times$0.29--0.60 per qubit at the three largest bandwidths; \m{VQC-L4} gradient variance $\times$0.50 and $\times$0.51; angle kernel at the smallest bandwidth on Ad-hoc ZZ $\times$1.15. % M3.zz.var_factor.min M3.zz.var_factor.max M3.vqc.gradvar_factor.L4.g0.25 M3.vqc.gradvar_factor.L4.g1 M3.fit.kernel_offdiag_var.L.g0.03125.angle.adhoc_zz
+\par\smallskip
+\noindent\textbf{Error peak P1 (M4)} (registered follow-up; App.~\ref{app:dd}). \emph{Expectation:} the QKRR-ZZ test error is largest at $N=4^d$ on the sampled grid, with a separate oracle criterion. % formula:4
+\emph{Rule:} At the fixed regulariser $\alpha=0.01$, the mean test error of \m{QKRR-ZZ} at its two larger bandwidths is largest at exactly $N=4^d$; on Ad-hoc ZZ at the generating bandwidth (the oracle kernel) the no-interior-peak criterion is evaluated as a maximum at the smallest sampled $N$. % DES.h2_alpha formula:4
+\emph{Outcome:} Met in all but two cells.
+\emph{Key numbers:} 19 of 21 non-oracle cells meet the location prediction and 3 of 3 oracle cells meet the % M4.P1.nonoracle.met M4.P1.nonoracle.cells M4.P1.oracle.met M4.P1.oracle.cells
+boundary criterion, giving 22 of 24 under the composite rule (Table~\ref{tab:dd}). % M4.P1.met M4.P1.cells
+\par\smallskip
+\noindent\textbf{Error peak P2 (M4)} (registered follow-up; App.~\ref{app:dd}). \emph{Expectation:} the sampled error maximum of \m{QKRR-Angle} lies at $N\le3^d$. % formula:3
+\emph{Rule:} The mean test error of \m{QKRR-Angle} is largest at $N\le3^d$. % formula:3
+\emph{Outcome:} Met.
+\emph{Key numbers:} 36 of 36 cells. % M4.P2.met M4.P2.cells
+\par\smallskip
+\noindent\textbf{Error peak P3 (M4)} (registered follow-up; App.~\ref{app:dd}). \emph{Expectation:} the sampled error maximum of \m{RBF-KRR} lies elsewhere than $N=4^d$. % formula:4
+\emph{Rule:} \m{RBF-KRR}, which has no finite feature-space rank bound, has its sampled maximum elsewhere than $N=4^d$. % formula:4
+\emph{Outcome:} Met.
+\emph{Key numbers:} 36 of 36 cells. % M4.P3.met M4.P3.cells
+\par\smallskip
+\noindent\textbf{Phase features (O1)} (registered follow-up; Sec.~\ref{ext-sec:rq3}, Sec.~\ref{ext-sec:why}). \emph{Expectation:} do classical models on the ZZ phase features reproduce the Ad-hoc ZZ lead?
+\emph{Rule:} The classical models, with their preregistered grids, on the single and pairwise phases of the ZZ map at the generating scale or on their sines and cosines: the lead is reproducible by classical feature engineering if any of them comes within 0.01 AULC of a ZZ kernel at $d=4$; it needs the circuit if all stay at least 0.05 below at both $d$; otherwise ``in between''. % DES.O1.within DES.qubits.d4 DES.O1.below
+\emph{Outcome:} In between: no at $d=4$; at $d=8$ the ZZ kernels are themselves near chance. % DES.qubits.d4 DES.qubits.d8
+\emph{Key numbers:} Best classical AULC 0.514 at $d=4$, 0.35--0.37 below the ZZ kernels; 0.502 at $d=8$, 0.03--0.04 below. % O1.d4.best_classical_aulc DES.qubits.d4 O1.d4.gap_min O1.d4.gap_max O1.d8.best_classical_aulc DES.qubits.d8 O1.d8.gap_min O1.d8.gap_max
+\par\smallskip
+\noindent\textbf{Equivalence (TOST; M5)} (registered follow-up; Sec.~\ref{app:bandwidth}, Sec.~\ref{ext-sec:rq3}). \emph{Expectation:} angle kernels equivalent to RBF and to \m{VQC-L4} within 0.01 AULC. % DES.tost_margin
+\emph{Rule:} Shifted signed-rank TOST at margin 0.01 on paired seed-level AULC differences, Holm within each family of 16 (angle kernels against RBF; angle kernels against \m{VQC-L4}), equivalence at adjusted $p_{\rm TOST}<0.05$. % DES.tost_margin DES.M5.family.angle_vs_rbf DES.alpha_level
+\emph{Outcome:} Reported as counts: 14 of 16 and 11 of 16. % M5.angle_vs_rbf.count0.01 DES.M5.family.angle_vs_rbf M5.angle_vs_vqc.count0.01 DES.M5.family.angle_vs_vqc
+\emph{Key numbers:} At the margins 0.005 and 0.02 (post hoc), 7 and 14 against RBF, 0 and 16 against \m{VQC-L4}. % DES.tost.margin_low DES.tost.margin_high M5.angle_vs_rbf.count0.005 M5.angle_vs_rbf.count0.02 M5.angle_vs_vqc.count0.005 M5.angle_vs_vqc.count0.02
+\par\smallskip
+\subsection*{Registered follow-ups, second set}
+\noindent\textbf{ZZ-encoded VQC (R2)} (registered follow-up; Sec.~\ref{app:bandwidth}). \emph{Expectation:} does the training family matter under the ZZ encoding?
+\emph{Rule:} Per panel, the median paired AULC difference \m{VQC-ZZ-L4} $-$ \m{QSVM-ZZ} with its 95\,\% CI (at $d=8$ over $N\le512$); (a) at least 0.02 in favour of the VQC with the CI above zero in 2 or more of the 4 panels at $d=4$, or on Ad-hoc ZZ at $d=8$; (b) within $\pm$0.02 in at least 3 of the 4 panels at $d=4$ and on Ad-hoc ZZ at $d=8$; (c) otherwise mixed; (a) takes precedence. % DES.ci_level DES.qubits.d8 DES.amend1.max_N DES.R2.band DES.R2.a.min_panels DES.R2.panels_d4 DES.qubits.d4 DES.qubits.d8 DES.R2.band DES.R2.min_panels_d4 DES.R2.panels_d4 DES.qubits.d4 DES.qubits.d8
+The R2 rule was registered when the working title used the phrase ``the encoding, not the model family'', and the title was later changed to reflect the evidence.
+\emph{Outcome:} Branch (b) met. The kernel is ahead in all 5 panels. % R2.rule.kernel_ahead
+The branch is an AULC-window statement: QSVM-ZZ is strictly higher at every informative $d=8$ Ad-hoc ZZ size, while VQC-ZZ-L4 remains at chance. % DES.qubits.d8
+\emph{Key numbers:} Hidden Manifold $-0.019$ $[-0.030, -0.013]$, Two Curves $-0.006$ $[-0.022, -0.002]$, MAGIC $-0.015$ $[-0.023, -0.009]$ and Ad-hoc ZZ $-0.086$ $[-0.093, -0.079]$ at $d=4$, Ad-hoc ZZ $-0.019$ $[-0.025, -0.011]$ at $d=8$; within the band in 3 of the 4 panels at $d=4$; condition (a) in 0 panels. % R2.reg.HM-4 R2.reg.TC-4 R2.reg.MAGIC-4 R2.reg.ADHOC-4 DES.qubits.d4 R2.reg.ADHOC-8 DES.qubits.d8 R2.rule.within002_d4 DES.R2.panels_d4 DES.qubits.d4 R2.rule.vqc_up
+\par\smallskip
+\noindent\textbf{Run-time fallback (R2)} (registered follow-up). \emph{Expectation:} cap \m{VQC-ZZ-L4} on Ad-hoc ZZ at $d=8$ to $N\le256$ if too slow. % DES.qubits.d8 DES.R2.fallback_maxN
+\emph{Rule:} Apply the cap if the pilot projects more than 13~h for the registered runs. % DES.R2.threshold_h
+\emph{Outcome:} Not applied.
+\emph{Key numbers:} Projection 5.4~h; the runs went to $N=512$ as registered. % DES.R2.projection_h DES.amend1.max_N
+\par\smallskip
+\noindent\textbf{Finite shots P3a (R3)} (registered follow-up; Sec.~\ref{ext-sec:robust}, App.~\ref{app:shots}). \emph{Expectation:} angle kernels lose less than 0.01 AULC at $S=1{,}000$. % DES.R3.P3a.threshold DES.R3.S1000
+\emph{Rule:} At $S=1{,}000$ the median paired AULC loss (exact $-$ $S$ shots) of \m{QSVM-Angle} and \m{QKRR-Angle} is below 0.01 in each of the 16 kernel--panel cells. % DES.R3.S1000 DES.R3.P3a.threshold DES.R3.P3a.cells
+\emph{Outcome:} Not met.
+\emph{Key numbers:} 8 of 16: \m{QSVM-Angle} in 6 of 8 panels (losses $+0.023$ $[+0.019, +0.028]$ on Two Curves and $+0.020$ $[+0.016, +0.024]$ on MAGIC at $d=4$), \m{QKRR-Angle} in 2 of 8, with losses up to 0.127. % R3.P3a.met DES.R3.P3a.cells R3.P3a.met.QSVM-Angle DES.panels.all R3.loss.S1000.TC-4.QSVM-Angle R3.loss.S1000.MAGIC-4.QSVM-Angle DES.qubits.d4 R3.P3a.met.QKRR-Angle DES.panels.all R3.lossmax.S1000.QKRR-Angle
+\par\smallskip
+\noindent\textbf{Finite shots P3b (R3)} (registered follow-up; Sec.~\ref{ext-sec:robust}, App.~\ref{app:shots}). \emph{Expectation:} ZZ kernels at $d=8$ fall to chance at $S\le1{,}000$. % DES.qubits.d8 DES.R3.S1000
+\emph{Rule:} The median AULC of \m{QSVM-ZZ} and \m{QKRR-ZZ} is at most 0.55 in each panel at $d=8$, at $S=100$ and $S=1{,}000$ (16 cells). % DES.R3.P3b.threshold DES.qubits.d8 DES.R3.S100 DES.R3.S1000 DES.R3.P3b.cells
+\emph{Outcome:} Not met; only on Ad-hoc ZZ, where they were near chance already.
+\emph{Key numbers:} 4 of 16, all on Ad-hoc ZZ, where the exact AULC is at most 0.54; 0.61--0.86 on the other panels. % R3.P3b.met DES.R3.P3b.cells R3.adhoc8.exact_aulc.max R3.P3b.ord.min R3.P3b.ord.max
+\par\smallskip
+\noindent\textbf{Width-matched grid (R4)} (registered follow-up; Sec.~\ref{ext-sec:robust}, Sec.~\ref{ext-sec:why}). \emph{Expectation:} the branch rule of the widened grid, on a grid matched by kernel width.
+\emph{Rule:} The rule of the widened grid on the width-matched grid (12 contrasts, threshold $-0.01$, at least 10 of them for a branch); if the branch is not ``collapse'', the stretched-Gaussian account of the remaining ZZ gap is reported as weakened. % DES.R4.branch.contrasts DES.R4.branch.threshold DES.R4.branch.min_contrasts
+\emph{Outcome:} Mixed; the stretched-Gaussian account is weakened.
+\emph{Key numbers:} 6 of 12 at or above $-0.01$; ZZ below RBF by 0.002--0.019 AULC (median 0.011). % R4.branch.n_ge DES.R4.branch.contrasts DES.R4.branch.threshold R4.resid.min R4.resid.max R4.resid.median
+\par\smallskip
+\noindent\textbf{Width-matched TOST (R4)} (registered follow-up; Sec.~\ref{ext-sec:robust}). \emph{Expectation:} angle kernels equivalent to RBF; registered question: Two Curves at $d=4$. % DES.qubits.d4
+\emph{Rule:} TOST at 0.01 of the angle kernels against RBF on the width-matched grid, Holm within the 16; if the angle kernels stay at least 0.01 AULC below RBF on Two Curves at $d=4$, the grid-edge explanation of that exception is deleted. % DES.tost_margin DES.R4.family DES.tost_margin DES.qubits.d4
+\emph{Outcome:} Equivalent except Two Curves at $d=4$; the grid-edge explanation is dropped. % DES.qubits.d4
+\emph{Key numbers:} 14 of 16 (13 and 16 at the margins 0.005 and 0.02, post hoc); Two Curves at $d=4$: \m{QSVM-Angle} $-0.015$ $[-0.017, -0.012]$, \m{QKRR-Angle} $-0.014$ $[-0.016, -0.010]$ (90\,\% CIs). % R4.tost.count0.01 DES.R4.family R4.tost.count0.005 R4.tost.count0.02 DES.tost.margin_low DES.tost.margin_high DES.qubits.d4 R4.tost.TC-4.QSVM-Angle R4.tost.TC-4.QKRR-Angle DES.tost.ci_level
+\par\smallskip
+\noindent\textbf{New instances, TOST (R5)} (registered follow-up; Sec.~\ref{ext-sec:robust}, App.~\ref{app:instances}). \emph{Expectation:} the angle--RBF equivalence carries over to new generator instances.
+\emph{Rule:} For each instance, TOST at 0.01 of the angle--RBF pairs on Hidden Manifold and Two Curves at both $d$, Holm within the 8; if a pair does not meet the criterion on a new instance, the generality sentence is qualified. % DES.tost_margin DES.R5.tost.family
+\emph{Outcome:} Mixed. Equivalence was not established on Two Curves at $d=4$ on any instance, or on Hidden Manifold at $d=4$ on instance 2. % DES.qubits.d4 DES.qubits.d4 DES.R5.k2
+\emph{Key numbers:} 6, 6 and 4 of 8 on the original instance and on instances 1 and 2. % R5.tost.count.k0.0.01 R5.tost.count.k1.0.01 R5.tost.count.k2.0.01 DES.R5.tost.family DES.R5.k1 DES.R5.k2
+\par\smallskip
+\noindent\textbf{New instances, wins (R5)} (registered follow-up; Sec.~\ref{ext-sec:robust}, App.~\ref{app:instances}). \emph{Expectation:} no ZZ kernel beats the best classical model on a new instance.
+\emph{Rule:} Each quantum kernel against the panel's test-selected classical model (H3 rule), with Wilcoxon and Holm over the 16 contrasts of an instance, treating the chosen identity as fixed. A recorded ZZ win qualifies the generality sentence. % DES.R5.vsbest.family
+\emph{Outcome:} The historical rule records two ZZ wins on one instance; qualification applied.
+\emph{Key numbers:} 41 losses, 5 ties (no Holm-significant difference detected) and 2 wins of 48; the wins, on Two Curves at $d=4$, instance 2: \m{QSVM-ZZ} $+0.019$ $[+0.004, +0.025]$, \m{QKRR-ZZ} $+0.025$ $[+0.002, +0.031]$. % R5.vsbest.count.loss R5.vsbest.count.tie R5.vsbest.count.win R5.vsbest.n DES.qubits.d4 DES.R5.k2 R5.vsbest.k2.TC-4.QSVM-ZZ R5.vsbest.k2.TC-4.QKRR-ZZ
+\par\smallskip
+\noindent\textbf{Read-out on all qubits (R6)} (registered follow-up; Sec.~\ref{ext-sec:rq2}, App.~\ref{app:lightcone}). \emph{Expectation:} \m{VQC-L4} stays ahead of \m{VQC-L1-AllZ}.
+\emph{Rule:} Expected, no decision rule: on Two Curves at $d=4$, \m{VQC-L4} $-$ \m{VQC-L1-AllZ} has its CI above zero. % DES.qubits.d4
+\emph{Outcome:} As expected.
+\emph{Key numbers:} \m{VQC-L4} $-$ \m{VQC-L1-AllZ} $+0.101$ $[+0.090, +0.107]$; \m{VQC-L1-AllZ} $-$ \m{VQC-L1} $+0.090$ $[+0.085, +0.111]$. % R6.VQC-L4-VQC-L1-AllZ R6.VQC-L1-AllZ-VQC-L1
+\par\smallskip
+\subsection*{Post hoc}
+\noindent\textbf{Class balance (A1)} (post hoc; App.~\ref{app:spectral}). \emph{Expectation:} is the class-balance result on MAGIC stable over subsamples?
+\emph{Rule:} Over 5 balanced subsamples of MAGIC (balanced eigen-sample and balanced test subset), the result counts as an illustration only if the spread of the median signed relative error over the subsamples exceeds the bound stated with the verdict. % DES.A1.subsamples
+\emph{Outcome:} Illustration only.
+\emph{Key numbers:} Relative error $-0.049$ to $-0.024$, spread 0.025; $R^2$ 0.78--0.84; verdict ``illustration only (spread $>$ 0.02)''. % A1.like.rel_min A1.like.rel_max A1.like.rel_spread A1.like.R2_min A1.like.R2_max A1.verdict
+\par\smallskip
+% <<END TABLE:I>>

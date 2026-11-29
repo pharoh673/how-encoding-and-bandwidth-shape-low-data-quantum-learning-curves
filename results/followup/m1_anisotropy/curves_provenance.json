@@ -1,0 +1,26 @@
+{
+ "followup_config": "configs/followup.yaml",
+ "followup_config_sha256": "fec6456680e115823a16e2d0335f36ff1631768ad8ba5f0393961460e194a995",
+ "git_commit": "cab97ece7e160c49757fbb19324ceb8fb553ecc6",
+ "package_versions": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v153-x86_64-with-glibc2.39",
+  "jax_hidden_from_pennylane": true,
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "scikit-learn": "1.8.0",
+  "pandas": "2.3.3",
+  "pyarrow": "26.0.0",
+  "joblib": "1.5.3",
+  "torch": "2.10.0",
+  "pennylane": "0.43.2",
+  "pennylane_lightning": "0.43.0",
+  "matplotlib": "3.10.8",
+  "pyyaml": "6.0.3",
+  "pytest": "9.1.1",
+  "jax": "0.11.2"
+ },
+ "written_utc": "2026-10-25T01:50:25Z",
+ "registered": false,
+ "n_rows": 22400
+}

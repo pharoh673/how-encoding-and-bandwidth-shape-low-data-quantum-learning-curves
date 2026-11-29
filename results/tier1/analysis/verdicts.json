@@ -1,0 +1,383 @@
+{
+ "H1": {
+  "contrasts": 32,
+  "vqc_significantly_better": 10,
+  "fraction_qsvm_median_diff_nonnegative": 0.5,
+  "fraction_qsvm_lower_seed_iqr": 0.46875,
+  "H1a_supported": false,
+  "H1b_supported": false,
+  "crossover_N_star": [
+   {
+    "dataset": "adhoc_zz",
+    "d": 4,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "adhoc_zz",
+    "d": 4,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L4",
+    "N_star": null
+   },
+   {
+    "dataset": "adhoc_zz",
+    "d": 4,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "adhoc_zz",
+    "d": 4,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L4",
+    "N_star": null
+   },
+   {
+    "dataset": "adhoc_zz",
+    "d": 8,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "adhoc_zz",
+    "d": 8,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L4",
+    "N_star": null
+   },
+   {
+    "dataset": "adhoc_zz",
+    "d": 8,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L1",
+    "N_star": 512.0
+   },
+   {
+    "dataset": "adhoc_zz",
+    "d": 8,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L4",
+    "N_star": 256.0
+   },
+   {
+    "dataset": "hidden_manifold",
+    "d": 4,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "hidden_manifold",
+    "d": 4,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L4",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "hidden_manifold",
+    "d": 4,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "hidden_manifold",
+    "d": 4,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L4",
+    "N_star": 128.0
+   },
+   {
+    "dataset": "hidden_manifold",
+    "d": 8,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L1",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "hidden_manifold",
+    "d": 8,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L4",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "hidden_manifold",
+    "d": 8,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "hidden_manifold",
+    "d": 8,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L4",
+    "N_star": null
+   },
+   {
+    "dataset": "magic",
+    "d": 4,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L1",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "magic",
+    "d": 4,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L4",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "magic",
+    "d": 4,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "magic",
+    "d": 4,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L4",
+    "N_star": 128.0
+   },
+   {
+    "dataset": "magic",
+    "d": 8,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L1",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "magic",
+    "d": 8,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L4",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "magic",
+    "d": 8,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "magic",
+    "d": 8,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L4",
+    "N_star": 128.0
+   },
+   {
+    "dataset": "two_curves",
+    "d": 4,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "two_curves",
+    "d": 4,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L4",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "two_curves",
+    "d": 4,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "two_curves",
+    "d": 4,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L4",
+    "N_star": 128.0
+   },
+   {
+    "dataset": "two_curves",
+    "d": 8,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "two_curves",
+    "d": 8,
+    "qsvm": "QSVM-ZZ",
+    "vqc": "VQC-L4",
+    "N_star": 8.0
+   },
+   {
+    "dataset": "two_curves",
+    "d": 8,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L1",
+    "N_star": null
+   },
+   {
+    "dataset": "two_curves",
+    "d": 8,
+    "qsvm": "QSVM-Angle",
+    "vqc": "VQC-L4",
+    "N_star": null
+   }
+  ]
+ },
+ "H2a": {
+  "R2_log_all": 0.9656902736724002,
+  "supported": true
+ },
+ "H2b": {
+  "supported": true,
+  "table": [
+   {
+    "d": 4,
+    "dataset": "adhoc_zz",
+    "N_max_aulc": 1024,
+    "median_gain_L4_minus_L1": 0.00028842857142841183,
+    "ci_lo": -0.005650571428571394,
+    "ci_hi": 0.004650428571428611,
+    "tc_minus_this_median_gain": 0.20409714285714287,
+    "tc_minus_this_ci_lo": 0.1870738571428573,
+    "tc_minus_this_ci_hi": 0.22060000000000002
+   },
+   {
+    "d": 4,
+    "dataset": "hidden_manifold",
+    "N_max_aulc": 1024,
+    "median_gain_L4_minus_L1": 0.00895142857142861,
+    "ci_lo": 0.00294735714285721,
+    "ci_hi": 0.014105571428571495,
+    "tc_minus_this_median_gain": 0.19543414285714267,
+    "tc_minus_this_ci_lo": 0.17908728571428567,
+    "tc_minus_this_ci_hi": 0.21184728571428568
+   },
+   {
+    "d": 4,
+    "dataset": "magic",
+    "N_max_aulc": 1024,
+    "median_gain_L4_minus_L1": 0.0016086178151161201,
+    "ci_lo": -0.0068486225153308045,
+    "ci_hi": 0.0026889126773748107,
+    "tc_minus_this_median_gain": 0.20277695361345516,
+    "tc_minus_this_ci_lo": 0.18740244569778475,
+    "tc_minus_this_ci_hi": 0.2192400018834445
+   },
+   {
+    "d": 4,
+    "dataset": "two_curves",
+    "N_max_aulc": 1024,
+    "median_gain_L4_minus_L1": 0.20438557142857128,
+    "ci_lo": 0.1863555,
+    "ci_hi": 0.22065207142857157,
+    "tc_minus_this_median_gain": null,
+    "tc_minus_this_ci_lo": null,
+    "tc_minus_this_ci_hi": null
+   },
+   {
+    "d": 8,
+    "dataset": "adhoc_zz",
+    "N_max_aulc": 512,
+    "median_gain_L4_minus_L1": 0.0008299999999998864,
+    "ci_lo": -0.0023257500000000153,
+    "ci_hi": 0.004995500000000042,
+    "tc_minus_this_median_gain": 0.13384066666666672,
+    "tc_minus_this_ci_lo": 0.12649233333333332,
+    "tc_minus_this_ci_hi": 0.1661527499999999
+   },
+   {
+    "d": 8,
+    "dataset": "hidden_manifold",
+    "N_max_aulc": 512,
+    "median_gain_L4_minus_L1": 0.009381083333333318,
+    "ci_lo": 0.005226750000000058,
+    "ci_hi": 0.012793583333333358,
+    "tc_minus_this_median_gain": 0.1252895833333333,
+    "tc_minus_this_ci_lo": 0.11915135833333307,
+    "tc_minus_this_ci_hi": 0.15859583333333338
+   },
+   {
+    "d": 8,
+    "dataset": "magic",
+    "N_max_aulc": 512,
+    "median_gain_L4_minus_L1": -0.0069323526047138095,
+    "ci_lo": -0.019254624492669015,
+    "ci_hi": 0.005728973299580331,
+    "tc_minus_this_median_gain": 0.14160301927138041,
+    "tc_minus_this_ci_lo": 0.12894169336708627,
+    "tc_minus_this_ci_hi": 0.18014119133244066
+   },
+   {
+    "d": 8,
+    "dataset": "two_curves",
+    "N_max_aulc": 512,
+    "median_gain_L4_minus_L1": 0.1346706666666666,
+    "ci_lo": 0.12850091666666674,
+    "ci_hi": 0.16813075,
+    "tc_minus_this_median_gain": null,
+    "tc_minus_this_ci_lo": null,
+    "tc_minus_this_ci_hi": null
+   }
+  ]
+ },
+ "H3": {
+  "adhoc_quantum_win_by_d": {
+   "4": true,
+   "8": true
+  },
+  "quantum_wins_on_other_datasets": 0,
+  "supported": true
+ },
+ "H4a": {
+  "N": 16,
+  "fraction_model_panels_fit_random_labels": 0.6477272727272727,
+  "models_failing": [
+   "LogReg",
+   "MLP",
+   "QKRR-Angle",
+   "QSVM-Angle",
+   "RBF-KRR",
+   "RBF-SVM",
+   "VQC-L1",
+   "VQC-L4"
+  ],
+  "supported": false
+ },
+ "H4b": {
+  "rho_sK": -0.15708125248030885,
+  "rho_T": 0.4482790952988067,
+  "diff_ci": [
+   -0.6362922674979239,
+   -0.5714891311661764
+  ],
+  "supported": false
+ },
+ "compute_budget": {
+  "amendment": 1,
+  "date": "2026-10-18",
+  "caps": [
+   {
+    "models": [
+     "VQC-L1",
+     "VQC-L4"
+    ],
+    "d": [
+     8
+    ],
+    "max_N": 512
+   }
+  ],
+  "runs_outside_budget_not_analysed": 24,
+  "decisions_entry": "DECISIONS.md #35"
+ }
+}

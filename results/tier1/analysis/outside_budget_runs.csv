@@ -1,0 +1,5 @@
+dataset,d,model,N,label_mode,n_seeds,seeds,test_auc_median,train_auc_median
+adhoc_zz,8,VQC-L4,1024,true,6,0 1 2 3 4 5,0.4874,0.7896251678466797
+hidden_manifold,8,VQC-L4,1024,true,6,0 1 2 3 4 5,0.9989885000000001,0.9995689392089844
+magic,8,VQC-L4,1024,true,6,0 1 2 3 4 5,0.8822843172552512,0.9092330932617188
+two_curves,8,VQC-L4,1024,true,6,0 1 2 3 4 5,0.986556,0.9943370819091797

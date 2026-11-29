@@ -1,0 +1,7 @@
+family,margin,equivalent,of
+angle_vs_rbf,0.005,7,16
+angle_vs_rbf,0.01,14,16
+angle_vs_rbf,0.02,14,16
+angle_vs_vqc,0.005,0,16
+angle_vs_vqc,0.01,11,16
+angle_vs_vqc,0.02,16,16

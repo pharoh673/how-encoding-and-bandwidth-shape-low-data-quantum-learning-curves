@@ -1,0 +1,38 @@
+{
+  "expected": 300,
+  "completed": 300,
+  "failed": 0,
+  "retried": 0,
+  "missing_cells": 0,
+  "missing_seeds": 0,
+  "class_counts_positive_negative": {
+    "16": [
+      10,
+      6
+    ],
+    "64": [
+      41,
+      23
+    ],
+    "256": [
+      166,
+      90
+    ],
+    "512": [
+      332,
+      180
+    ]
+  },
+  "disjoint_raw_ids": true,
+  "nested_all_seeds": true,
+  "independently_verified": [
+    "historical seed means",
+    "natural seed means",
+    "fixed prediction",
+    "signed and absolute errors",
+    "changes",
+    "kernel medians",
+    "R2, SSE and SST",
+    "locked input hashes"
+  ]
+}

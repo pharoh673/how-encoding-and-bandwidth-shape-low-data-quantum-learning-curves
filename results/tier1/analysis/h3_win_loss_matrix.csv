@@ -1,0 +1,9 @@
+dataset,adhoc_zz,adhoc_zz,hidden_manifold,hidden_manifold,magic,magic,two_curves,two_curves
+d,4,8,4,8,4,8,4,8
+quantum_model,,,,,,,,
+QKRR-Angle,tie,tie,loss,loss,tie,loss,loss,tie
+QKRR-ZZ,win,win,loss,loss,loss,loss,loss,loss
+QSVM-Angle,tie,tie,tie,loss,tie,tie,loss,tie
+QSVM-ZZ,win,win,loss,loss,loss,loss,loss,loss
+VQC-L1,tie,tie,loss,loss,tie,tie,loss,loss
+VQC-L4,tie,tie,tie,loss,tie,loss,loss,loss

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: Cite the paper and identify the version of the reproduction package you used.
+title: Reproduction package for Feature-map dependence of low-data learning curves in quantum classifiers
+type: software
+version: main_7.8
+authors:
+  - family-names: Amanolahi
+    given-names: Farhad
+  - family-names: Afshar
+    given-names: Davood
+  - family-names: Jaghouri
+    given-names: Hakimeh
+preferred-citation:
+  type: article
+  title: "Feature-map dependence of low-data learning curves in quantum classifiers: a preregistered benchmark of kernel and variational models"
+  authors:
+    - family-names: Amanolahi
+      given-names: Farhad
+    - family-names: Afshar
+      given-names: Davood
+    - family-names: Jaghouri
+      given-names: Hakimeh

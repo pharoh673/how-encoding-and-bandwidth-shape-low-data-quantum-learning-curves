@@ -1,0 +1,166 @@
+% appendices/I_reproducibility.tex -- Reproducibility (handoff Part C.11, C.10).
+% Sources: git log at 111e707, requirements.txt (unchanged since 5deacd3), run records (meta.package_versions),
+% DECISIONS.md #24, #28-#29, #32, #36, #38-#41, README.md, number_bank.csv (DES.* rows).
+\section{Reproducibility}\label{app:repro}
+
+\paragraph{Repository.} The project repository contains the code, configurations, preregistration, decision
+log, run records and analysis outputs. See Code and data availability for the pending public repository
+and archive details. The results in this paper are those at commit 54da5d6 (2026-10-28). Table~\ref{tab:commits} lists the recorded repository sequence of registration, runs and analysis. The dates are Git dates. % date:2026-10-28
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Repository records for protocol registration and run outputs.}
+\label{tab:commits}
+\begin{tabularx}{\columnwidth}{@{}l l Y@{}}
+\toprule
+Commit & Date & Content\\
+\midrule
+96c165a & 2026-10-16 & preregistration of the main experiment\\ % date:2026-10-16
+5deacd3 & 2026-10-16 & environment frozen (\texttt{pip freeze})\\ % date:2026-10-16
+2b7bd92 & 2026-10-18 & Amendment~1: VQCs at $d=8$ capped at $N=512$\\ % date:2026-10-18 ref:1 DES.qubits.d8 DES.amend1.max_N
+cab97ec & 2026-10-25 & main results; first set of follow-ups registered\\ % date:2026-10-25
+485be5c & 2026-10-25 & results of the first set\\ % date:2026-10-25
+d4971be & 2026-10-27 & second set of follow-ups registered\\ % date:2026-10-27
+0512b2b & 2026-10-27 & code and launcher of the second set\\ % date:2026-10-27
+4d83e13 & 2026-10-28 & launcher speed-up; no computation changed\\ % date:2026-10-28
+3874e54 & 2026-10-28 & post-hoc MAGIC class-balance check\\ % date:2026-10-28
+286725d & 2026-10-28 & results and analysis of the second set\\ % date:2026-10-28
+54da5d6 & 2026-10-28 & analysis tables used here (results commit)\\ % date:2026-10-28
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Software and hardware.} The main experiment and the second set of follow-ups ran on a desktop
+workstation (CPU workers and one GPU process) with Python 3.12.0; the first set of follow-ups ran in a Linux % DES.audit.python.workstation
+container with Python 3.12.3 and the same pinned packages (CPU build of PyTorch). % DES.audit.python.linux
+The packages are numpy 2.3.5, SciPy 1.16.3, scikit-learn 1.8.0, pandas 2.3.3, PyTorch 2.10.0 % ver:2.3.5 ver:1.16.3 ver:1.8.0 ver:2.3.3 ver:2.10.0
+(\texttt{+cu128} on the workstation) and PennyLane 0.43.2 (\texttt{default.qubit}; \texttt{lightning.qubit} 0.43.0 only as % ver:+cu128 ver:0.43.2 ver:0.43.0
+a cross-check); the full list is \texttt{requirements.txt}, frozen in commit 5deacd3 and unchanged since. Every
+run record stores the package versions, the platform, the git commit and the configuration hash.
+The audit environment used Python 3.12.12 with the pinned packages. Of 149 tests, 148 pass. % DES.audit.python.audit DES.audit.tests.total DES.audit.tests.passed
+The failing scheduler test is \path{tests/test_scheduler.py::test_hybrid_cpu_and_gpu_role_share_the_grid_exactly_once}.
+The test sets the subprocess's \texttt{PYTHONPATH} to the source directory, which hides PennyLane in the audit environment.
+This is a test-harness failure.
+
+\paragraph{Seeds and configuration hashes.} Every random stream is a NumPy seed sequence of the base seed
+20261016 and the run's coordinates; the bootstrap uses seed 2026. Each experiment has one configuration hash, % DES.base_seed DES.bootstrap_seed
+recorded by every one of its runs (Table~\ref{tab:hashes}).
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Configuration hash of each experiment, stored in every run record.}
+\label{tab:hashes}
+\begin{tabularx}{\columnwidth}{@{}Y l@{}}
+\toprule
+Experiment & Configuration hash\\
+\midrule
+main experiment (preregistered) & \texttt{abba29e129210e69}\\ % DES.config_hash.T1
+widened bandwidth grid & \texttt{cd13d8158700ff07}\\ % DES.config_hash.M1
+\m{VQC-ZZ-L4} & \texttt{1ce35bddb70952ae}\\ % DES.config_hash.R2
+finite shots, $S=100$ & \texttt{50daec7b10d55886}\\ % DES.R3.S100 DES.config_hash.R3_S100
+finite shots, $S=1{,}000$ & \texttt{413c170a49a796de}\\ % DES.R3.S1000 DES.config_hash.R3_S1000
+finite shots, $S=10{,}000$ & \texttt{12732bc968a1252b}\\ % DES.R3.S10000 DES.config_hash.R3_S10000
+width-matched bandwidth grid & \texttt{3ba2120b5028e1d3}\\ % DES.config_hash.R4
+new instances, $k=1$ & \texttt{eb3c71f9f8045be7}\\ % DES.R5.k1 DES.config_hash.R5_K1
+new instances, $k=2$ & \texttt{31a34f7d1c30a9c4}\\ % DES.R5.k2 DES.config_hash.R5_K2
+\m{VQC-L1-AllZ} & \texttt{0ecc6ae6e5b90305}\\ % DES.config_hash.R6
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Integrity of the records.} The launchers refuse to start if the code, the configuration or the
+preregistration differ from the committed version, and a results folder refuses to mix configuration hashes.
+Most run records of the main experiment carry the suffix ``-dirty'' after the commit: the only differences
+between the working tree and the commit were line endings in tracked output files that no run reads (decision
+log, entry~36). Part of the widened-grid rerun carries it because a checksum file had been rewritten with the % ref:36
+same hashes in a different order (entry~38). No run of the second set of follow-ups carries it. Datasets are built with % ref:38
+single-threaded linear algebra and are bit-identical when rebuilt on the same machine; rebuilt on Linux, a few
+entries differ in the last bit, so every analysis loads the committed, checksummed processed data, and one test
+that asks for bitwise equality of regenerated data passes on the workstation and fails on Linux.
+
+\paragraph{Reproducing the numbers.} The evidence bundle contains the tables and scripts intended for the release described in the code and data availability statement.
+In that bundle, \texttt{extract\_numbers.py} extracts the main
+values from the saved runs and records their source file, commit and query in \texttt{number\_bank.csv}.
+The script \path{manuscript/tools/make_figures_v2.py} regenerates the manuscript figures from the bundle's tables. % ref:2
+The source comments identify the bank or addendum entries for the reported results.
+
+\paragraph{Reproducing the runs.} \texttt{README.md} gives the steps in Windows PowerShell. The launchers
+\texttt{scripts/run\_stage6.ps1} (main experiment), \texttt{scripts/run\_followups.ps1} (first set of follow-ups)
+and \texttt{scripts/run\_r39.ps1} (second set) check the commit before they start and skip finished runs when
+restarted; each finished run is one part file of a parquet dataset plus one JSON record with its configuration,
+the cross-validation AUC of every configuration, its out-of-fold scores and its loss curves.
+
+\paragraph{Licences and data sources.} \placeholder{Code and results licence details pending}. The Hidden
+Manifold and Two Curves generators are vendored from qml-benchmarks~\cite{qmlbenchmarks} (Apache-2.0, % ver:2.0
+unmodified); MAGIC is taken from the UCI Machine Learning Repository~\cite{bock2004magic}.
+
+\paragraph{Generator settings.}
+\begin{table*}[tbp]
+\centering
+\footnotesize
+\caption{Datasets. Pool and test sizes, generator seeds, preprocessing and role. ``Robust min--max'' maps the
+pool's 1\,\% and 99\,\% quantiles of each feature to $0$ and $\pi$ and clips. The new instances of the two % DES.preprocess.pct_low DES.preprocess.pct_high formula:0
+synthetic generators were added by a registered follow-up; they keep the sizes and preprocessing of the
+original instance.}
+\label{tab:datafull}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm} Y L{2.2cm} r r Y L{2.0cm}@{}}
+\toprule
+Dataset & Source & Generator seed ($d=4$ / $8$) & Pool & Test & Preprocessing & Role\\ % DES.qubits.d4 DES.qubits.d8
+\midrule
+Hidden Manifold & qml-benchmarks~\cite{qmlbenchmarks}, latent dimension $m=3$ & 104 / 108 & 2{,}000 & 2{,}000 & standardise, robust min--max & synthetic\\ % DES.data.HM.manifold_dim DES.T1.genseed.HM DES.pool_synth DES.test_synth
+Two Curves & qml-benchmarks~\cite{qmlbenchmarks}, degree $5$, offset $0.1$, noise $0.05$ & 204 / 208 & 2{,}000 & 2{,}000 & standardise, robust min--max & synthetic\\ % DES.data.TC.degree DES.data.TC.offset DES.data.TC.noise DES.T1.genseed.TC DES.pool_synth DES.test_synth
+MAGIC & UCI magic04~\cite{bock2004magic}, stratified split & -- & 14{,}020 & 5{,}000 & standardise, PCA to $d$ components (78.0\,\% / 98.3\,\% of the variance), robust min--max & physics dataset of simulated telescope events\\ % DES.data.MAGIC-4.n_pool DES.magic_test DES.data.MAGIC-4.pca_var DES.data.MAGIC-8.pca_var
+Ad-hoc ZZ & construction of Ref.~\cite{havlicek2019supervised}, margin $\Delta=0.1687$ / $0.0424$ & 304 / 308 & 2{,}000 & 2{,}000 & $x/2$; the ZZ kernel at $\gamma=2$ is the generating map & positive control\\ % DES.data.ADHOC-4.delta DES.data.ADHOC-8.delta DES.T1.genseed.ADHOC DES.pool_synth DES.test_synth formula:2 DES.adhoc.generating_gamma
+\midrule
+Hidden Manifold, new instances & same generator & 1104 / 1108; 2104 / 2108 & 2{,}000 & 2{,}000 & as above & registered follow-up\\ % DES.R5.genseed.HM.k1 DES.R5.genseed.HM.k2 DES.pool_synth DES.test_synth
+Two Curves, new instances & same generator & 1204 / 1208; 2204 / 2208 & 2{,}000 & 2{,}000 & as above & registered follow-up\\ % DES.R5.genseed.TC.k1 DES.R5.genseed.TC.k2 DES.pool_synth DES.test_synth
+\bottomrule
+\end{tabularx}
+\end{table*}
+\emph{MAGIC}~\cite{bock2004magic} holds Monte Carlo simulated events of a Cherenkov gamma telescope, with gamma
+events as the positive class. A stratified test set of 5{,}000 events is held out; the remaining pool of % DES.magic_test
+14{,}020 events keeps the natural class ratio, so the test set is imbalanced while every main-benchmark training set is % DES.data.MAGIC-4.n_pool
+balanced. Principal component analysis to $d$ components keeps 78.0\,\% ($d=4$) and 98.3\,\% ($d=8$) % DES.data.MAGIC-4.pca_var DES.qubits.d4 DES.data.MAGIC-8.pca_var DES.qubits.d8
+of the variance; the first component, $x_0$, carries 42.2\,\%. % DES.data.MAGIC.pc1_var
+Two side experiments use the same training sets. For the memorisation test (H4a), at $N=16$ and $N=64$ the labels % DES.random_label_N.16 DES.random_label_N.64
+are replaced by labels that agree with the truth on exactly half of each class, and the hyperparameters selected
+on the true labels are reused. For the spectral test (H2a), kernel ridge regression is fit at a fixed regulariser
+$\alpha=0.01$ and fixed bandwidths, and its test error is compared with the eigenlearning % DES.h2_alpha
+prediction~\cite{simon2023eigenlearning,canatar2021spectral} (Appendix~\ref{app:spectral}).
+\subsection{Preregistration and deviations}\label{sec:prereg}
+
+The repository records the main protocol in commit 96c165a, dated 16 October 2026 in Git: datasets, % date:16_October_2026
+models, grids, protocol, primary metric, tests and decision rules for the hypotheses H1--H4
+(Appendix~\ref{app:expectations}). Every run stores the configuration hash abba29e129210e69, and the launchers % DES.config_hash.T1
+refuse to start if the code, the configuration or the preregistration differ from the commit. Two choices made
+after a pilot run and before the main run, the random-label scheme and the accuracy measure of the memorisation
+test, are recorded in the project's decision log.
+
+\emph{Deviation (Amendment~1).} On 18 October 2026, during the run and on run times alone (no analysis had been % ref:1 date:18_October_2026
+run), \m{VQC-L1} and \m{VQC-L4} at $d=8$ were capped at $N=512$; their AULC runs from $N=8$ to $512$, and % DES.qubits.d8 DES.amend1.max_N DES.N.min DES.amend1.max_N
+comparisons with them use the common range. The main experiment has 21{,}800 analysed runs (17{,}400 with true % DES.runs.T1.analysed DES.runs.T1.true
+and 4{,}400 with random labels); 24 runs that finished beyond the cap are kept on disk but not analysed. A % DES.runs.T1.random DES.runs.T1.outside_budget
+pre-specified sensitivity analysis reapplied the rules to the saved runs at $N\le512$ for every model and panel. All 7 preregistered verdicts were unchanged. % DES.amend1.max_N T1.sens.unchanged
+
+\emph{Registered follow-ups.} The repository records two sets of follow-ups, each registered before its runs in the recorded sequence:
+the first (commit cab97ec, 25 October 2026) after the main results, the second (commit d4971be, 27 October 2026) % date:25_October_2026 date:27_October_2026
+after an internal review of the main results. The first set widened the bandwidth and regularisation grids of the kernel models and
+added spectral diagnostics, training-free sweeps over the qubit number, the location of the error peak,
+equivalence tests and classical models on the phase features of the ZZ map. The second set added
+\m{VQC-ZZ-L4}, finite-shot kernels, a third bandwidth grid, new instances of the synthetic generators and
+\m{VQC-L1-AllZ}. The third grid was chosen after the main results were seen; it takes the bandwidths at which the
+median off-diagonal kernel value on 500 unlabelled pool points is 0.9, 0.6, 0.3 and 0.1, without labels or test % DES.r4_npoints DES.R4.target.0.9 DES.R4.target.0.6 DES.R4.target.0.3 DES.R4.target.0.1
+data (Appendix~\ref{app:bandwidth}). Run counts and compute are listed in Appendix~\ref{app:compute}. The follow-ups
+test registered predictions about robustness and mechanisms; the preregistered verdicts stand, and the
+preregistered grid stays the primary analysis, with the other two grids reported next to it. Checks made while the
+follow-ups ran, the checks of that internal review and summaries computed for this paper were not registered and
+are marked post hoc. The R2 rule was registered when the working title used the phrase ``the encoding, not the model family'', and the title was later changed to reflect the evidence.
+
+\paragraph{Exact simulation.}
+All circuits are simulated exactly as statevectors with PennyLane's \texttt{default.qubit}~\cite{bergholm2018pennylane}
+in double precision; no run includes device noise. Gram matrices are built from cached statevectors, one circuit
+per point and bandwidth, where a device would need one compute--uncompute circuit per pair of points. The VQCs are
+trained by backpropagation through the simulator on CPU workers and on an optional GPU back end, which gave
+identical selections and AUCs in a recorded benchmark of complete tuned runs.

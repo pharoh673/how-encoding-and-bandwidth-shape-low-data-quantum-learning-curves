@@ -1,0 +1,8 @@
+hypothesis,main_analysis,all_models_N_le_512,same
+H1a,False,False,True
+H1b,False,False,True
+H2a,True,True,True
+H2b,True,True,True
+H3,True,True,True
+H4a,False,False,True
+H4b,False,False,True

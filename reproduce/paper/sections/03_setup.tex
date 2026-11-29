@@ -1,0 +1,174 @@
+\section{Materials and Methods}\label{sec:setup}
+\subsection{Data and access to features}\label{sec:data}
+Each dataset at one qubit count defines a panel. Hidden Manifold and Two Curves each use one generator call per original panel~\cite{goldt2020hidden,qmlbenchmarks,bowles2024better}. MAGIC comprises simulated Cherenkov telescope events~\cite{bock2004magic}. The held-out test rows are disjoint from the training pool. Synthetic pools and test sets are balanced; MAGIC retains its natural proportions in the pool and test set and uses balanced training subsets in the main benchmark. The supplement gives generator settings and seed identities in Table~\ref{ext-tab:datafull}.
+\begin{table}[tbp]\centering
+\caption{Dataset roles and features supplied to the models. The same preprocessing is used for all learners on a panel.}\label{tab:datasets}
+\begin{tabularx}{\columnwidth}{@{}l Y@{}}\toprule
+Dataset & Source of labels and feature preparation\\\midrule
+Hidden Manifold & Latent teacher; standardisation and robust min--max scaling.\\
+Two Curves & Curve membership; the same scaling.\\
+MAGIC & Simulated gamma or hadron event; standardisation, PCA to the qubit count, then scaling.\\
+Ad-hoc ZZ & Circuit-generated labels; fixed rescaling of the raw inputs.\\\bottomrule
+\end{tabularx}\end{table}
+The preregistered regime uses few labels with access to an unlabelled pool. We fit preprocessing once per dataset and qubit count on the complete pool
+(\texttt{DECISIONS.md}, entry~6, commit \texttt{96c165a}). % ref:6
+Hidden Manifold and Two Curves use pool-fitted standardisation followed by robust min--max scaling from the
+1\textsuperscript{st} and 99\textsuperscript{th} pool percentiles. MAGIC fits PCA on the same pool after standardisation % DES.preprocess.pct_low DES.preprocess.pct_high
+and before min--max scaling. Ad-hoc ZZ uses the fixed analytic map $x/2$ and has no fitted parameters. % formula:2
+The pool contains 2{,}000 unlabelled synthetic points or 14{,}020 unlabelled MAGIC points, so these scales are estimated % DES.pool_synth DES.data.MAGIC-4.n_pool
+from far more data than the $N$ labelled training points. Access to additional unlabelled features can change
+absolute small-sample performance, with effects that vary by model and panel. Test features are transformed with
+the pool-fitted parameters and never enter preprocessing fitting, tuning or threshold selection.
+This is a transductive assumption with respect to the unlabelled pool. Supplement Section~\ref{ext-app:preprocessing} reports the
+post hoc sensitivity check that fits preprocessing on each labelled training subset.
+
+\paragraph{What varies across panels.} Each synthetic generator call determines a task, including the features and the labels of the held-out cases. Sampling a different labelled subset from its pool therefore changes the examples available to learn a particular boundary. Generating a new instance can change the boundary itself. This distinction matters on Two Curves, where class information can be unevenly distributed over the coordinates. Pairing seeds across learners reduces differences in the examples they see; it does not supply independent replications of the generator.
+
+MAGIC provides a different comparison. Its test sample contains 5{,}000 held-out events. Moving from four to eight qubits also increases the PCA variance retained in the input features from 78.0\,\% to 98.3\,\%. The first component alone accounts for 42.2\,\%. % DES.magic_test DES.data.MAGIC-4.pca_var DES.data.MAGIC-8.pca_var DES.data.MAGIC.pc1_var
+Consequently the four- and eight-qubit panels differ in the information supplied to the learners as well as in the Hilbert-space dimension. This also gives the position of a coordinate physical consequences for a readout test: suppressing a principal component is different from suppressing an arbitrary redundant input. Variance alone does not say how informative that coordinate is about the class.
+
+\emph{Ad-hoc ZZ} is the positive control, built following Havl\'{\i}\v{c}ek et al.~\cite{havlicek2019supervised}.
+Raw inputs are uniform on $[0,2\pi]^d$; the label is the sign of % formula:0 formula:2
+$m(x)=\langle\Phi(x)|V^\dagger Z^{\otimes d}V|\Phi(x)\rangle$, where $|\Phi(x)\rangle$ is the ZZ feature-map
+state of Eq.~\eqref{eq:zz} at the raw scale and $V$ is a Haar-random unitary, and points with
+$|m(x)|\le\Delta$ are rejected, with $\Delta$ the median of $|m|$ over 20{,}000 calibration draws. % DES.data.ADHOC.calibration_samples
+The labels and the ZZ kernel are computed by the same code. Inputs are divided by 2 before training, so the ZZ % formula:2
+kernel at bandwidth $\gamma=2$ is exactly the map that generated the labels; this bandwidth lies on the % DES.adhoc.generating_gamma
+preregistered grid.
+
+\paragraph{How the control tests the feature family.} The rejected region around the label threshold removes cases for which the sign is fragile. The threshold comes from a calibration sample, and the labels are fixed before the nested training subsets are drawn. The learners receive the inputs and the selected training labels. They do not receive the random unitary used by the generator. Recovering useful similarities is thus possible without the classifier being given the decision function. The positive control checks whether the tested learners can exploit structure of a known kind.
+
+For the fidelity kernel the useful connection is particularly direct. Writing the encoded pure state as a density matrix, the generator's expectation is linear in that matrix, and the squared state overlap is the Hilbert--Schmidt inner product of two such matrices. Thus both labels and pair similarities refer to the same embedded objects when evaluated at the generating scale. This alignment gives a reason to test the map, rather than a promise about finite-sample accuracy. With limited labels, regularisation, bandwidth search and the distribution of training inputs still determine how well the empirical decision function ranks unseen cases.
+
+\subsection{Encodings, observables and learners}\label{sec:models}
+Figure~\ref{fig:architecture} follows a processed input from state preparation to a kernel entry or a variational logit. Whether the encoding lies inside the trainable layer's repeat bracket determines whether the circuit receives the input again at the next layer.
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/architecture.pdf}
+\caption{Logical circuits for the quantum classifiers, illustrated on four wires. (a) The Angle map prepares a product state; the ZZ map repeats the Hadamards and data-dependent phase block together. Both kernel learners use squared statevector overlaps. (b) The angle VQC re-uploads the input at each layer. Its classical logit is $a\langle Z_0\rangle+b$; the registered one-layer AllZ variant on four-qubit Two Curves replaces the single-wire expectation by the mean of the individual $Z$ expectations. (c) The ZZ VQC prepares the feature state once outside its trainable layers; the simulator loads that cached state with \texttt{StatePrep}. At eight qubits the per-wire gates extend over all wires, the ZZ phase uses every pair, and the ordered ring closes from the last wire to the first. Model-specific training coverage is given in Table~\ref{tab:overview}.}\label{fig:architecture}
+\end{figure*}
+The full grids and parameter counts appear in Supplement Table~\ref{ext-tab:models}.
+\begin{table*}[tbp]\centering
+\caption{Learners and comparisons. The same labelled subsets and folds are used across families. Supplement Table~\ref{ext-tab:models} gives every grid, parameter count and optimiser setting.}\label{tab:overview}
+\begin{tabularx}{\textwidth}{@{}p{.18\textwidth}YYY@{}}\toprule
+Learner & Representation & Fitted component or decision rule & Search or coverage\\\midrule
+QSVM / QKRR & Angle product state or ZZ fidelity & Margin classifier on support vectors or ridge coefficients on all training points & Bandwidth crossed with penalty or ridge shift; both learners on each kernel grid\\
+VQC-L1 / VQC-L4 & Angle inputs before each trainable layer & One or four rotation--CNOT blocks; affine single-qubit $Z_0$ readout & Bandwidth and learning rate; compute cap at eight qubits\\
+VQC-L1-AllZ & Same one-layer angle circuit & Mean of the single-qubit $Z$ expectations & Registered four-qubit Two Curves follow-up\\
+VQC-ZZ-L4 & ZZ feature state prepared once & Four trainable blocks; single-qubit readout & Original variational grid; eight-qubit coverage restricted to the control\\
+RBF-SVM / RBF-KRR & Gaussian similarity of the same features & Same two kernel decision rules & Named tuned counterparts to the angle models\\
+GBDT & Preprocessed coordinates & Histogram gradient-boosted trees & Fixed search over tree and boosting settings\\
+MLP & Preprocessed coordinates & One hidden tanh layer & Comparable parameter count to the deeper angle circuit\\
+LogReg & Preprocessed coordinates & Linear score with logistic loss & Regularisation strength tuned\\\bottomrule
+\end{tabularx}\end{table*}
+
+\paragraph{Quantum kernels.} Each quantum kernel is a fidelity kernel with bandwidth $\gamma$,
+\begin{equation}\label{eq:fidelity}
+K_\gamma(x,x')=\big|\langle\phi(\gamma x)|\phi(\gamma x')\rangle\big|^2 ,
+\end{equation}
+computed from exact statevectors. The ZZ encoding~\cite{havlicek2019supervised} is
+\begin{equation}\label{eq:zz}
+|\phi_{\rm ZZ}(x)\rangle=\big(U_\Phi(x)\,H^{\otimes d}\big)^{r}|0\rangle^{\otimes d}, % formula:0
+\end{equation}
+with $U_\Phi(x)=\exp\!\big(i\big[\sum_i x_iZ_i+\sum_{i<j}(\pi-x_i)(\pi-x_j)Z_iZ_j\big]\big)$ over all qubit pairs
+and $r=2$ repetitions. The angle encoding is the unentangled product state $\bigotimes_i R_Y(x_i)|0\rangle$, so its kernel % DES.zz_reps formula:0
+is $K_\gamma(x,x')=\prod_i\cos^2\!\big(\gamma(x_i-x'_i)/2\big)$, a separable product kernel that is % formula:2
+classically computable in $O(d)$ time and serves as a product-state reference. \m{QSVM-Angle} and
+\m{QKRR-Angle} are therefore reported as product-state quantum baselines, distinct from the entangled ZZ models.
+\m{QSVM-ZZ} and \m{QSVM-Angle} are support-vector machines fit on the precomputed training Gram matrix.
+The kernel ridge regressors use targets $y\in\{-1,+1\}^N$ and predict % formula:-1 formula:+1
+\[
+\hat f(x)=k_x^{\mathsf T}(K+\alpha I)^{-1}y,\qquad (k_x)_i=K(x,x_i),
+\]
+with the same precomputed-kernel convention. The fitted \texttt{KernelRidge} parameter $\alpha$ is added
+directly to the Gram diagonal, with no additional factor of $N$.
+
+\paragraph{Variational classifiers.} \m{VQC-L1} and \m{VQC-L4} are data re-uploading
+circuits~\cite{perezsalinas2020reuploading} with $L=1$ and $L=4$ layers, each applying $R_Y(\gamma x_i)$ and then % DES.vqc.L.VQC-L1 DES.vqc.L.VQC-L4
+a general rotation $\mathrm{Rot}(\theta)$ to every qubit $i$, followed by a ring of CNOT gates. The output
+$f(x)=a\langle Z_0\rangle+b$ is a logit for the binary cross-entropy; the parameters start at
+$\theta\sim U[0,2\pi)$, $a=1$, $b=0$ and are trained by full-batch Adam~\cite{kingma2015adam} for 300 steps. % formula:0 formula:2 formula:1 formula:0 DES.adam_steps
+Appendix~\ref{app:physics} gives the derivation of the readout's feature dependence, identified after the main run.
+Two variational models were added by registered follow-ups: \m{VQC-ZZ-L4} applies the ZZ map of Eq.~\eqref{eq:zz} once and then
+$4$ trainable layers of $\mathrm{Rot}(\theta)$ and the CNOT ring, the explicit counterpart of % DES.R2.layers
+\m{QSVM-ZZ}~\cite{schuld2021kernel,jerbi2023beyond}; \m{VQC-L1-AllZ} is \m{VQC-L1} read out as
+$(1/d)\sum_i\langle Z_i\rangle$, which depends on every feature. % formula:1
+
+\paragraph{Classical models.} \m{RBF-SVM} and \m{RBF-KRR} use the bandwidth
+$\gamma_{\rm RBF}=c/(d\,\mathrm{Var}(X_{\rm train}))$, the scikit-learn ``scale'' convention recomputed for each
+training set, with $c$ tuned; \m{GBDT} is histogram gradient boosting; \m{MLP} has one tanh hidden layer whose
+width gives 49 ($d=4$) and 101 ($d=8$) parameters, the counts closest to the 50 and 98 of \m{VQC-L4}, and is % DES.mlp_params.d4 DES.qubits.d4 DES.mlp_params.d8 DES.qubits.d8 DES.vqc_params.L4.d4 DES.vqc_params.L4.d8
+trained by the same Adam loop; \m{LogReg} is $L_2$-regularised logistic regression. We use
+scikit-learn~\cite{pedregosa2011scikit} and PyTorch~\cite{paszke2019pytorch}. The tuning protocol compares
+12 configurations per model (not equal compute or effort; Table~\ref{ext-tab:models}). % DES.configs
+
+\subsection{Bandwidth protocols}\label{sec:gridmethod}
+For both Angle and ZZ, the widened grid retains $\gamma=0.5,2$, drops $0.25,1$ and adds $0.03125,0.125$. % cfg:0.5@configs/robustness_bandwidth.yaml cfg:2@configs/robustness_bandwidth.yaml cfg:0.25@configs/tier1.yaml cfg:1@configs/tier1.yaml cfg:0.03125@configs/robustness_bandwidth.yaml cfg:0.125@configs/robustness_bandwidth.yaml
+For both RBF learners, the scale multiplier retains $c=0.3,3$, drops $0.1,1$ and adds $0.03,30$; the bandwidth is still $\gamma_{\rm RBF}=c/(d\,\mathrm{Var}(X_{\rm train}))$. % cfg:0.3@configs/robustness_bandwidth.yaml cfg:3@configs/robustness_bandwidth.yaml cfg:0.1@configs/tier1.yaml cfg:1@configs/tier1.yaml cfg:0.03@configs/robustness_bandwidth.yaml cfg:30@configs/robustness_bandwidth.yaml
+The quantum and RBF SVMs keep $C=1,10$ and replace $0.1$ with $100$. The ridge models keep $\alpha=0.01$ and replace $0.001,0.1$ with $0.0001,1$. % cfg:1@configs/robustness_bandwidth.yaml cfg:10@configs/robustness_bandwidth.yaml cfg:0.1@configs/tier1.yaml cfg:100@configs/robustness_bandwidth.yaml cfg:0.01@configs/robustness_bandwidth.yaml cfg:0.001@configs/tier1.yaml cfg:0.1@configs/tier1.yaml cfg:0.0001@configs/robustness_bandwidth.yaml cfg:1@configs/robustness_bandwidth.yaml
+The search still has 12 configurations per kernel model (Supplement Table~\ref{ext-tab:models} gives the primary grids). % DES.configs
+
+The overlap-matched grid (also called width-matched) uses the same $C$ and $\alpha$ as the widened grid. It replaces the fixed bandwidth candidate lists with panel- and kernel-specific values. For each kernel family and panel, the four new candidates are the bandwidths at which the median off-diagonal kernel value on 500 unlabelled pool points reaches 0.9, 0.6, 0.3 and 0.1 (first crossing on a logarithmic grid, refined by bisection). % DES.r4_npoints DES.R4.target.0.9 DES.R4.target.0.6 DES.R4.target.0.3 DES.R4.target.0.1
+For RBF this gives absolute $\gamma_{\rm RBF}$ values shared across training sets. The selected widths are listed in \texttt{tables/R4\_bandwidths.csv} (Supplement Section~\ref{ext-app:repro}).
+The primary and widened quantum grids both contain the training-input generating bandwidth of the ZZ control. For a raw point $z$, the classifier receives $x=z/2$; choosing $\gamma=2$ restores $\gamma x=z$ before either the single-qubit or the pair phases are evaluated. % formula:2 DES.adhoc.generating_gamma
+Thus the equivalence of input scales applies to the complete feature map, including its nonlinear pair phases. The overlap-matching rule has no constraint that it include this value. On the four-qubit control its chosen ZZ grid ran from 0.024 to 0.18. % R4.adhoc4.zz_gamma.min R4.adhoc4.zz_gamma.max
+The grid follow-ups reevaluated the kernel SVM and ridge models, including their RBF counterparts. The VQCs retained their original search. The primary-to-widened contrast estimates a search-protocol effect because bandwidth and regularisation candidates changed together. The dense curves at fixed bandwidth describe performance across individual widths.
+
+\subsection{Paired training and evaluation}\label{sec:protocol}
+The training-set size $N$ runs over the powers of two from 8 to 1{,}024 (8 values). Training sets are % DES.N.min DES.N.max DES.N.count
+balanced and nested in $N$, and identical for every model; each of the 25 seeds gives one nested sequence. % DES.seeds
+For each panel, seed, $N$ and model, the 12 configurations are scored by stratified $k$-fold cross-validation % DES.configs
+on the training set, with $k=\min(5,N/2)$ for $N\le16$ and $k=3$ for $N\ge32$; one fold split per panel, seed % DES.k_small formula:2 DES.cv.k_small_maxN DES.k_large DES.cv.k_large_minN
+and $N$ is shared by every model and configuration, so tuning is paired like the training sets. The
+configuration with the highest AUC of the pooled out-of-fold predictions is selected (ties: first in grid order),
+the decision threshold maximises balanced accuracy on those scores, and the model is refit on the whole training
+set and evaluated once on the test set. For each VQC run and configuration, one deterministic initialization is
+reused across folds and, if selected, for the final refit. Every random stream is a NumPy seed sequence of the base seed %
+20261016 and the run's coordinates. No run is excluded for poor training: runs whose training AUC is below 0.6 are % DES.base_seed DES.failed_auc
+flagged and kept, 429 true-label runs of the main experiment (538 with its random-label runs) and 207 runs of the % DES.runs.T1.failflag DES.runs.T1.failflag.all DES.runs.R2R6.failflag
+second set of follow-ups.
+
+The eight-qubit variational curves stop at the compute cap; the ZZ variational model was evaluated at that qubit count only on the circuit-labelled control. Simulation used exact statevectors and backpropagation for variational training~\cite{bergholm2018pennylane}. Supplement Section~\ref{ext-app:compute} distinguishes measured simulation time from protocol-specific hardware-equivalent resource counts.
+\paragraph{What counts as a paired comparison.} A training size indexes a particular nested subset for each seed. The outcome for one model can thus be matched to the outcome for another model trained on those same labelled points. The larger subsets contain the smaller ones, so successive points along a curve are dependent. To compare entire curves we integrate within a seed before forming its learner contrast. A model with a shorter curve is compared over the intersection of the training ranges. Interpolating an endpoint for a capped model would answer a different question.
+
+The selected configuration is refitted, so the held-out AUC measures the whole within-run procedure, including its choice of parameters. The validation folds are reused across candidate configurations, and a single initial parameter draw for a VQC configuration is reused for its folds and corresponding refit. The resulting curve represents that training procedure, including occasional poor fits. It cannot separate limitations of the function class from limitations of the particular optimiser and initialisation protocol.
+
+\paragraph{Which part of the protocol sees unlabelled data.} A common pool-fitted transformation makes the geometry consistent across sizes: when a curve changes, the coordinate system itself has not been re-estimated. In a strict few-example deployment even the unlabelled pool may be unavailable. Refitting the transformation on the training examples then changes the geometry and, on MAGIC, the PCA basis. The post hoc sensitivity study in Supplement Section~\ref{ext-app:preprocessing} held the seed and fold assignments fixed while refitting the transformations and reselecting hyperparameters. Its restricted training-size window cannot replace the full-range results. This distinction limits what can be read from the absolute height of a low-data curve even where the within-seed ordering is clear.
+
+\subsection{Metrics}\label{sec:metrics}
+
+The primary metric is the test ROC AUC. Sample efficiency is summarised per seed by the area under the learning
+curve,
+\begin{equation}\label{eq:aulc}
+\mathrm{AULC}=\frac{1}{\log_2(N_{\max}/N_{\min})}\int\mathrm{AUC}(N)\,\mathrm{d}\log_2N , % formula:1
+\end{equation}
+integrated from $N_{\min}=8$ to $N_{\max}=1{,}024$ by the trapezoidal rule over the measured $N$; capped VQCs at $d=8$ use $N\le512$, and comparisons with them use the common range. % DES.N.min DES.N.max DES.qubits.d8 DES.amend1.max_N
+Chance-level AUC at every training size gives an AULC of 0.5. The partial AULC over $N\le64$ is used for H1. The generalisation gap is the % formula:0.5 DES.h1_max_N
+training AUC minus the test AUC of the refit model; the cross-validation (CV) optimism is the selected
+configuration's out-of-fold AUC minus its test AUC. Balanced accuracy at the selected threshold is recorded for
+every run in the saved results files; we do not analyse it here.
+
+\subsection{Statistics}\label{sec:stats}
+
+Model contrasts pair the 25 seeds. The pool and test set are fixed per dataset instance. Within a panel and training size, % DES.seeds
+models share the training subset and cross-validation folds for a given seed. Across seeds, the subsets, fold assignments
+and applicable initialization or sampling draws vary. The tests and intervals are conditional on the dataset instance
+or fixed instances in a cross-panel comparison. An effect is the median over
+seeds of the paired difference, with a 95\,\% percentile-bootstrap interval of that median % DES.ci_level
+(10{,}000 resamples, seed 2026)~\cite{efron1979bootstrap}. Tests are two-sided Wilcoxon signed-rank % DES.bootstrap_B DES.bootstrap_seed
+tests~\cite{wilcoxon1945individual} with Holm's correction~\cite{holm1979simple} within each registered family,
+at level 0.05. The registered equivalence criterion uses TOST~\cite{schuirmann1987comparison}: two one-sided % DES.alpha_level
+Wilcoxon signed-rank tests of the paired differences shifted to the two margins. We take the larger $p$-value
+and apply Holm within the family. A comparison meets the criterion at adjusted $p_{\rm TOST}<0.05$. % DES.alpha_level
+The registered margin is $\delta=0.01$ AULC; we also report 0.005 and 0.02 as post hoc margins. % DES.tost_margin DES.tost.margin_low DES.tost.margin_high
+The location interpretation assumes independent seed draws and symmetry of the paired difference distribution
+about its location, conditional on the fixed instance and test cases. Under this model the location is the median.
+We did not establish symmetry.
+The 90\,\% percentile-bootstrap intervals describe the paired median; they are separate from the Holm-adjusted % DES.tost.ci_level
+tests and can give a different conclusion. Supplement Section~\ref{ext-app:eq_sensitivity} reports a post hoc criterion
+targeting median tails without assuming symmetry.
+
+Per-$N$ medians are shown with the interquartile range over seeds.
+
+The main protocol and its compute amendment precede the corresponding analyses in recorded repository chronology. Registered follow-ups were designed after the main results and recorded before their own runs; post hoc comparisons use results already seen. Supplement Sections~\ref{ext-sec:prereg} and~\ref{ext-app:expectations} give the chronology, decision families and historical verdicts.
+
+\paragraph{Choosing a comparator.} The primary classical comparisons use named RBF learners paired by loss. We designate the RBF learner before examining either model's test scores. In the panel comparison we instead select the classical model by median test AULC, and keep its identity fixed when forming paired differences across seeds. In the pointwise envelope we select the classical model by median test AUC separately at each training size. An envelope can therefore join observations from different classical learners. Reporting uncertainty for the selected pair conditions on its identities and does not propagate the uncertainty of that selection. A sequence of positive pointwise intervals describes the observed sizes; it cannot locate a statistically established onset.

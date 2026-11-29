@@ -1,0 +1,217 @@
+{
+ "gpu": {
+  "name": "NVIDIA GeForce RTX 5060 Ti",
+  "capability": "12.0",
+  "vram_gb": 7.93304443359375,
+  "torch_cuda": "12.8"
+ },
+ "A1_forward_grad": {
+  "max_abs_diff_logits": 3.3306690738754696e-16,
+  "max_abs_diff_grad": 2.0491421059976034e-17
+ },
+ "A2_training": {
+  "max_abs_diff_theta": 2.275048149869008e-09,
+  "max_abs_diff_loss_curve": 8.049116928532385e-16
+ },
+ "A3_full_run_N16": {
+  "same_selected_config": true,
+  "max_abs_diff_cv_auc": 0.0,
+  "test_auc_gpu": 0.96891,
+  "test_auc_cpu": 0.96891,
+  "abs_diff_test_auc": 0.0,
+  "abs_diff_train_auc": 0.0,
+  "abs_diff_final_train_loss": 9.306697773547867e-12,
+  "cpu_wall_s": 448.6781590999999,
+  "gpu_wall_s": 87.00399730000026
+ },
+ "B1_full_run_N128": {
+  "same_selected_config": true,
+  "max_abs_diff_cv_auc": 0.0,
+  "test_auc_gpu": 0.9898399999999998,
+  "test_auc_cpu": 0.9898399999999998,
+  "abs_diff_test_auc": 0.0,
+  "abs_diff_train_auc": 0.0,
+  "abs_diff_final_train_loss": 4.692099736525179e-09,
+  "cpu_wall_s": 1695.8323001000003,
+  "gpu_wall_s": 196.04604860000018
+ },
+ "B2_per_step": [
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 256,
+   "budget": 262144,
+   "cv_step_s": 1.158382120000033,
+   "refit_step_s": 0.10651113999997505,
+   "projected_run_s": 379.4679780000024,
+   "peak_vram_gb": 0.36104440689086914
+  },
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 256,
+   "budget": 524288,
+   "cv_step_s": 1.0359298699999726,
+   "refit_step_s": 0.10651113999997505,
+   "projected_run_s": 342.73230299998426,
+   "peak_vram_gb": 0.3609757423400879
+  },
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 256,
+   "budget": 1048576,
+   "cv_step_s": 1.0044671000000107,
+   "refit_step_s": 0.10651113999997505,
+   "projected_run_s": 333.2934719999957,
+   "peak_vram_gb": 0.6583771705627441
+  },
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 512,
+   "budget": 262144,
+   "cv_step_s": 2.3019196900000223,
+   "refit_step_s": 0.134644950000029,
+   "projected_run_s": 730.9693920000154,
+   "peak_vram_gb": 0.21123552322387695
+  },
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 512,
+   "budget": 524288,
+   "cv_step_s": 2.061898990000054,
+   "refit_step_s": 0.134644950000029,
+   "projected_run_s": 658.963182000025,
+   "peak_vram_gb": 0.36094141006469727
+  },
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 512,
+   "budget": 1048576,
+   "cv_step_s": 1.9602926900000057,
+   "refit_step_s": 0.134644950000029,
+   "projected_run_s": 628.4812920000104,
+   "peak_vram_gb": 0.6583542823791504
+  },
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 1024,
+   "budget": 262144,
+   "cv_step_s": 4.972495669999989,
+   "refit_step_s": 0.18748303000002126,
+   "projected_run_s": 1547.9936100000032,
+   "peak_vram_gb": 0.20509052276611328
+  },
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 1024,
+   "budget": 524288,
+   "cv_step_s": 4.115493130000004,
+   "refit_step_s": 0.18748303000002126,
+   "projected_run_s": 1290.8928480000077,
+   "peak_vram_gb": 0.36092424392700195
+  },
+  {
+   "model": "VQC-L4",
+   "d": 8,
+   "N": 1024,
+   "budget": 1048576,
+   "cv_step_s": 3.8816986599999836,
+   "refit_step_s": 0.18748303000002126,
+   "projected_run_s": 1220.7545070000015,
+   "peak_vram_gb": 0.6583428382873535
+  },
+  {
+   "model": "VQC-L1",
+   "d": 8,
+   "N": 256,
+   "budget": 262144,
+   "cv_step_s": 0.2745107900000221,
+   "refit_step_s": 0.04162937999999485,
+   "projected_run_s": 94.84205100000509,
+   "peak_vram_gb": 0.11596822738647461
+  },
+  {
+   "model": "VQC-L1",
+   "d": 8,
+   "N": 256,
+   "budget": 524288,
+   "cv_step_s": 0.23597429000001285,
+   "refit_step_s": 0.04162937999999485,
+   "projected_run_s": 83.28110100000231,
+   "peak_vram_gb": 0.16357088088989258
+  },
+  {
+   "model": "VQC-L1",
+   "d": 8,
+   "N": 256,
+   "budget": 1048576,
+   "cv_step_s": 0.22833553000000392,
+   "refit_step_s": 0.04162937999999485,
+   "projected_run_s": 80.98947299999963,
+   "peak_vram_gb": 0.2607293128967285
+  },
+  {
+   "model": "VQC-L1",
+   "d": 8,
+   "N": 512,
+   "budget": 262144,
+   "cv_step_s": 0.5616038200000275,
+   "refit_step_s": 0.037769799999978204,
+   "projected_run_s": 179.81208600000173,
+   "peak_vram_gb": 0.11595535278320312
+  },
+  {
+   "model": "VQC-L1",
+   "d": 8,
+   "N": 512,
+   "budget": 524288,
+   "cv_step_s": 0.44419239999997445,
+   "refit_step_s": 0.037769799999978204,
+   "projected_run_s": 144.5886599999858,
+   "peak_vram_gb": 0.1635451316833496
+  },
+  {
+   "model": "VQC-L1",
+   "d": 8,
+   "N": 512,
+   "budget": 1048576,
+   "cv_step_s": 0.41434995999998137,
+   "refit_step_s": 0.037769799999978204,
+   "projected_run_s": 135.63592799998787,
+   "peak_vram_gb": 0.2606778144836426
+  }
+ ],
+ "B3_d4": [
+  {
+   "model": "VQC-L4",
+   "d": 4,
+   "N": 512,
+   "cv_step_s": 0.21289127999998528,
+   "refit_step_s": 0.0539521600000171,
+   "projected_run_s": 80.05303200000071
+  },
+  {
+   "model": "VQC-L1",
+   "d": 4,
+   "N": 512,
+   "cv_step_s": 0.04842954000005193,
+   "refit_step_s": 0.016280749999987167,
+   "projected_run_s": 19.41308700001173
+  }
+ ],
+ "B4_two_processes": {
+  "single_process_cv_step_s": 2.061898990000054,
+  "two_process_cv_step_s": [
+   4.208728509999991,
+   4.209086930000012
+  ],
+  "throughput_gain": 0.9797369473668952
+ },
+ "total_benchmark_minutes": 19.97956105999999
+}

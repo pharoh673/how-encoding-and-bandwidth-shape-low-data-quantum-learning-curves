@@ -1,0 +1,41 @@
+{
+ "dataset": "adhoc_zz",
+ "d": 4,
+ "generator_seed": 304,
+ "delta": 0.16873757784378246,
+ "delta_quantiles_abs_m": {
+  "0.1": 0.03211303337066751,
+  "0.25": 0.08059772931117842,
+  "0.5": 0.16873757784378246,
+  "0.75": 0.2862734837676484,
+  "0.9": 0.4020378025344602
+ },
+ "calibration_samples": 20000,
+ "n_drawn": 10000,
+ "acceptance_rate": 0.5026,
+ "positive_fraction_among_kept": 0.47214484679665736,
+ "positive_fraction_all_calibration": 0.48625,
+ "generator": "Havlicek ad-hoc ZZ, median-|m| margin, shared U_Phi",
+ "preprocessor": {
+  "rule": "x/2"
+ },
+ "n_pool": 2000,
+ "n_test": 2000,
+ "pool_class_counts": {
+  "+1": 1000,
+  "-1": 1000
+ },
+ "test_class_counts": {
+  "+1": 1000,
+  "-1": 1000
+ },
+ "array_sha256": {
+  "X_pool": "aeda356f66dcb43fc69bfc239aac2f5f9116c3293ce2e824cca26f5e73fce545",
+  "y_pool": "23d18464ce435e8cdb4a57c60d54405acda6c60bd52adca3fdc897b0c472a796",
+  "X_test": "a89462dc6fcb650ffa3d9f86b4d4f478a312deea783da59fa618120044a265d6",
+  "y_test": "23d18464ce435e8cdb4a57c60d54405acda6c60bd52adca3fdc897b0c472a796",
+  "X_pool_raw": "6a632ad59e9491564e5981051a4ae10d0e46471a912eed0cd07f162af6aa2dd7",
+  "X_test_raw": "207a3530fab03310519a96f9c2713a1ff0091986250f473499a7991c8eaf99db",
+  "adhoc_V": "7800477efc4e348542b75f4a20b96c02444171c2ca1ce7d2b8358ee8b436b042"
+ }
+}

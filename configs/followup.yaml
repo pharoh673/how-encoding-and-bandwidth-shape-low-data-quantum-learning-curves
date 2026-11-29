@@ -1,0 +1,75 @@
+# Exploratory follow-ups M1b, M2, M3, M4, M5, O1, registered in DECISIONS.md #37 (2026-10-25) before running.
+# Read together with configs/tier1.yaml (data, seeds, folds and tuning protocol are taken from there).
+# The sha256 of this file is stored with every follow-up output.
+base_config: configs/tier1.yaml
+results: results/followup
+figures: figures/paper
+generator_seed_rule: "100 * (dataset_id + 1) + d"     # HM 100+d, TC 200+d, Ad-hoc 300+d (as in tier1.yaml)
+
+m2_spectral:
+  models: [QSVM-ZZ, QSVM-Angle, QKRR-ZZ, QKRR-Angle, RBF-SVM, RBF-KRR]
+  target_power_k: [1, 5, 10, 20]
+  magic_eigen_sample_sizes: [2000, 4000, 8000]
+  magic_eigen_sample_seed: 4401
+  magic_test_set_as_eigen_sample: true     # diagnostic only: test labels enter the theory, never a model
+  h2_alpha: 0.01
+
+m1_dense_bandwidth:                        # KRR, alpha chosen by inner CV (Tier 1 folds) at each fixed bandwidth
+  gamma: [0.015625, 0.03125, 0.0625, 0.125, 0.25, 0.5, 1.0, 2.0]   # 2^-6 ... 2^1 (ZZ and Angle)
+  rbf_c: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0]
+  alpha: [0.0001, 0.01, 1.0]
+  seeds: 25
+  zz_small_gamma:
+    n_points: 500
+    fd_step: 1.0e-5
+
+m3_dsweep:
+  d: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  magic_max_d: 10
+  hm_min_d: 3
+  n_points: 500
+  gamma: [0.03125, 0.125, 0.5, 1.0, 2.0]
+  vqc:
+    L: [1, 4]
+    gamma: [0.25, 1.0]
+    n_inits: 128
+    inputs_per_dataset: 8
+    batch: 64
+    seed: 4402
+  fit_min_d: 4
+
+m4_double_descent:
+  d: [3, 4, 5]
+  alpha: 0.01
+  zz_gamma: [0.5, 1.0, 2.0]
+  angle_gamma: [0.5, 1.0, 2.0]
+  rbf_c: [0.3, 1.0, 3.0]
+  N: [16, 27, 32, 48, 64, 81, 96, 128, 192, 243, 256, 384, 512, 768, 1024]
+  N_extra_d5: [1536, 2048]
+  synthetic_pool_size: {3: 2000, 4: 2000, 5: 4000}     # d = 4 reuses the Tier 1 data
+  synthetic_test_size: 2000
+  magic_eigen_sample_size: 4000
+  seeds: 25
+  predictions:
+    P1: "QKRR-ZZ, gamma in {1, 2}: argmax_N mean test MSE = 4^d on HM, TC, MAGIC (and Ad-hoc at gamma = 1)"
+    P2: "QKRR-Angle: argmax_N mean test MSE <= 3^d"
+    P3: "RBF-KRR: no maximum at N = 4^d beyond its smooth spectrum"
+
+o1_phase_features:
+  dataset: adhoc_zz
+  d: [4, 8]
+  scale: 2.0                                # raw coordinates u = 2x in [0, 2 pi] = the generating map
+  feature_sets: [phases, trig_phases]
+  models: [RBF-SVM, RBF-KRR, GBDT, MLP, LogReg]
+  seeds: 25
+  rule: "within 0.01 AULC of a ZZ kernel at d = 4 -> reproducible classically; >= 0.05 below at both d -> needs interference"
+
+m5_equivalence:
+  margin: 0.01
+  alpha_level: 0.05
+  ci_level: 0.90
+  n_bootstrap: 10000
+  bootstrap_seed: 2027
+  contrasts:
+    angle_vs_rbf: [[QSVM-Angle, RBF-SVM], [QKRR-Angle, RBF-KRR]]
+    angle_vs_vqc: [[QSVM-Angle, VQC-L4], [QKRR-Angle, VQC-L4]]

@@ -1,0 +1,86 @@
+% main_7.tex -- editorial draft using the quantumarticle class (two-column).
+% Every number in the text is followed on the same line by a comment with its number_bank.csv ID
+% (handoff/number_bank.csv, results commit 54da5d6). Tokens in those comments:
+%   <ID>            a row of handoff/number_bank.csv (or handoff/number_bank_additions.csv); printed = display string
+%   cfg:<v>@<src>   a design constant read from the config / preregistration / decision log, NOT yet in the bank
+%   ver:<v>         a software or hardware version string (not a data value)
+%   date:<v>        a calendar date taken from the git history or the decision log
+%   formula:<v>     a constant inside a formula (e.g. the 2 in x/2)
+% Check with: python3 tools/check_numbers.py  (run from manuscript/)
+\documentclass[a4paper,twocolumn,unpublished]{quantumarticle}
+\pdfoutput=1
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,placeins}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+\usepackage{xurl}  % lets long URLs in the bibliography break at any character
+
+\graphicspath{{figures/}}
+
+% ragged-right table columns
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% let full-width floats sit at the top of a page with the text below them
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{dbltopnumber}{2}
+
+% model names, kept identical everywhere (handoff Part C.3)
+\newcommand{\m}[1]{\textsf{#1}}
+% placeholder marker for details still to be filled in (author block, URLs, DOI)
+\newcommand{\placeholder}[1]{\textcolor{red}{[#1]}}
+
+\makeatletter
+\def\switch@array{}
+\renewcommand{\email}[2][]{\@email{#1}{\href{mailto:#2}{\nolinkurl{#2}}}}
+\makeatother
+
+\externaldocument[ext-][nocite]{main_7_supplement}
+\begin{document}
+
+% Working title from handoff Part C.1; title and abstract are written last.
+\title{Feature-map dependence of low-data learning curves in quantum classifiers: a preregistered benchmark of kernel and variational models}
+
+\author{Farhad Amanolahi}
+\email{farhadamaniphysics@gmail.com}
+\thanks{\placeholder{ORCID pending}}
+\affiliation{Department of Physics, Shahid Chamran University of Ahvaz}
+\author{Davood Afshar}
+\email{da_afshar@yahoo.com}
+\thanks{\placeholder{ORCID pending}}
+\affiliation{Department of Physics, Shahid Chamran University of Ahvaz}
+\author{Hakimeh Jaghouri}
+\email{j.jaghouri@gmail.com}
+\thanks{\placeholder{ORCID pending}}
+\affiliation{Department of Physics, Shahid Chamran University of Ahvaz}
+
+\maketitle
+
+\begin{abstract}
+Fixed-size benchmarks cannot show how quantum classifiers learn as labelled examples accumulate. In preregistered noiseless simulations, we paired models across 25 seeds at four and eight qubits, with $N=8$ to $1{,}024$ labelled examples. We compared quantum kernel support-vector machines (QSVM) and ridge regressors with ZZ and angle encodings, variational quantum circuits (VQC; run to $N=512$ at eight qubits) and five tuned classical baselines on two synthetic generators (Hidden Manifold, Two Curves), MAGIC telescope events and a circuit-labelled control. Where required, preprocessing was fitted on an unlabelled pool. On ordinary tasks (the synthetic and telescope data), quantum models showed no consistent low-data advantage over classical baselines selected on test results. In all 39 ordinary-task quantum model-panel cells, median test area under the receiver operating characteristic (ROC) curve (AUC) was higher at the largest evaluated than at the smallest training size (post hoc). Train--test gaps generally narrowed, but remained large for eight-qubit ZZ kernels on MAGIC (preregistered). In a registered follow-up, product-state angle kernels were equivalent to tuned radial-basis-function (RBF) kernels in 10 of 12 ordinary-task comparisons at a 0.01 margin in area under the learning curve (AULC). Four-qubit Two Curves favoured RBF. Post hoc, ZZ kernels trailed angle kernels on every ordinary panel on the preregistered grid, and both alternative kernel grids (widened and width-matched) narrowed the absolute ZZ--Angle AULC difference in both kernel families. QSVMs failed preregistered tests for matching or exceeding VQC performance at $N\leq64$ and varying less. All 10 Holm-significant VQC wins were against QSVM-ZZ on the primary grid, confounding model family, encoding and grid. Angle kernels were equivalent to the four-layer VQC in 11 of 16 comparisons (eight panels, two of them near-chance controls; registered). On the four-qubit control built to favour ZZ, QSVM-ZZ and the four-layer ZZ VQC led test-selected boosted trees by paired medians of $+0.358$ (preregistered) and $+0.261$ AULC (registered). QSVM-ZZ median AULC was 0.871 on the primary grid, which contained the generating bandwidth ($\gamma=2$), and 0.510 on the width-matched grid, which excluded it and was chosen after the main results; on the eight-qubit control it was 0.538 (primary grid). For the tested gate order, the one-layer VQC's single-qubit readout is exactly insensitive to the first input for any trained parameters, which confounds the four-qubit Two Curves depth gain (four-layer minus one-layer VQC). A lead's interpretation depends on where along the curve it appears, which baseline defines it and which bandwidths were searched. % DES.seeds DES.N.min DES.N.max DES.amend1.max_N PH.improve.cells_up cfg:10@angle-rbf-equivalence.csv cfg:12@angle-rbf-equivalence.csv DES.tost_margin DES.h1_max_N T1.H1.vqc_sig_better M5.angle_vs_vqc.count0.01 DES.M5.family.angle_vs_vqc T1.H3.ADHOC-4.QSVM-ZZ R2.bestc.ADHOC-4 T1.AULC.ADHOC-4.QSVM-ZZ DES.adhoc.generating_gamma R4.AULC.ADHOC-4.QSVM-ZZ T1.AULC.ADHOC-8.QSVM-ZZ
+\end{abstract}
+\par\smallskip\noindent\textbf{Keywords:} quantum classification, learning curves, quantum kernels\par
+\input{sections/01_introduction}
+\input{sections/03_setup}
+\input{sections/04_1_rq1}
+\input{sections/04_2_rq2}
+\input{sections/04_depth}
+\input{sections/04_4_robustness}
+\input{sections/09_conclusion}
+\input{sections/10_statements}
+\bibliographystyle{quantum}
+\bibliography{references}
+\clearpage\appendix
+\input{sections/technical}
+\end{document}

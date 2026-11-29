@@ -1,0 +1,28 @@
+\FloatBarrier
+\subsection{Circuit depth and the measured observable}\label{sec:rq2}
+Depth gain in Fig.~\ref{fig:family}(b) is the median paired difference in AULC between the four-layer and one-layer circuits, integrated over their shared range of training sizes.
+\paragraph{Depth and readout.} On Two Curves, \m{VQC-L4} exceeds \m{VQC-L1} by $+0.204$ $[+0.186, +0.221]$ AULC at $d=4$ and by $+0.135$ $[+0.129, +0.168]$ at $d=8$. % T1.H2b.gain.TC-4 DES.qubits.d4 T1.H2b.gain.TC-8 DES.qubits.d8
+At both qubit counts each other dataset has an absolute median gain below 0.010 AULC. % formula:0.010
+The gain on Two Curves exceeds the gain on every other dataset by at least $+0.125$ $[+0.119, +0.159]$ (H2b, preregistered, supported; Fig.~\ref{fig:family}(b)). % T1.H2b.tc_minus.HM-8
+With the implemented CNOT order and single-qubit readout, \m{VQC-L1}'s output is independent of the first input feature $x_0$ for any trained parameter values (Appendix~\ref{app:physics}).
+The original depth contrast therefore also changes access to that feature.
+
+In the registered Two Curves follow-up at $d=4$, reading out all qubits improved paired AULC by $+0.090$ $[+0.085, +0.111]$. % DES.qubits.d4 R6.VQC-L1-AllZ-VQC-L1
+The four-layer model still led the all-qubit variant by $+0.101$ $[+0.090, +0.107]$ AULC (both brackets show 95\% intervals). % R6.VQC-L4-VQC-L1-AllZ DES.ci_level
+The medians of paired differences need not sum to the original contrast or equal differences of marginal medians. These comparisons do not identify what fraction of the original contrast was caused by access to the first feature.
+
+At $d=8$, dropping $x_0$ had small observed effects in the tested RBF models. The post hoc check concerns those models and does not establish the cause of the VQC difference (Supplement Section~\ref{ext-app:lightcone}). % DES.qubits.d8
+
+Re-uploading can widen the set of accessible frequencies~\cite{schuld2021effect}. The present measurements establish the readout identity and the performance change for these circuits; the learned Fourier coefficients were not measured.
+
+\paragraph{Separating endpoint performance from the integral.} On Two Curves the four-layer model reaches test AUC 0.945 at the four-qubit endpoint and 0.983 at the capped eight-qubit endpoint. The corresponding one-layer scores plateau at 0.686 and 0.808. % T1.AUC.TC-4.VQC-L4.N1024 T1.AUC.TC-8.VQC-L4.N512 T1.AUC.TC-4.VQC-L1.N1024 T1.AUC.TC-8.VQC-L1.N512
+These endpoint scores show where the models finish. The depth gains in Fig.~\ref{fig:family}(b) instead average over the common log-size window within each seed. The four-qubit AllZ curve reaches an intermediate median test AUC of 0.772 at the largest size. % R6.AUC.TC-4.VQC-L1-AllZ.N1024
+Its median AULC is 0.725, compared with 0.627 for the original shallow model and 0.834 for the four-layer model. % R6.AULC.TC-4.VQC-L1-AllZ R6.aulc.VQC-L1 R6.aulc.VQC-L4
+Subtracting two entries in this last comparison subtracts marginal medians. The reported readout contrast was computed on matched seed pairs first, so its value need not equal that subtraction.
+
+Propagating the measured operator backwards through the ordered ring in Fig.~\ref{fig:architecture}(b) gives $C^\dagger Z_0 C=I_0\otimes Z_1\cdots Z_{d-1}$. The rotations before the ring act separately on each wire. On the first wire they conjugate the identity to itself, regardless of the angle supplied by the example or the fitted rotation. This is a statement about every allowed parameter setting of the one-layer circuit. It requires no averaging over seeds. The all-qubit readout includes other observables with different support, so the cancellation argument for the original output does not apply to their mean.
+
+\paragraph{Which feature was suppressed?} A separate post hoc check used RBF learners and removed one coordinate at a time. On four-qubit Two Curves dropping the first coordinate cost RBF-SVM $+0.103$ $[+0.090,+0.119]$ AULC. Dropping the last cost $+0.003$ $[-0.001,+0.006]$. % PH.lightcone.TC-4.RBF-SVM.drop_x0 PH.lightcone.TC-4.RBF-SVM.drop_last
+Here the sign denotes the loss on removing a feature, so a large positive value indicates that the complete representation was more useful. The contrast makes it plausible that the particular coordinate absent from the shallow readout matters on this dataset. Removing a coordinate before fitting an RBF model, however, does not reproduce changing the observable of a variational circuit. At eight qubits the RBF feature-removal costs were small even though the depth contrast remained sizeable. The two experiments therefore have distinct evidential roles.
+
+The measured AllZ comparison, in contrast, uses independently trained predictors paired by their training subsets. Changing the observable permits a dependence on the first coordinate but also changes how the other coordinates enter the output. Adding layers further changes the functions that can be represented and the optimisation problem. The remaining depth contrast therefore quantifies what the deeper model achieved against the specified alternative readout; it is not an estimate of a pure effect of depth.

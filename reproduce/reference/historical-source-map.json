@@ -1,0 +1,51 @@
+{
+  "RUN_SUMMARY_COMPACT.md": "reproduce/reference/execution/tier1.json",
+  "angle-rbf-equivalence.csv": "reproduction-output/quick/supplement/angle-rbf-equivalence.csv",
+  "audit/phase10/build_main_5.5/cells.csv": "reproduce/reference/magic_prior/cells.csv",
+  "audit/phase10/build_main_5.5/verification.json": "reproduce/reference/magic_prior/verification.json",
+  "audit/phase1_followup_2026-11-10/redacted_logs/launcher_run_20261028-133419.log": "reproduce/reference/execution/windows-runner.json",
+  "computed from aulc_per_seed.csv (as M5)": "results/tier1/analysis/aulc_per_seed.csv",
+  "configs/followup.yaml (o1_phase_features.scale: 2.0); src/qlowdata/preprocess.py (adhoc_zz: x/2)": [
+    "configs/followup.yaml",
+    "src/qlowdata/preprocess.py"
+  ],
+  "figures": "reproduce/paper/figures",
+  "m5_equivalence/tost.csv": "results/followup/m5_equivalence/tost.csv",
+  "m5_equivalence/tost.csv; r4_angle_vs_rbf_tost.csv; r5_angle_vs_rbf_tost.csv": [
+    "results/followup/m5_equivalence/tost.csv",
+    "results/r39/analysis/r4_angle_vs_rbf_tost.csv",
+    "results/r39/analysis/r5_angle_vs_rbf_tost.csv"
+  ],
+  "r4_angle_vs_rbf_tost.csv": "results/r39/analysis/r4_angle_vs_rbf_tost.csv",
+  "r5_angle_vs_rbf_tost.csv": "results/r39/analysis/r5_angle_vs_rbf_tost.csv",
+  "results/r39/*/runs_all.parquet": [
+    "results/r39/r2/runs_all.parquet",
+    "results/r39/r3_s100/runs_all.parquet",
+    "results/r39/r3_s1000/runs_all.parquet",
+    "results/r39/r3_s10000/runs_all.parquet",
+    "results/r39/r4/runs_all.parquet",
+    "results/r39/r5_k1/runs_all.parquet",
+    "results/r39/r5_k2/runs_all.parquet",
+    "results/r39/r6/runs_all.parquet"
+  ],
+  "results/r39/logs/launcher_run_*.log": "reproduce/reference/execution/r2-r6-sessions.csv",
+  "results/tier1/analysis/aulc_per_seed.csv (+ runs_all for N<=512 at d=8)": [
+    "results/tier1/analysis/aulc_per_seed.csv",
+    "results/tier1/runs_all.parquet"
+  ],
+  "results/tier1/analysis/aulc_per_seed.csv (+ runs_all for N<=512)": [
+    "results/tier1/analysis/aulc_per_seed.csv",
+    "results/tier1/runs_all.parquet"
+  ],
+  "results/tier1/runs_all.parquet; results/r39/r2/runs_all.parquet": [
+    "results/tier1/runs_all.parquet",
+    "results/r39/r2/runs_all.parquet"
+  ],
+  "src/qlowdata/models.py (mlp_width)": "src/qlowdata/models.py",
+  "src/qlowdata/models.py (vqc_n_params)": "src/qlowdata/models.py",
+  "tables/PHX_tost_vs_best_classical.csv": "handoff/tables/PHX_tost_vs_best_classical.csv",
+  "tables/fig3a_best_quantum_vs_best_classical.csv": "handoff/tables/fig3a_best_quantum_vs_best_classical.csv",
+  "tables/fig3b_quantum_minus_best_classical_at_each_N.csv": "handoff/tables/fig3b_quantum_minus_best_classical_at_each_N.csv",
+  "tables/fig3b_quantum_minus_best_classical_per_N.csv": "handoff/tables/fig3b_quantum_minus_best_classical_per_N.csv",
+  "tables/percell_T1.csv": "handoff/tables/percell_T1.csv"
+}

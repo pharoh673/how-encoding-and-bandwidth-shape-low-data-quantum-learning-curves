@@ -1,0 +1,10 @@
+{
+  "status": "finished",
+  "post_hoc": true,
+  "completed": 2175,
+  "total": 2175,
+  "worker_hours": 6.386930108083339,
+  "pilot_completed": 20,
+  "projected_worker_hours": 6.386930108083339,
+  "cap_worker_hours": 8.0
+}

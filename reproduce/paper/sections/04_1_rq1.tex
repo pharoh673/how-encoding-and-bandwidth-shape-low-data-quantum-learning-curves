@@ -1,0 +1,106 @@
+\section{Results and Discussion}\label{sec:results}
+\subsection{Learning curves and classical reference levels}\label{sec:rq1}\label{sec:rq3}
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{learning_curves_and_gaps}
+\caption{Test AUC versus training size. Rows (a) and (b) show $d=4$ and $d=8$. % DES.qubits.d4 DES.qubits.d8
+Columns are Hidden Manifold, Two Curves, MAGIC and Ad-hoc ZZ. Lines are medians and light bands are interquartile ranges over 25 seeds. % DES.seeds
+Markers appear only at $N=8,32,128,512$. % DES.N.min DES.N.grid.32 DES.N.grid.128 DES.N.grid.512
+At $d=8$ the VQC curves stop at $N=512$, and the registered \m{VQC-ZZ-L4} appears only on Ad-hoc ZZ. % DES.qubits.d8 DES.amend1.max_N
+The shared display range is 0.45 to 1.02. \m{QSVM-Angle}, \m{VQC-L4} and \m{RBF-SVM} overlap on most panels. % cfg:0.45@figures cfg:1.02@figures
+On Ad-hoc ZZ at $d=8$, the models other than \m{QSVM-ZZ} stay near chance (AUC 0.5). Supplement Section~\ref{ext-app:curves} shows the full model set.} % DES.qubits.d8 formula:0.5
+\label{fig:curves}
+\end{figure*}
+\paragraph{Learning curves and gaps.} In 39 of 39 observed quantum model--panel cells on the ordinary panels, % PH.improve.cells_up PH.improve.cells
+median test AUC was higher at the largest evaluated size than at $N=8$. The smallest increase was 0.048 AUC % DES.N.min PH.improve.min_rise
+(post hoc endpoint comparison; Fig.~\ref{fig:curves}(a) and (b) and Supplement Section~\ref{ext-app:curves}).
+This is an endpoint comparison. A higher final score does not imply monotonic improvement at every intermediate size. A rising test curve also leaves open how much better the model ranks its own training points than unseen points. The gap figure compares these two scores for each refit at the same size.
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{learning_curves_gaps_companion}
+\caption{Train--test AUC gap versus training size, companion to Figure~\ref{fig:curves}. Rows (a) and (b) show $d=4$ and $d=8$. % DES.qubits.d4 DES.qubits.d8
+Columns are Hidden Manifold, Two Curves, MAGIC and Ad-hoc ZZ. Lines are medians and light bands are interquartile ranges over 25 seeds. % DES.seeds
+Markers appear only at $N=8,32,128,512$. % DES.N.min DES.N.grid.32 DES.N.grid.128 DES.N.grid.512
+At $d=8$ the VQC curves stop at $N=512$, and the registered \m{VQC-ZZ-L4} appears only on Ad-hoc ZZ. % DES.qubits.d8 DES.amend1.max_N
+The dotted line marks zero gap. The panels share a vertical scale spanning the plotted intervals.}
+\label{fig:curves_gaps}
+\end{figure*}
+Figure~\ref{fig:curves_gaps} shows the train--test gaps. The median over
+the ordinary panels falls from
+0.26--0.44 AUC at $N=8$ (range over the seven quantum models) to 0.060--0.200 at $N=64$ and to at most % HL.GAP.N8.aggmin HL.GAP.N8.aggmax DES.N.min HL.GAP.N64.aggmin HL.GAP.N64.aggmax DES.N.grid.64
+0.025 at the largest $N$ ($1{,}024$, or $512$ for the capped VQCs). This describes medians over panels. Per % HL.GAP.Nmax.aggmax DES.N.max DES.amend1.max_N
+panel, the ZZ kernels on MAGIC at $d=8$ still have a gap of 0.18--0.22 at $N=1{,}024$ (preregistered), the % DES.qubits.d8 HL.GAP.Nmax.ZZ.MAGIC8.min HL.GAP.Nmax.ZZ.MAGIC8.max DES.N.max
+largest of any quantum model; the next largest is 0.091 (\m{QKRR-ZZ} on MAGIC at $d=4$), and \m{VQC-ZZ-L4} % HL.GAP.Nmax.panelmax.excl_ZZ_MAGIC8 DES.qubits.d4
+keeps 0.057 on MAGIC (registered follow-up). On the circuit-labelled control the picture is different: the % HL.VQCZZ.gap.Nmax.ord.max
+ZZ-encoded models learn, while the angle-encoded models stay near chance (AULC 0.511 for \m{QSVM-Angle} at % T1.AULC.ADHOC-4.QSVM-Angle
+$d=4$; Sec.~\ref{sec:rq3}). % DES.qubits.d4
+
+\paragraph{Cross-validation optimism.} The CV optimism of the
+selected configuration is largest at $N=8$, up to 0.30 in a single panel (\m{VQC-ZZ-L4} on Hidden Manifold at % DES.N.min HL.OPT.N8.panelmax
+$d=4$), and stays at or below $0.02$ on every panel without quantum structure from $N=128$--$256$ for the % DES.qubits.d4 PH.OPT.within_threshold HL.OPT.Nwithin.T1.min HL.OPT.Nwithin.T1.max
+preregistered quantum models and from $N=256$ for \m{VQC-ZZ-L4} (post hoc threshold). At small $N$, % HL.OPT.Nwithin.VQCZZ
+the cross-validation score therefore overstates the test AUC, which matters for any benchmark that reports
+tuned scores at a few dozen samples.
+
+A small gap can arise at either high or low test AUC. In particular, the large remaining MAGIC gaps coexist with better endpoint test performance: the ZZ models still rank their training examples more successfully than held-out events. Conversely, near-chance performance on both training and test data would also produce a small gap. Reading the two figures together separates these cases. Optimism uses the selected validation score, whereas the train--test gap uses the training score after refitting.
+\paragraph{Equivalence against named RBF baselines.} The primary classical comparison pairs each product-state angle kernel with its tuned RBF counterpart using the same loss. The pairs are \m{QSVM-Angle} with \m{RBF-SVM} and \m{QKRR-Angle} with \m{RBF-KRR}. On the preregistered grid, the registered Holm-adjusted shifted signed-rank rule passed 10/12 comparisons on ordinary panels and 4/4 on the control, for 14/16 overall. % cfg:10@audit/phase10/scientific_diagnostic_review_2026-11-16/equivalence_cells.csv cfg:12@audit/phase10/scientific_diagnostic_review_2026-11-16/equivalence_cells.csv cfg:4@audit/phase10/scientific_diagnostic_review_2026-11-16/equivalence_cells.csv cfg:4@audit/phase10/scientific_diagnostic_review_2026-11-16/equivalence_cells.csv M5.angle_vs_rbf.count0.01 DES.M5.family.angle_vs_rbf
+The 0.01 AULC margin bounds the difference in log-size-weighted mean test AUC to one percentage point. An equivalence pass concerns the integrated curve and allows larger gaps at particular sizes. % DES.tost_margin
+At the same margin, the post hoc median-tail criterion passed 13/16 (Table~\ref{tab:named}). Four-qubit Two Curves was the persistent exception under both criteria: its angle kernels stayed below RBF on every grid and generator instance tested by 0.014--0.039 AULC (Sec.~\ref{sec:robust}). % PH.eqtail.M5.rbf.count DES.M5.family.angle_vs_rbf TC4.angle_minus_rbf.min_abs TC4.angle_minus_rbf.max_abs
+\begin{table*}[tbp]\centering
+\caption{Angle minus its named RBF counterpart over the full training range on the primary grid (registered follow-up). Cells show paired median AULC differences and 90\% bootstrap intervals. The last two columns give the Holm-adjusted decisions at a margin of 0.01 AULC under the registered shifted signed-rank rule and the post hoc median-tail criterion. % DES.tost.ci_level DES.tost_margin
+Under the registered rule, 10/12 ordinary-panel comparisons and 4/4 control comparisons passed, for 14/16 overall. The post hoc median-tail criterion passed 13/16 overall. Four-qubit Two Curves failed both criteria for both losses.} % cfg:10@audit/phase10/scientific_diagnostic_review_2026-11-16/equivalence_cells.csv cfg:12@audit/phase10/scientific_diagnostic_review_2026-11-16/equivalence_cells.csv cfg:4@audit/phase10/scientific_diagnostic_review_2026-11-16/equivalence_cells.csv cfg:4@audit/phase10/scientific_diagnostic_review_2026-11-16/equivalence_cells.csv M5.angle_vs_rbf.count0.01 DES.M5.family.angle_vs_rbf PH.eqtail.M5.rbf.count DES.M5.family.angle_vs_rbf
+\label{tab:named}
+\begin{tabular}{@{}lrrll@{}}\toprule
+Panel & SVM difference & Ridge difference & Registered & Median tails\\\midrule
+Hidden Manifold, $d=4$ & $-0.002$ $[-0.003, -0.001]$ & $-0.002$ $[-0.003, -0.001]$ & Both & Both\\ % DES.qubits.d4 M5.angle_vs_rbf.HM-4.QSVM-Angle-RBF-SVM M5.angle_vs_rbf.HM-4.QKRR-Angle-RBF-KRR
+Hidden Manifold, $d=8$ & $+0.000$ $[-0.000, +0.001]$ & $-0.000$ $[-0.002, +0.001]$ & Both & Both\\ % DES.qubits.d8 M5.angle_vs_rbf.HM-8.QSVM-Angle-RBF-SVM M5.angle_vs_rbf.HM-8.QKRR-Angle-RBF-KRR
+Two Curves, $d=4$ & $-0.023$ $[-0.025, -0.016]$ & $-0.015$ $[-0.021, -0.012]$ & Neither & Neither\\ % DES.qubits.d4 M5.angle_vs_rbf.TC-4.QSVM-Angle-RBF-SVM M5.angle_vs_rbf.TC-4.QKRR-Angle-RBF-KRR
+Two Curves, $d=8$ & $-0.003$ $[-0.004, -0.001]$ & $-0.003$ $[-0.007, -0.001]$ & Both & SVM only\\ % DES.qubits.d8 M5.angle_vs_rbf.TC-8.QSVM-Angle-RBF-SVM M5.angle_vs_rbf.TC-8.QKRR-Angle-RBF-KRR
+MAGIC, $d=4$ & $-0.000$ $[-0.001, +0.001]$ & $-0.002$ $[-0.003, -0.000]$ & Both & Both\\ % DES.qubits.d4 M5.angle_vs_rbf.MAGIC-4.QSVM-Angle-RBF-SVM M5.angle_vs_rbf.MAGIC-4.QKRR-Angle-RBF-KRR
+MAGIC, $d=8$ & $-0.002$ $[-0.003, -0.001]$ & $-0.003$ $[-0.005, -0.002]$ & Both & Both\\ % DES.qubits.d8 M5.angle_vs_rbf.MAGIC-8.QSVM-Angle-RBF-SVM M5.angle_vs_rbf.MAGIC-8.QKRR-Angle-RBF-KRR
+Ad-hoc ZZ, $d=4$ & $+0.002$ $[-0.003, +0.007]$ & $+0.001$ $[+0.000, +0.005]$ & Both & Both\\ % DES.qubits.d4 M5.angle_vs_rbf.ADHOC-4.QSVM-Angle-RBF-SVM M5.angle_vs_rbf.ADHOC-4.QKRR-Angle-RBF-KRR
+Ad-hoc ZZ, $d=8$ & $+0.001$ $[-0.001, +0.003]$ & $+0.001$ $[-0.000, +0.002]$ & Both & Both\\ % DES.qubits.d8 M5.angle_vs_rbf.ADHOC-8.QSVM-Angle-RBF-SVM M5.angle_vs_rbf.ADHOC-8.QKRR-Angle-RBF-KRR
+\bottomrule\end{tabular}\end{table*}
+Table~\ref{tab:named} gives the contrast behind the equivalence count. Negative values mean that the named classical counterpart had the higher paired median integrated score. A small negative value need not prevent an equivalence pass: the question is whether the paired shift can be placed within the prespecified margin. Conversely, visually overlapping interquartile bands on two separate learning curves do not establish equivalence. They describe variation in each score separately, while the hypothesis concerns the differences obtained when the two learners see the same labelled subset.
+
+The four-qubit Two Curves result is informative because it persists when the loss is changed. The RBF learner is ahead for both the margin and ridge comparisons on that panel. Yet these are comparisons to two specific classical kernels, each tuned by cross-validation. Their outcome cannot stand in for a comparison against a tree ensemble or a neural network, whose score might outrank either named member of the pair. The panel-selected analysis below asks that separate question.
+
+\paragraph{What the sensitivity changes.} The registered test uses signed ranks and assumes a location model. The post hoc criterion uses exact tail counts and asks whether the median lies inside the same margin without assuming symmetry (Sec.~\ref{sec:stats}). On the original eight-qubit Two Curves panel the ridge comparison passed under the registered rule and did not pass under the median-tail criterion. Its seed differences are reused in the new-instance register for the original task. In the other direction, both named comparisons passed the median-tail criterion on a new four-qubit Hidden Manifold instance where they had failed the registered criterion. Supplement Section~\ref{ext-app:eq_sensitivity} gives every family and the shared comparison. Neither a replay of the original test nor a change of classification validates the location assumptions.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{quantum_vs_best_classical}
+\caption{Descriptive comparisons with test-selected classical baselines. (a) Medians of paired AULC differences and 95\% confidence intervals for QSVM-ZZ, QSVM-Angle, VQC-L4 and VQC-ZZ-L4 versus the panel's classical model selected retrospectively by median test AULC. Kernel comparisons use the full range and $d=8$ VQC comparisons use the shared range through $N=512$. Ad-hoc ZZ has a separate vertical scale. Figure~\ref{ext-fig:app_classical} shows the other models. (b) Medians of paired test-AUC differences and pointwise 95\% confidence intervals for QSVM-ZZ, QSVM-Angle and VQC-ZZ-L4 versus the classical model selected retrospectively by median test AUC at each $N$ (post hoc, pool-fitted preprocessing). The intervals in both panels condition on the selected comparator and omit selection uncertainty. The zero lines and shaded $\pm0.01$ bands are visual references in AULC for (a) and test AUC for (b). On Ad-hoc ZZ the first sampled size from which all subsequent pointwise intervals for QSVM-ZZ lie above zero is $N=16$ for $d=4$ and $N=256$ for $d=8$.} % DES.ci_level DES.qubits.d8 DES.amend1.max_N DES.ci_level DES.tost_margin HL.onsetN.ADHOC-4.QSVM-ZZ DES.qubits.d4 HL.onsetN.ADHOC-8.QSVM-ZZ DES.qubits.d8
+\label{fig:classical}
+\end{figure*}
+
+\paragraph{Descriptive comparisons with test-selected classical models.} On the original ordinary panels, 4 of 282 post hoc model--panel--size comparisons met the historical Holm-adjusted criterion for a quantum model to lead the selected classical comparator. % PH.ahead.sig PH.ahead.cells
+All occurred at the largest sampled size. The largest ordinary-panel lead that met this criterion was $+0.003$ test AUC at $N=1{,}024$, for \m{VQC-L4} on Hidden Manifold at $d=4$ (paired median). % PH.ahead.sig.hidde4.VQC-L4.N1024 DES.N.max DES.qubits.d4
+The tests treated the classical model selected by median test AULC for that panel as fixed. The separate per-size envelope chooses the classical model anew at each training size (Fig.~\ref{fig:classical}(b)). The recorded tests condition on the selected identity, so post-selection inference remains open.
+
+The four-qubit VQCs reached $N=1{,}024$. Eight-qubit VQC curves stopped at $N=512$, so their performance at $N=1{,}024$ is unmeasured. The eight-qubit MAGIC lead at that endpoint was for \m{QKRR-Angle}. % DES.N.max DES.amend1.max_N DES.N.max
+Across the learning curves, when both model identities were selected by median test AULC, the selected quantum model was 0.002--0.014 AULC below on 5 of the 6 ordinary panels (post hoc). % HL.bestQ_vs_bestC.below.min HL.bestQ_vs_bestC.below.max HL.bestQ_vs_bestC.ord.n_below DES.panels.ordinary
+On MAGIC at $d=8$, the difference was $+0.004$ $[-0.010, +0.011]$ AULC for \m{VQC-L1} versus \m{RBF-SVM} over $N\le512$ (post hoc; Fig.~\ref{ext-fig:app_classical}(a)). % DES.qubits.d8 HL.bestQ_vs_bestC.ahead.MAGIC-8 DES.amend1.max_N
+The single-qubit readout of \m{VQC-L1} is insensitive to $x_0$ (Sec.~\ref{sec:rq2}). The intervals treat both selected identities as fixed.
+
+Kernel optimality for training loss in a fixed feature space~\cite{schuld2021kernel,jerbi2023beyond} gives no corresponding ordering of held-out partial AULC. H1a measures partial AULC for the smallest labelled sets: the ordering depends on the size and duration of the observed differences within that window. Supplement Section~\ref{ext-app:expectations} gives the registered threshold and all decision rules.
+
+\paragraph{Small samples: the preregistered contrasts.} All 10 Holm-significant VQC wins were against \m{QSVM-ZZ}. % T1.H1.vqc_better.QSVM-ZZ
+There were none against \m{QSVM-Angle}. By median paired partial AULC difference, the QSVM was ahead or level in 16 of 32 contrasts. % T1.H1.median_nonneg DES.H1.contrasts
+H1a was not supported. On the tested grids, the wins were in comparisons that change both model family and encoding. The absence of significant wins against \m{QSVM-Angle} leaves parity open.
+
+QSVMs had lower spread in 15 of 32 contrasts: 11 of 16 for \m{QSVM-Angle} and 4 of 16 for \m{QSVM-ZZ}. % T1.H1.lower_iqr DES.H1.contrasts T1.H1.lower_iqr.QSVM-Angle formula:16 T1.H1.lower_iqr.QSVM-ZZ formula:16
+Spread is the across-seed interquartile range of test AUC averaged over sampled sizes at $N\le64$. % DES.h1_max_N
+The registered criterion required lower QSVM spread in at least 24 of 32 contrasts, so H1b was not supported. % DES.H1b.min_contrasts DES.H1.contrasts
+The split counts how often the QSVM had lower spread. Magnitudes and equivalence are separate questions, and this split is descriptive rather than a test of encoding differences.
+
+\paragraph{How the baseline changes along a curve.} With preprocessing fitted on the full pool, the median across ordinary panels of the QSVM-ZZ test-AUC difference against the panel-selected classical learner was $-0.140$ in the small-size band $N\le64$ and $-0.024$ at $N\ge256$ (post hoc). % PHX.shortfall.le64.QSVM-ZZ DES.h1_max_N PHX.shortfall.ge256.QSVM-ZZ DES.N.grid.256
+Those values summarise sizes within a band with the comparator fixed. The per-size envelope in Fig.~\ref{fig:classical}(b) may choose a different classical learner at a neighbouring size. This explains why following the envelope gives a useful check on a particular training size but does not describe the learning curve of one deployable classical model.
+
+At the largest ordinary-panel size the Hidden Manifold leads were $+0.002$ test AUC for QSVM-ZZ and $+0.001$ for QKRR-ZZ, alongside the four-layer VQC lead. On eight-qubit MAGIC the QKRR-Angle lead was $+0.002$ test AUC (post hoc). % PH.ahead.sig.hidde4.QSVM-ZZ.N1024 PH.ahead.sig.hidde4.QKRR-ZZ.N1024 PH.ahead.sig.magic8.QKRR-Angle.N1024
+The same criterion yields a statistically detectable difference for models with different architectures on a particular panel. The rounded magnitudes show why the number of detections cannot describe their practical size. The late differences also carry limited weight in a log-size curve average when earlier sizes show deficits.
+
+A stricter data-access assumption can change the absolute curves as well. In the post hoc training-subset preprocessing check, the estimated QSVM-ZZ shortfall against the named RBF-SVM grew on all ordinary panels except four-qubit MAGIC over the restricted sizes. That check addresses the geometry available from a limited labelled sample; it does not extend to the largest training sizes. In particular, it cannot establish whether the endpoint leads here persist when the transformation must be learned from the labelled examples alone.
+
+\paragraph{Larger predictive advantages on the circuit-labelled control.} At $d=4$ the paired median leads over the selected \m{GBDT} were $+0.358$ $[+0.334, +0.369]$ AULC for \m{QSVM-ZZ} (preregistered) and $+0.261$ $[+0.256, +0.278]$ AULC for \m{VQC-ZZ-L4} (registered follow-up; Fig.~\ref{fig:classical}(a)). % DES.qubits.d4 T1.H3.ADHOC-4.QSVM-ZZ R2.bestc.ADHOC-4
+Thus the ordinary-panel per-size results and the circuit-labelled curve averages answer different questions. The former localise small conditional differences at a specified training size. The latter measure how much predictive separation accumulated over the sampled curve. Figure~\ref{fig:classical} shows both types of comparison.

@@ -1,0 +1,8 @@
+{
+  "git_commit": "cab97ece7e160c49757fbb19324ceb8fb553ecc6",
+  "historical_source": "RUN_SUMMARY_COMPACT.md",
+  "reported_hours": 35.9,
+  "scope": "Completed hybrid sessions. The interrupted initial CPU-only session is excluded.",
+  "sessions": 6,
+  "source_sha256": "552ce001e534859335c93dbadb078f9c688445740b0ae77d08726386336eb4bd"
+}

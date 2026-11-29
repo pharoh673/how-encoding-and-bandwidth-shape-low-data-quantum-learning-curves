@@ -1,0 +1,114 @@
+# Follow-up M1 (DECISIONS.md #37): bandwidth / regularisation robustness of the 6 kernel models.
+# Identical to configs/tier1.yaml except: experiment name, results path, the model list (kernel models only),
+# no random-label runs, and the widened tuning grids below (still exactly 12 configurations per model).
+# Every value here is part of this config's own hash.
+experiment: robustness_bandwidth
+base_seed: 20261016
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  cache: data/cache
+  results: results/robustness_bandwidth
+  figures: figures
+
+datasets:
+  hidden_manifold:
+    id: 0
+    manifold_dim: 3
+    generator_seed: {4: 104, 8: 108}
+  two_curves:
+    id: 1
+    degree: 5
+    offset: 0.1          # author's values (offline_qml_vault/two_curves_d4.npz)
+    noise: 0.05
+    generator_seed: {4: 204, 8: 208}
+  adhoc_zz:
+    id: 2
+    zz_reps: 2
+    calibration_samples: 20000   # draws used to set Delta = median |m(x)|
+    generator_seed: {2: 302, 4: 304, 8: 308}
+  magic:
+    id: 3
+    file: magic/magic04.data
+    test_size: 5000
+    split_seed: 403
+
+synthetic_pool_size: 2000   # balanced
+synthetic_test_size: 2000   # balanced, independent draw from the same generator instance
+
+grid:
+  datasets: [hidden_manifold, two_curves, adhoc_zz, magic]
+  d: [4, 8]
+  N: [8, 16, 32, 64, 128, 256, 512, 1024]
+  seeds: 25
+  models: [QSVM-ZZ, QSVM-Angle, QKRR-ZZ, QKRR-Angle, RBF-SVM, RBF-KRR]
+  random_label_N: []
+  random_labels: decorrelated   # half of each true class -> +1, half -> -1 (exactly 50% agreement)
+
+smoke:
+  datasets: [adhoc_zz, hidden_manifold]
+  d: [4]
+  N: [16, 64]
+  seeds: 3
+  random_label_N: [16, 64]
+
+preprocess:
+  percentiles: [1, 99]
+  target_range: [0.0, 3.141592653589793]
+
+embeddings:
+  zz_reps: 2
+
+training:            # identical loop for VQC and MLP
+  steps: 300
+  optimizer: adam
+  full_batch: true
+
+tuning:
+  n_configs: 12
+  k_small: 5           # k = min(5, N/2) for N <= 16
+  k_large: 3           # k = 3 for N >= 32
+  fold_seed_scope: shared   # shared: same folds for every model/config of a run key (see DECISIONS.md)
+  grids:
+    gamma: [0.03125, 0.125, 0.5, 2.0]     # 2^-5, 2^-3, 2^-1, 2
+    C: [1.0, 10.0, 100.0]
+    alpha: [0.0001, 0.01, 1.0]
+    rbf_c: [0.03, 0.3, 3.0, 30.0]
+    vqc_lr: [0.01, 0.03, 0.1]
+    mlp_lr: [0.003, 0.01, 0.03]
+    mlp_wd: [0.0, 0.0001, 0.001, 0.01]
+    logreg_C_logspace: [-3, 3, 12]
+    gbdt:
+      sample_seed: 7
+      max_depth: [2, 3, 4, null]
+      learning_rate: [0.01, 0.03, 0.1, 0.3]
+      max_iter: [50, 100, 200, 400]
+      min_samples_leaf: [1, 2, 5, 20]   # 3 configs per value -> {1,2,5} always present
+
+diagnostics:
+  s_K_alpha_ref: 0.001
+  n_eigs: 20
+  failed_auc: 0.6
+  geometric:
+    n_points: 500
+    lambdas: [0.0001, 0.001, 0.01, 0.1]
+
+h2:                     # fixed-hyperparameter KRR learning curves + eigenlearning theory
+  alpha: 0.01
+  gamma: [0.5, 1.0, 2.0]          # QKRR-ZZ and QKRR-Angle
+  rbf_c: [0.3, 1.0, 3.0]          # RBF-KRR, gamma_rbf = c / (d * Var(pool)) -- fixed across N
+  eigen_sample_size: 2000         # synthetic: the whole 2,000-point pool; MAGIC: fixed random subset
+  seeds: 25
+
+analysis:
+  n_bootstrap: 10000
+  alpha_level: 0.05
+  bootstrap_seed: 2026
+  h1_max_N: 64
+  power_law_target_N: 512
+  n_target_fraction: 0.9
+
+runtime:
+  n_jobs: 10            # i5-14400: 10 physical cores
+  max_amplitudes_per_batch: 262144   # VQC fit-stacking memory budget (rows * 2^d); ~1.8 GB peak per worker at d=8

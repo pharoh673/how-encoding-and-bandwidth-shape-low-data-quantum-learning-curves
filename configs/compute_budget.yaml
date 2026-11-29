@@ -1,0 +1,16 @@
+# Amendment 1 to the preregistered Tier 1 design (2026-10-18) -- compute budget. See DECISIONS.md #35.
+#
+# configs/tier1.yaml and its config hash (abba29e129210e69) are unchanged. This file is read next to it by
+# qlowdata.run (which units are scheduled) and qlowdata.analysis (which runs enter the analysis). It is not part
+# of the config hash because it does not change how any single run is computed, only which runs exist.
+# It applies to the main grid only (not to --smoke). Ignore it with --no-budget (run and analysis).
+amendment: 1
+date: "2026-10-18"
+reason: >-
+  Compute budget. VQC-L4 at d = 8, N = 1024 takes 22-23 min per run on the GPU (about 5.5 h on a CPU worker);
+  with VQC-L1 at the same size this cell held most of the remaining wall time. Decided during the run from run
+  times only; the analysis had not been run.
+caps:
+  - models: [VQC-L1, VQC-L4]
+    d: [8]
+    max_N: 512

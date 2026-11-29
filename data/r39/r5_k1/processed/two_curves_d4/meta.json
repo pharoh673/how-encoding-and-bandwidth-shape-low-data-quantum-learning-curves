@@ -1,0 +1,62 @@
+{
+ "dataset": "two_curves",
+ "d": 4,
+ "generator_seed": 1204,
+ "degree": 5,
+ "offset": 0.1,
+ "noise": 0.05,
+ "generator": "qml-benchmarks two_curves @95e5a07",
+ "preprocessor": {
+  "rule": "standardize->robust_minmax",
+  "mean": [
+   -0.014455954478877016,
+   -0.015860221208454105,
+   -0.017672730207282168,
+   -0.009764695486717274
+  ],
+  "scale": [
+   0.9817372515262354,
+   0.9893120147586847,
+   0.9899079947178141,
+   0.983882242277237
+  ],
+  "lo": [
+   -1.6172031869012806,
+   -1.395075098095595,
+   -1.5877341519808665,
+   -1.3748486816249803
+  ],
+  "hi": [
+   2.637546318489855,
+   2.5785459041534544,
+   2.4857686607689753,
+   2.6506128836973866
+  ],
+  "percentiles": [
+   1.0,
+   99.0
+  ],
+  "target_range": [
+   0.0,
+   3.141592653589793
+  ]
+ },
+ "n_pool": 2000,
+ "n_test": 2000,
+ "pool_class_counts": {
+  "+1": 1000,
+  "-1": 1000
+ },
+ "test_class_counts": {
+  "+1": 1000,
+  "-1": 1000
+ },
+ "array_sha256": {
+  "X_pool": "dc5eabe1ececc66b90af3bd1105c7c10c318760f3beb6e7cf9c7a80a0a5711b0",
+  "y_pool": "23d18464ce435e8cdb4a57c60d54405acda6c60bd52adca3fdc897b0c472a796",
+  "X_test": "77c7e53e89d18a66f1b87738f808e51f2f6d225ca0646bde533bbe0ea24d5de9",
+  "y_test": "23d18464ce435e8cdb4a57c60d54405acda6c60bd52adca3fdc897b0c472a796",
+  "X_pool_raw": "1939d0415a62cb0aa76be3fce00f62af0afc5f56ca13e997aa85bc5b0feb55f4",
+  "X_test_raw": "969b749252b21f1a676ef19e482dc569a5f97434f8572d7fdbb9ba397ac513ec"
+ }
+}

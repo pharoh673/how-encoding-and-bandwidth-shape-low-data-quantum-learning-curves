@@ -1,0 +1,123 @@
+% appendices/G_compute.tex -- Compute and circuit counts (handoff Part C.5, C.10; DES.compute.*, DES.runs.*).
+% Refer to this appendix by \ref{app:compute}. Its first table prints as G1.
+\section{Compute and circuit counts}\label{app:compute}
+
+Table~\ref{tab:compute} lists the runs and the compute of every experiment. Its times are worker-hours: per-run wall
+times summed over runs that ran in parallel on CPU workers (and, for the VQCs, one GPU process), not elapsed time. The elapsed
+wall-clock time was 35.9~h for the main experiment, in 6 hybrid CPU--GPU sessions (not counting a first CPU-only % DES.wall.T1.hours DES.wall.T1.sessions
+session that the workstation's sleep mode stopped), and 9.3~h for the second set of follow-ups, in 3 launcher sessions; % DES.wall.R2R6.hours DES.wall.R2R6.sessions
+parallel execution explains the difference. Separately, Amendment~1 limited the total compute by capping the VQCs % ref:1
+at $d=8$ to $N\le512$. % DES.qubits.d8 DES.amend1.max_N
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Runs and compute of each experiment. Times are worker-hours: per-run times summed over runs that ran in
+parallel; they are not elapsed time.}
+\label{tab:compute}
+\begin{tabularx}{\columnwidth}{@{}Y r r@{}}
+\toprule
+Experiment & Runs & Worker-hours\\
+\midrule
+main experiment (preregistered)$^{a}$ & 21{,}800 & 373\\ % DES.runs.T1.analysed DES.compute.T1.hours
+widened bandwidth grid & 9{,}600 & 0.7\\ % DES.runs.M1 DES.compute.M1.hours
+\m{VQC-ZZ-L4} & 975 & 45.0\\ % DES.runs.R2 DES.compute.R2.hours
+finite shots, $S=100$ & 6{,}400 & 1.5\\ % DES.R3.S100 DES.runs.R3_S100 DES.compute.R3_S100.hours
+finite shots, $S=1{,}000$ & 6{,}400 & 1.5\\ % DES.R3.S1000 DES.runs.R3_S1000 DES.compute.R3_S1000.hours
+finite shots, $S=10{,}000$ & 6{,}400 & 1.4\\ % DES.R3.S10000 DES.runs.R3_S10000 DES.compute.R3_S10000.hours
+width-matched bandwidth grid & 9{,}600 & 1.0\\ % DES.runs.R4 DES.compute.R4.hours
+new instances, $k=1$ & 7{,}200 & 3.6\\ % DES.R5.k1 DES.runs.R5_K1 DES.compute.R5_K1.hours
+new instances, $k=2$ & 7{,}200 & 3.5\\ % DES.R5.k2 DES.runs.R5_K2 DES.compute.R5_K2.hours
+\m{VQC-L1-AllZ} & 200 & 3.1\\ % DES.runs.R6 DES.compute.R6.hours
+second set of follow-ups, total & 44{,}375 & 61\\ % DES.runs.R2R6.total DES.compute.R2R6.hours
+\bottomrule
+\end{tabularx}
+\\[2pt]
+\parbox{\columnwidth}{\footnotesize $^{a}$Analysed runs. The worker-hours sum all run records of the main experiment,
+including the 24 that finished beyond the Amendment~1 cap; 98\,\% of them are VQC training.} % DES.runs.T1.outside_budget ref:1 DES.compute.T1.vqc_share
+\end{table}
+
+\paragraph{Circuit counts.} All circuits were simulated; no hardware was used. Each run records two counts
+(decision log): the simulator count, the number of statevector or forward evaluations the simulator made, and the
+hardware-equivalent estimate under the counting protocol. For kernels the simulator prepares one statevector
+per data point and bandwidth. The hardware-equivalent protocol counts one circuit setting per Gram entry,
+using the $N(N-1)/2$ training entries per bandwidth during tuning and the training and test entries for the % formula:1 formula:2
+final fit. For a VQC the estimate counts $1+2P$ circuit settings per input and optimisation step by the % formula:1
+parameter-shift rule, with $P=3dL$ trainable angles, in every fold. Table~\ref{tab:circuits} gives the
+medians at three training-set sizes: at $N=1{,}024$ a kernel model has an estimated $2{,}095{,}104$ hardware-equivalent circuits % DES.N.max T1.circ.QSVM-ZZ.d4.N1024.hw.tuning
+for tuning and \m{VQC-L4} at $d=4$ has $715{,}161{,}600$ under the same accounting. A shot count multiplies circuit settings by $S$ when shots per setting are fixed. % DES.qubits.d4 T1.circ.VQC-L4.d4.N1024.hw.tuning
+At the largest training set, one training Gram matrix has an estimated range between $5.2\times10^{7}$ and % DES.shots.train_gram_N1024_S100
+$5.2\times10^{9}$ shots for $S$ between 100 and $10{,}000$ (Table~\ref{tab:shots_gram}), the range of the % DES.shots.train_gram_N1024_S10000 DES.R3.S100 DES.R3.S10000
+finite-shot experiment of Section~\ref{ext-sec:robust}. In simulation, too, the VQCs dominate: of the 372.9 worker-hours % DES.compute.T1.hours.models_total
+of the main experiment, \m{VQC-L4} and \m{VQC-L1} used 299.05 and 67.21, each quantum kernel model 0.12--0.16 % DES.compute.T1.hours.VQC-L4 DES.compute.T1.hours.VQC-L1 DES.compute.T1.hours.QSVM-Angle DES.compute.T1.hours.QKRR-ZZ
+(Table~\ref{tab:circuits}). The estimates are protocol-specific and do not represent measured device costs or lower bounds.
+
+% <<TABLE:F2>>
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Hardware-equivalent shot estimates for the kernel Gram matrices at the largest training set, $S$ per entry, for the $N(N-1)/2$ entries of a training Gram and for a test Gram (not run).} % formula:1 formula:2
+\label{tab:shots_gram}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r@{}}
+\toprule
+Gram matrix & $S$ & Shots\\
+\midrule
+training, $N=1{,}024$ & 100 & $5.2\times10^{7}$\\ % DES.N.max DES.R3.S100 DES.shots.train_gram_N1024_S100
+training, $N=1{,}024$ & 1,000 & $5.2\times10^{8}$\\ % DES.N.max DES.R3.S1000 DES.shots.train_gram_N1024_S1000
+training, $N=1{,}024$ & 10,000 & $5.2\times10^{9}$\\ % DES.N.max DES.R3.S10000 DES.shots.train_gram_N1024_S10000
+test, $2{,}000\times1{,}024$ & 1,000 & $2.0\times10^{9}$\\ % DES.test_synth DES.N.max DES.R3.S1000 DES.shots.test_gram_N1024_S1000
+\bottomrule
+\end{tabular*}
+\end{table}
+% <<END TABLE:F2>>
+
+% <<TABLE:F3>>
+\begin{table*}[tbp]
+\centering
+\footnotesize
+\caption{Circuit counts and compute of the main experiment (preregistered, exploratory). (a) Median count per
+run over the datasets and seeds of a cell: simulator counts (statevector or forward evaluations) and
+hardware-equivalent circuit-setting estimates under the stated protocols, for tuning and for the final fit, which
+includes the test set. The four quantum kernel models have the same counts at both qubit numbers. The VQCs at
+$d=8$ stop at $N=512$ (Amendment~1). (b) Worker-hours per model: tuning and final-fit time summed over all its % DES.qubits.d8 DES.amend1.max_N ref:1
+run records. Final-fit circuit counts are medians over datasets; MAGIC's 5{,}000-point test set gives higher counts than % DES.magic_test
+the 2{,}000-point synthetic test sets.} % DES.test_synth
+\label{tab:circuits}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l r r r r r@{}}
+\toprule
+\multicolumn{7}{@{}l}{\emph{(a) Circuits per run}}\\
+ & & & \multicolumn{2}{c}{simulator} & \multicolumn{2}{c}{hardware-equivalent}\\
+\cmidrule{4-5}\cmidrule{6-7}
+Model & $d$ & $N$ & tuning & final & tuning & final\\
+\midrule
+\m{QSVM-ZZ}, \m{QSVM-Angle}, \m{QKRR-ZZ}, \m{QKRR-Angle} & 4, 8 & 8 & 32 & 2,008 & 112 & 16,028\\ % DES.qubits.d4 DES.qubits.d8 DES.N.min T1.circ.QSVM-ZZ.d4.N8.sim.tuning T1.circ.QSVM-ZZ.d4.N8.sim.final T1.circ.QSVM-ZZ.d4.N8.hw.tuning T1.circ.QSVM-ZZ.d4.N8.hw.final
+ &  & 64 & 256 & 2,064 & 8,064 & 130,016\\ % DES.N.grid.64 T1.circ.QSVM-ZZ.d4.N64.sim.tuning T1.circ.QSVM-ZZ.d4.N64.sim.final T1.circ.QSVM-ZZ.d4.N64.hw.tuning T1.circ.QSVM-ZZ.d4.N64.hw.final
+ &  & 1,024 & 4,096 & 3,024 & 2,095,104 & 2,571,776\\ % DES.N.max T1.circ.QSVM-ZZ.d4.N1024.sim.tuning T1.circ.QSVM-ZZ.d4.N1024.sim.final T1.circ.QSVM-ZZ.d4.N1024.hw.tuning T1.circ.QSVM-ZZ.d4.N1024.hw.final
+\addlinespace
+\m{VQC-L1} & 4 & 8 & 86,496 & 4,408 & 2,160,000 & 60,000\\ % DES.qubits.d4 DES.N.min T1.circ.VQC-L1.d4.N8.sim.tuning T1.circ.VQC-L1.d4.N8.sim.final T1.circ.VQC-L1.d4.N8.hw.tuning T1.circ.VQC-L1.d4.N8.hw.final
+ &  & 64 & 461,568 & 21,264 & 11,520,000 & 480,000\\ % DES.N.grid.64 T1.circ.VQC-L1.d4.N64.sim.tuning T1.circ.VQC-L1.d4.N64.sim.final T1.circ.VQC-L1.d4.N64.hw.tuning T1.circ.VQC-L1.d4.N64.hw.final
+ &  & 1,024 & 7,385,088 & 310,224 & 184,320,000 & 7,680,000\\ % DES.N.max T1.circ.VQC-L1.d4.N1024.sim.tuning T1.circ.VQC-L1.d4.N1024.sim.final T1.circ.VQC-L1.d4.N1024.hw.tuning T1.circ.VQC-L1.d4.N1024.hw.final
+ & 8 & 8 & 86,496 & 4,408 & 4,233,600 & 117,600\\ % DES.qubits.d8 DES.N.min T1.circ.VQC-L1.d8.N8.sim.tuning T1.circ.VQC-L1.d8.N8.sim.final T1.circ.VQC-L1.d8.N8.hw.tuning T1.circ.VQC-L1.d8.N8.hw.final
+ &  & 64 & 461,568 & 21,264 & 22,579,200 & 940,800\\ % DES.N.grid.64 T1.circ.VQC-L1.d8.N64.sim.tuning T1.circ.VQC-L1.d8.N64.sim.final T1.circ.VQC-L1.d8.N64.hw.tuning T1.circ.VQC-L1.d8.N64.hw.final
+ &  & 1,024 & -- & -- & -- & --\\ % DES.N.max
+\addlinespace
+\m{VQC-L4} & 4 & 8 & 86,496 & 4,408 & 8,380,800 & 232,800\\ % DES.qubits.d4 DES.N.min T1.circ.VQC-L4.d4.N8.sim.tuning T1.circ.VQC-L4.d4.N8.sim.final T1.circ.VQC-L4.d4.N8.hw.tuning T1.circ.VQC-L4.d4.N8.hw.final
+ &  & 64 & 461,568 & 21,264 & 44,697,600 & 1,862,400\\ % DES.N.grid.64 T1.circ.VQC-L4.d4.N64.sim.tuning T1.circ.VQC-L4.d4.N64.sim.final T1.circ.VQC-L4.d4.N64.hw.tuning T1.circ.VQC-L4.d4.N64.hw.final
+ &  & 1,024 & 7,385,088 & 310,224 & 715,161,600 & 29,798,400\\ % DES.N.max T1.circ.VQC-L4.d4.N1024.sim.tuning T1.circ.VQC-L4.d4.N1024.sim.final T1.circ.VQC-L4.d4.N1024.hw.tuning T1.circ.VQC-L4.d4.N1024.hw.final
+ & 8 & 8 & 86,496 & 4,408 & 16,675,200 & 463,200\\ % DES.qubits.d8 DES.N.min T1.circ.VQC-L4.d8.N8.sim.tuning T1.circ.VQC-L4.d8.N8.sim.final T1.circ.VQC-L4.d8.N8.hw.tuning T1.circ.VQC-L4.d8.N8.hw.final
+ &  & 64 & 461,568 & 21,264 & 88,934,400 & 3,705,600\\ % DES.N.grid.64 T1.circ.VQC-L4.d8.N64.sim.tuning T1.circ.VQC-L4.d8.N64.sim.final T1.circ.VQC-L4.d8.N64.hw.tuning T1.circ.VQC-L4.d8.N64.hw.final
+ &  & 1,024 & -- & -- & -- & --\\ % DES.N.max
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r l r l r l r@{}}
+\toprule
+\multicolumn{8}{@{}l}{\emph{(b) Worker-hours per model}}\\
+\midrule
+\m{QSVM-ZZ} & 0.13 & \m{QSVM-Angle} & 0.12 & \m{QKRR-ZZ} & 0.16 & \m{QKRR-Angle} & 0.16\\ % DES.compute.T1.hours.QSVM-ZZ DES.compute.T1.hours.QSVM-Angle DES.compute.T1.hours.QKRR-ZZ DES.compute.T1.hours.QKRR-Angle
+\m{VQC-L1} & 67.21 & \m{VQC-L4} & 299.05 & \m{RBF-SVM} & 0.10 & \m{RBF-KRR} & 0.13\\ % DES.compute.T1.hours.VQC-L1 DES.compute.T1.hours.VQC-L4 DES.compute.T1.hours.RBF-SVM DES.compute.T1.hours.RBF-KRR
+\m{GBDT} & 1.92 & \m{MLP} & 3.86 & \m{LogReg} & 0.06 & all models & 372.9\\ % DES.compute.T1.hours.GBDT DES.compute.T1.hours.MLP DES.compute.T1.hours.LogReg DES.compute.T1.hours.models_total
+\bottomrule
+\end{tabular*}
+\end{table*}
+% <<END TABLE:F3>>

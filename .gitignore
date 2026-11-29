@@ -1,0 +1,45 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+reproduction-output/
+.pytest_cache/
+.sync/
+data/cache/
+results/smoke/runs.parquet/
+results/smoke/runs_json/
+results/logs/
+*.tmp
+*.tmp.npy
+results/tier1/runs.parquet/
+results/tier1/runs_json/
+results/tier1/h2_runs/
+results_ci/
+# follow-ups (DECISIONS.md #37): caches, per-task part files and per-run records stay local
+data/followup/*/cache/
+results/tier1/claims/
+results/robustness_bandwidth/logs/
+results/robustness_bandwidth/tier1/runs.parquet/
+results/robustness_bandwidth/tier1/runs_json/
+results/robustness_bandwidth/tier1/claims/
+results/robustness_bandwidth/tier1/logs/
+results/followup/*/parts/
+results/followup/logs/
+# registered follow-ups R2-R6 (DECISIONS.md #39): caches, per-run records, claims, logs and session files stay local
+data/r39/cache_r4/
+data/r39/*/cache/
+results/r39/*/runs/
+results/r39/*/smoke/
+results/r39/*/logs/
+results/r39/logs/
+results/r39/STOP
+results/r39/LAST_STOP_REASON.txt
+results/r39/launcher.pid
+results/r39/power_settings_backup.txt
+results/r39/*_smoke.json
+
+# Local research and agent state
+.agents/
+.codex/
+*.log
+/reproduce/paper/build/

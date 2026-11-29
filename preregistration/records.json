@@ -1,0 +1,227 @@
+{
+  "0512b2b": {
+    "commit": "0512b2b8321e0637ece4e486eca28af3cb693aa8",
+    "embedded_ssh_signature_present": true,
+    "files": {},
+    "parents": [
+      "d4971be102c6a68cbd164d48e31b2581b6c58741"
+    ],
+    "recorded_git_committer_date": "2026-10-27T23:33:51+03:30",
+    "role": "Code and launcher for the second set",
+    "tree": "b255c2cc06b7f45891a3868359836e9b5981bce8"
+  },
+  "286725d": {
+    "commit": "286725db997da69eb9ada959ad0c2390562a7d1d",
+    "embedded_ssh_signature_present": true,
+    "files": {},
+    "parents": [
+      "3874e54e88be30565aa69a940e4a4e77fc0be560"
+    ],
+    "recorded_git_committer_date": "2026-10-28T20:07:30+03:30",
+    "role": "Results and analysis of the second set",
+    "tree": "caeb24fdd20353a57bef67c98afca94d0ef92367"
+  },
+  "2b7bd92": {
+    "commit": "2b7bd92e146e6f667fc0fe71eed69dbb08c642f6",
+    "embedded_ssh_signature_present": true,
+    "files": {
+      "DECISIONS.md": {
+        "original_git_blob": "dc2bac01294ba6bfb5b3755f4771a5a7c47d97dc",
+        "released_path": "preregistration/2b7bd92/DECISIONS.md",
+        "sha256": "151665adc9de24fe042b8590a79209daa7e608876d6dc7e745bf83fb4cbd9cb5"
+      },
+      "configs/compute_budget.yaml": {
+        "original_git_blob": "e2df3c03eda7af6e8f9f9f6a622e920f899421c5",
+        "released_path": "configs/compute_budget.yaml",
+        "sha256": "8664da6512f104eb86f575cd8c1de03f674fd9e439f10eb7370784d7848acfde"
+      }
+    },
+    "parents": [
+      "0501bbdb736be8b2281146e8f50db8c1cf7287f6"
+    ],
+    "recorded_git_committer_date": "2026-10-18T01:24:04+03:30",
+    "role": "Amendment 1 to Tier 1",
+    "tree": "64cb2b8b3d2da1f95df26ea4b49e13609560b924"
+  },
+  "3874e54": {
+    "commit": "3874e54e88be30565aa69a940e4a4e77fc0be560",
+    "embedded_ssh_signature_present": true,
+    "files": {},
+    "parents": [
+      "4d83e13e1ca7ba34e79f19242db604664c9c39ba"
+    ],
+    "recorded_git_committer_date": "2026-10-28T13:56:57+03:30",
+    "role": "Post hoc MAGIC class-balance check",
+    "tree": "dc4f3172d17080e9e4b22a8b9fcf20aaeb32735d"
+  },
+  "485be5c": {
+    "commit": "485be5c059d07ae8cf91ebc99a995b7bcc5f27ea",
+    "embedded_ssh_signature_present": true,
+    "files": {},
+    "parents": [
+      "cab97ece7e160c49757fbb19324ceb8fb553ecc6"
+    ],
+    "recorded_git_committer_date": "2026-10-25T05:39:19+03:30",
+    "role": "Results of the first set of follow-ups",
+    "tree": "2d80dfea5344623cabe9456168c3f21479c3c9dd"
+  },
+  "4d83e13": {
+    "commit": "4d83e13e1ca7ba34e79f19242db604664c9c39ba",
+    "embedded_ssh_signature_present": true,
+    "files": {},
+    "parents": [
+      "0512b2b8321e0637ece4e486eca28af3cb693aa8"
+    ],
+    "recorded_git_committer_date": "2026-10-28T13:32:13+03:30",
+    "role": "Historical launcher performance change",
+    "tree": "f993832795d696c8c643a9edacaaa61345b7ac25"
+  },
+  "54da5d6": {
+    "commit": "54da5d65f961e62f3203b79ce07adb5a7eac2b57",
+    "embedded_ssh_signature_present": true,
+    "files": {
+      "DECISIONS.md": {
+        "original_git_blob": "ce3bc2ace046782596d30231ef77b6183373563a",
+        "released_path": "DECISIONS.md",
+        "sha256": "378b6c4e22e19891fc90380c37b49365a1192eedc2962f1dd0193e052314e0a6"
+      },
+      "PREREGISTRATION.md": {
+        "original_git_blob": "ddb16c83117c9c50eb9b578eb13a3ea4fe627431",
+        "released_path": "PREREGISTRATION.md",
+        "sha256": "f080414e7cb695cd3d8bd8d81d95d770fada143b06e5dbbd134ecf4a254eb923"
+      }
+    },
+    "parents": [
+      "286725db997da69eb9ada959ad0c2390562a7d1d"
+    ],
+    "recorded_git_committer_date": "2026-10-28T20:11:33+03:30",
+    "role": "Archived benchmark results",
+    "tree": "50db21366d382044760d435831fab3b222abe4c6"
+  },
+  "5deacd3": {
+    "commit": "5deacd32749b665104b4036dede4fb984d3174c5",
+    "embedded_ssh_signature_present": false,
+    "files": {
+      "requirements.txt": {
+        "original_git_blob": "cdb3b804fc6354978fd60a2831ee1eca8726799e",
+        "released_path": "preregistration/5deacd3/requirements.txt",
+        "sha256": "3e638bf5b207487e2b74444d422aede5a4bf1ecb15ae7e621780284675fe5262"
+      }
+    },
+    "parents": [
+      "d24bfe5c51d7f902f0931c221fa6141a0f8c7b22"
+    ],
+    "recorded_git_committer_date": "2026-10-16T12:32:16+03:30",
+    "role": "Original environment snapshot",
+    "tree": "c35f49670e9a325a6a2a2723b6c6ded0e72ece73"
+  },
+  "96c165a": {
+    "commit": "96c165a4f662c09881fb5b9e3e47563fec9ea191",
+    "embedded_ssh_signature_present": true,
+    "files": {
+      "PREREGISTRATION.md": {
+        "original_git_blob": "ddb16c83117c9c50eb9b578eb13a3ea4fe627431",
+        "released_path": "PREREGISTRATION.md",
+        "sha256": "f080414e7cb695cd3d8bd8d81d95d770fada143b06e5dbbd134ecf4a254eb923"
+      },
+      "configs/tier1.yaml": {
+        "original_git_blob": "f6c8fa137807d9264b0cf2b659596c433ed1b406",
+        "released_path": "configs/tier1.yaml",
+        "sha256": "e668a02c2f170afef28f1dbe952278d35633d1f8f115685d2817bf9bccacca92"
+      }
+    },
+    "parents": [],
+    "recorded_git_committer_date": "2026-10-16T03:50:20+03:30",
+    "role": "Tier 1 preregistration",
+    "tree": "1ecc94799f2452d3e0d087992cf8cbfd3fc0210a"
+  },
+  "cab97ec": {
+    "commit": "cab97ece7e160c49757fbb19324ceb8fb553ecc6",
+    "embedded_ssh_signature_present": true,
+    "files": {
+      "DECISIONS.md": {
+        "original_git_blob": "f04332bd650b5ba7a0cbfbda6a03034d0426d002",
+        "released_path": "preregistration/cab97ec/DECISIONS.md",
+        "sha256": "272b35dd4cdd2fbd2e03c21306231958660359b70043096309ceb8f3a500d627"
+      },
+      "configs/followup.yaml": {
+        "original_git_blob": "03f9e9d79c7ee158f38405ea76d18512dfa604ab",
+        "released_path": "configs/followup.yaml",
+        "sha256": "fec6456680e115823a16e2d0335f36ff1631768ad8ba5f0393961460e194a995"
+      },
+      "configs/robustness_bandwidth.yaml": {
+        "original_git_blob": "1c6202e995799ba3fa13d01c238f1a33e61d776c",
+        "released_path": "configs/robustness_bandwidth.yaml",
+        "sha256": "016e91ade6dcc1db1c23f28a37082505d626f7cdc137f88587d7cfcdbcb8b455"
+      }
+    },
+    "parents": [
+      "2b7bd92e146e6f667fc0fe71eed69dbb08c642f6"
+    ],
+    "recorded_git_committer_date": "2026-10-25T00:33:11+03:30",
+    "role": "First registered follow-ups",
+    "tree": "fb031011a7f39cc8e80e81797219d1c23daafb00"
+  },
+  "d4971be": {
+    "commit": "d4971be102c6a68cbd164d48e31b2581b6c58741",
+    "embedded_ssh_signature_present": true,
+    "files": {
+      "DECISIONS.md": {
+        "original_git_blob": "1a20fb54745269d2160f089176ce6e632e6431f2",
+        "released_path": "preregistration/d4971be/DECISIONS.md",
+        "sha256": "93a7c6fd744e3f1301a2e2088c2b7c5a1ce6823ecbfd20537cf1c124b43270ba"
+      },
+      "configs/r39/r2.yaml": {
+        "original_git_blob": "4d070ef394368298045d9a82df0cb86b5a95dff4",
+        "released_path": "configs/r39/r2.yaml",
+        "sha256": "84acc4c60232541fcf1668c3624502aefb46a189fc6157f37a70484380d28198"
+      },
+      "configs/r39/r3_s100.yaml": {
+        "original_git_blob": "e40e2f446ef3a22e1590a91de944c343caaa84af",
+        "released_path": "configs/r39/r3_s100.yaml",
+        "sha256": "df403150914b1352e44b9cecc451702fddc8b52732513afc7cf55563c41add48"
+      },
+      "configs/r39/r3_s1000.yaml": {
+        "original_git_blob": "6abab4ecac3e8a504f67ab6e83db630b914a7b15",
+        "released_path": "configs/r39/r3_s1000.yaml",
+        "sha256": "e9da785eab5ca16d1f802044ff748bb1c9b674a9035dd59ed17eddedc4524ff3"
+      },
+      "configs/r39/r3_s10000.yaml": {
+        "original_git_blob": "33e6c73784c70c3f321097fdae660246dea5f451",
+        "released_path": "configs/r39/r3_s10000.yaml",
+        "sha256": "e081abec0cb182166286dadbf703d52dc945d7db4bbdbbb6e6ad93f37adeecca"
+      },
+      "configs/r39/r4.yaml": {
+        "original_git_blob": "a182abf526003c9ecf0efce6c7aae66eb6a16bec",
+        "released_path": "configs/r39/r4.yaml",
+        "sha256": "80dc5ce9d81795f9fdbf485f0aa8572c96b236de1bbe3aaafa7ada9f107f703f"
+      },
+      "configs/r39/r4_bandwidths.csv": {
+        "original_git_blob": "cdb0968e51b17e12bbb36bd40ff3d28cbd6773d6",
+        "released_path": "configs/r39/r4_bandwidths.csv",
+        "sha256": "70f477a9b3061aefd7acac1fd94190e9e0b1c0779acf0fbf1d2be83b7af0c0b1"
+      },
+      "configs/r39/r5_k1.yaml": {
+        "original_git_blob": "f3e395d82119c93f0039eea3a9a500c194d235e5",
+        "released_path": "configs/r39/r5_k1.yaml",
+        "sha256": "5a6d870909383d91ffb56964f03daba6eb694461402e532fd8195348b2dfdacf"
+      },
+      "configs/r39/r5_k2.yaml": {
+        "original_git_blob": "eeb3b1de1497fe6501320aafc4e3ebe692fc28ec",
+        "released_path": "configs/r39/r5_k2.yaml",
+        "sha256": "c4af3895d3442282ead72d22b25fbfa68728d117871d1708a3c447ab0fcde250"
+      },
+      "configs/r39/r6.yaml": {
+        "original_git_blob": "7b1537567218d8eaa50966c00a6c5a756dd9fc12",
+        "released_path": "configs/r39/r6.yaml",
+        "sha256": "5ec93e59f563db8a8bcdbb6e8a9d679cad2bdbab766331fadae6c984fb606feb"
+      }
+    },
+    "parents": [
+      "485be5c059d07ae8cf91ebc99a995b7bcc5f27ea"
+    ],
+    "recorded_git_committer_date": "2026-10-27T23:11:06+03:30",
+    "role": "R2\u2013R6 registration",
+    "tree": "76f95503df8529cd768f9dd7d4bbdb0741ff0b9e"
+  }
+}

@@ -1,0 +1,106 @@
+% appendices/L_instances.tex -- New instances per panel (registered follow-up R5, DECISIONS #39). Prints as Appendix L;
+% Tables L1-L3 are written by tools/make_tables.py.
+\section{New instances per panel}\label{app:instances}
+
+The two new instances of each synthetic generator use new generator seeds and the preprocessing of the main
+experiment (Table~\ref{tab:datafull}); the models are the kernel and classical models on their preregistered grids,
+without VQCs. Table~\ref{tab:instances} gives the median AULC of every model on the original and the new instances,
+Table~\ref{tab:instances_tost} the registered TOST of the angle kernels against RBF, and
+Table~\ref{tab:instances_best} gives the comparison of each quantum kernel with the panel's test-selected classical model. In the order classical significantly ahead, no significant difference detected, and quantum kernel significantly ahead, the counts are 15 / 1 / 0 for the original instance, 14 / 2 / 0 for $k=1$, and 12 / 2 / 2 for $k=2$. % R5.vsbest.count.k0.loss R5.vsbest.count.k0.tie R5.vsbest.count.k0.win R5.vsbest.count.k1.loss R5.vsbest.count.k1.tie R5.vsbest.count.k1.win DES.R5.k1 R5.vsbest.count.k2.loss R5.vsbest.count.k2.tie R5.vsbest.count.k2.win DES.R5.k2
+On Two Curves at $d=4$, the across-instance AULC range is 0.11--0.16 for 8 of the 9 models (0.03 for \m{LogReg}). % DES.qubits.d4 R5.spread.TC4.min_ge010 R5.spread.TC4.max R5.spread.TC4.n_ge_0.10 DES.R5.models R5.spread.TC4.min
+The two detected advantages occurred on instance~2 of Two Curves at $d=4$ against the selected \m{RBF-KRR}: % DES.R5.k2 DES.qubits.d4
+$+0.019$ $[+0.004, +0.025]$ AULC for \m{QSVM-ZZ} and $+0.025$ $[+0.002, +0.031]$ for \m{QKRR-ZZ}. % R5.vsbest.k2.TC-4.QSVM-ZZ R5.vsbest.k2.TC-4.QKRR-ZZ
+The tests and intervals treat that comparator as fixed. These observations constrain the scope of the ZZ shortfall without establishing post-selection superiority.
+These leads compare two models within one instance; the ranges above compare an individual model across instances.
+
+% <<TABLE:K1>>
+\begin{table*}[tbp]
+\centering
+\footnotesize
+\caption{New instances (registered follow-up): median AULC of each model on the original instance and the
+two new instances $k=1, 2$ of each synthetic panel (preregistered grids).} % DES.R5.k1 DES.R5.k2
+\label{tab:instances}
+\begin{tabular}{@{}l r r r r r r r r r r r r@{}}
+\toprule
+ & \multicolumn{3}{c}{HM, $d=4$} & \multicolumn{3}{c}{HM, $d=8$} & \multicolumn{3}{c}{TC, $d=4$} & \multicolumn{3}{c}{TC, $d=8$}\\ % DES.qubits.d4 DES.qubits.d8 DES.qubits.d4 DES.qubits.d8
+\cmidrule{2-4}\cmidrule{5-7}\cmidrule{8-10}\cmidrule{11-13}
+Model & orig. & $k=1$ & $k=2$ & orig. & $k=1$ & $k=2$ & orig. & $k=1$ & $k=2$ & orig. & $k=1$ & $k=2$\\ % DES.R5.k1 DES.R5.k2 DES.R5.k1 DES.R5.k2 DES.R5.k1 DES.R5.k2 DES.R5.k1 DES.R5.k2
+\midrule
+\m{QSVM-ZZ} & 0.870 & 0.871 & 0.843 & 0.857 & 0.901 & 0.875 & 0.796 & 0.680 & 0.769 & 0.838 & 0.826 & 0.796\\ % R5.aulc.k0.HM-4.QSVM-ZZ R5.aulc.k1.HM-4.QSVM-ZZ R5.aulc.k2.HM-4.QSVM-ZZ R5.aulc.k0.HM-8.QSVM-ZZ R5.aulc.k1.HM-8.QSVM-ZZ R5.aulc.k2.HM-8.QSVM-ZZ R5.aulc.k0.TC-4.QSVM-ZZ R5.aulc.k1.TC-4.QSVM-ZZ R5.aulc.k2.TC-4.QSVM-ZZ R5.aulc.k0.TC-8.QSVM-ZZ R5.aulc.k1.TC-8.QSVM-ZZ R5.aulc.k2.TC-8.QSVM-ZZ
+\m{QKRR-ZZ} & 0.876 & 0.867 & 0.848 & 0.852 & 0.892 & 0.869 & 0.796 & 0.688 & 0.765 & 0.822 & 0.819 & 0.791\\ % R5.aulc.k0.HM-4.QKRR-ZZ R5.aulc.k1.HM-4.QKRR-ZZ R5.aulc.k2.HM-4.QKRR-ZZ R5.aulc.k0.HM-8.QKRR-ZZ R5.aulc.k1.HM-8.QKRR-ZZ R5.aulc.k2.HM-8.QKRR-ZZ R5.aulc.k0.TC-4.QKRR-ZZ R5.aulc.k1.TC-4.QKRR-ZZ R5.aulc.k2.TC-4.QKRR-ZZ R5.aulc.k0.TC-8.QKRR-ZZ R5.aulc.k1.TC-8.QKRR-ZZ R5.aulc.k2.TC-8.QKRR-ZZ
+\m{QSVM-Angle} & 0.972 & 0.939 & 0.976 & 0.985 & 0.976 & 0.994 & 0.827 & 0.685 & 0.713 & 0.919 & 0.878 & 0.881\\ % R5.aulc.k0.HM-4.QSVM-Angle R5.aulc.k1.HM-4.QSVM-Angle R5.aulc.k2.HM-4.QSVM-Angle R5.aulc.k0.HM-8.QSVM-Angle R5.aulc.k1.HM-8.QSVM-Angle R5.aulc.k2.HM-8.QSVM-Angle R5.aulc.k0.TC-4.QSVM-Angle R5.aulc.k1.TC-4.QSVM-Angle R5.aulc.k2.TC-4.QSVM-Angle R5.aulc.k0.TC-8.QSVM-Angle R5.aulc.k1.TC-8.QSVM-Angle R5.aulc.k2.TC-8.QSVM-Angle
+\m{QKRR-Angle} & 0.966 & 0.933 & 0.969 & 0.981 & 0.977 & 0.991 & 0.837 & 0.690 & 0.716 & 0.911 & 0.878 & 0.880\\ % R5.aulc.k0.HM-4.QKRR-Angle R5.aulc.k1.HM-4.QKRR-Angle R5.aulc.k2.HM-4.QKRR-Angle R5.aulc.k0.HM-8.QKRR-Angle R5.aulc.k1.HM-8.QKRR-Angle R5.aulc.k2.HM-8.QKRR-Angle R5.aulc.k0.TC-4.QKRR-Angle R5.aulc.k1.TC-4.QKRR-Angle R5.aulc.k2.TC-4.QKRR-Angle R5.aulc.k0.TC-8.QKRR-Angle R5.aulc.k1.TC-8.QKRR-Angle R5.aulc.k2.TC-8.QKRR-Angle
+\m{RBF-SVM} & 0.974 & 0.936 & 0.975 & 0.985 & 0.977 & 0.995 & 0.854 & 0.715 & 0.752 & 0.919 & 0.878 & 0.881\\ % R5.aulc.k0.HM-4.RBF-SVM R5.aulc.k1.HM-4.RBF-SVM R5.aulc.k2.HM-4.RBF-SVM R5.aulc.k0.HM-8.RBF-SVM R5.aulc.k1.HM-8.RBF-SVM R5.aulc.k2.HM-8.RBF-SVM R5.aulc.k0.TC-4.RBF-SVM R5.aulc.k1.TC-4.RBF-SVM R5.aulc.k2.TC-4.RBF-SVM R5.aulc.k0.TC-8.RBF-SVM R5.aulc.k1.TC-8.RBF-SVM R5.aulc.k2.TC-8.RBF-SVM
+\m{RBF-KRR} & 0.971 & 0.938 & 0.975 & 0.980 & 0.978 & 0.991 & 0.851 & 0.716 & 0.755 & 0.916 & 0.879 & 0.882\\ % R5.aulc.k0.HM-4.RBF-KRR R5.aulc.k1.HM-4.RBF-KRR R5.aulc.k2.HM-4.RBF-KRR R5.aulc.k0.HM-8.RBF-KRR R5.aulc.k1.HM-8.RBF-KRR R5.aulc.k2.HM-8.RBF-KRR R5.aulc.k0.TC-4.RBF-KRR R5.aulc.k1.TC-4.RBF-KRR R5.aulc.k2.TC-4.RBF-KRR R5.aulc.k0.TC-8.RBF-KRR R5.aulc.k1.TC-8.RBF-KRR R5.aulc.k2.TC-8.RBF-KRR
+\m{GBDT} & 0.951 & 0.911 & 0.962 & 0.958 & 0.952 & 0.972 & 0.815 & 0.681 & 0.727 & 0.850 & 0.829 & 0.832\\ % R5.aulc.k0.HM-4.GBDT R5.aulc.k1.HM-4.GBDT R5.aulc.k2.HM-4.GBDT R5.aulc.k0.HM-8.GBDT R5.aulc.k1.HM-8.GBDT R5.aulc.k2.HM-8.GBDT R5.aulc.k0.TC-4.GBDT R5.aulc.k1.TC-4.GBDT R5.aulc.k2.TC-4.GBDT R5.aulc.k0.TC-8.GBDT R5.aulc.k1.TC-8.GBDT R5.aulc.k2.TC-8.GBDT
+\m{MLP} & 0.976 & 0.946 & 0.985 & 0.984 & 0.991 & 0.996 & 0.826 & 0.669 & 0.711 & 0.864 & 0.844 & 0.850\\ % R5.aulc.k0.HM-4.MLP R5.aulc.k1.HM-4.MLP R5.aulc.k2.HM-4.MLP R5.aulc.k0.HM-8.MLP R5.aulc.k1.HM-8.MLP R5.aulc.k2.HM-8.MLP R5.aulc.k0.TC-4.MLP R5.aulc.k1.TC-4.MLP R5.aulc.k2.TC-4.MLP R5.aulc.k0.TC-8.MLP R5.aulc.k1.TC-8.MLP R5.aulc.k2.TC-8.MLP
+\m{LogReg} & 0.976 & 0.933 & 0.979 & 0.988 & 0.987 & 0.996 & 0.640 & 0.623 & 0.607 & 0.751 & 0.742 & 0.746\\ % R5.aulc.k0.HM-4.LogReg R5.aulc.k1.HM-4.LogReg R5.aulc.k2.HM-4.LogReg R5.aulc.k0.HM-8.LogReg R5.aulc.k1.HM-8.LogReg R5.aulc.k2.HM-8.LogReg R5.aulc.k0.TC-4.LogReg R5.aulc.k1.TC-4.LogReg R5.aulc.k2.TC-4.LogReg R5.aulc.k0.TC-8.LogReg R5.aulc.k1.TC-8.LogReg R5.aulc.k2.TC-8.LogReg
+\bottomrule
+\end{tabular}
+\end{table*}
+% <<END TABLE:K1>>
+
+% <<TABLE:K2>>
+\begin{table*}[tbp]
+\centering
+\scriptsize
+\caption{New instances, registered analysis (i): median paired AULC difference between the angle kernel and
+its RBF counterpart with its 90\,\% CI, per instance; $^\dagger$ criterion not met at 0.01 (shifted signed-rank TOST, Holm % DES.tost.ci_level DES.tost_margin
+within the 8 contrasts of an instance).} % DES.R5.tost.family
+\label{tab:instances_tost}
+\begin{tabular}{@{}l l c c c@{}}
+\toprule
+Panel & Contrast & orig. & $k=1$ & $k=2$\\ % DES.R5.k1 DES.R5.k2
+\midrule
+HM, $d=4$ & \m{QSVM-Angle} $-$ \m{RBF-SVM} & $-0.002$ $[-0.003, -0.001]$ & $-0.001$ $[-0.005, +0.001]$ & $-0.002$ $[-0.004, +0.000]$$^\dagger$\\ % DES.qubits.d4 R5.tost.k0.HM-4.QSVM-Angle R5.tost.k1.HM-4.QSVM-Angle R5.tost.k2.HM-4.QSVM-Angle
+ & \m{QKRR-Angle} $-$ \m{RBF-KRR} & $-0.002$ $[-0.003, -0.001]$ & $-0.004$ $[-0.005, -0.001]$ & $-0.003$ $[-0.005, -0.000]$$^\dagger$\\ % R5.tost.k0.HM-4.QKRR-Angle R5.tost.k1.HM-4.QKRR-Angle R5.tost.k2.HM-4.QKRR-Angle
+HM, $d=8$ & \m{QSVM-Angle} $-$ \m{RBF-SVM} & $+0.000$ $[-0.000, +0.001]$ & $+0.000$ $[-0.002, +0.001]$ & $+0.000$ $[-0.001, +0.000]$\\ % DES.qubits.d8 R5.tost.k0.HM-8.QSVM-Angle R5.tost.k1.HM-8.QSVM-Angle R5.tost.k2.HM-8.QSVM-Angle
+ & \m{QKRR-Angle} $-$ \m{RBF-KRR} & $-0.000$ $[-0.002, +0.001]$ & $-0.001$ $[-0.003, +0.001]$ & $-0.000$ $[-0.000, +0.000]$\\ % R5.tost.k0.HM-8.QKRR-Angle R5.tost.k1.HM-8.QKRR-Angle R5.tost.k2.HM-8.QKRR-Angle
+TC, $d=4$ & \m{QSVM-Angle} $-$ \m{RBF-SVM} & $-0.023$ $[-0.025, -0.016]$$^\dagger$ & $-0.024$ $[-0.027, -0.016]$$^\dagger$ & $-0.039$ $[-0.043, -0.036]$$^\dagger$\\ % DES.qubits.d4 R5.tost.k0.TC-4.QSVM-Angle R5.tost.k1.TC-4.QSVM-Angle R5.tost.k2.TC-4.QSVM-Angle
+ & \m{QKRR-Angle} $-$ \m{RBF-KRR} & $-0.015$ $[-0.021, -0.012]$$^\dagger$ & $-0.025$ $[-0.030, -0.020]$$^\dagger$ & $-0.035$ $[-0.040, -0.029]$$^\dagger$\\ % R5.tost.k0.TC-4.QKRR-Angle R5.tost.k1.TC-4.QKRR-Angle R5.tost.k2.TC-4.QKRR-Angle
+TC, $d=8$ & \m{QSVM-Angle} $-$ \m{RBF-SVM} & $-0.003$ $[-0.004, -0.001]$ & $-0.002$ $[-0.005, +0.001]$ & $+0.000$ $[-0.002, +0.002]$\\ % DES.qubits.d8 R5.tost.k0.TC-8.QSVM-Angle R5.tost.k1.TC-8.QSVM-Angle R5.tost.k2.TC-8.QSVM-Angle
+ & \m{QKRR-Angle} $-$ \m{RBF-KRR} & $-0.003$ $[-0.007, -0.001]$ & $-0.001$ $[-0.003, -0.000]$ & $-0.001$ $[-0.003, -0.000]$\\ % R5.tost.k0.TC-8.QKRR-Angle R5.tost.k1.TC-8.QKRR-Angle R5.tost.k2.TC-8.QKRR-Angle
+\bottomrule
+\end{tabular}
+\end{table*}
+% <<END TABLE:K2>>
+
+% <<TABLE:K3>>
+\begin{table*}[tbp]
+\centering
+\footnotesize
+\caption{New instances, registered analysis (ii): median paired AULC difference between each quantum kernel
+and the test-selected classical comparator (in brackets, per panel and instance), with the verdict (W win, L loss, T no Holm-significant difference detected;
+Wilcoxon, Holm within the 16 contrasts of an instance). Tests and intervals treat the chosen identity as fixed. Intervals are in the evidence-bundle tables.} % DES.R5.vsbest.family
+\label{tab:instances_best}
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+Panel & Model & orig. & $k=1$ & $k=2$\\ % DES.R5.k1 DES.R5.k2
+\midrule
+HM, $d=4$ & \emph{best classical} & \m{MLP} & \m{MLP} & \m{MLP}\\ % DES.qubits.d4
+ & \m{QSVM-ZZ} & $-0.098$ L & $-0.068$ L & $-0.144$ L\\ % R5.vsbest.k0.HM-4.QSVM-ZZ R5.vsbest.k1.HM-4.QSVM-ZZ R5.vsbest.k2.HM-4.QSVM-ZZ
+ & \m{QSVM-Angle} & $-0.004$ L & $-0.008$ L & $-0.011$ L\\ % R5.vsbest.k0.HM-4.QSVM-Angle R5.vsbest.k1.HM-4.QSVM-Angle R5.vsbest.k2.HM-4.QSVM-Angle
+ & \m{QKRR-ZZ} & $-0.093$ L & $-0.072$ L & $-0.139$ L\\ % R5.vsbest.k0.HM-4.QKRR-ZZ R5.vsbest.k1.HM-4.QKRR-ZZ R5.vsbest.k2.HM-4.QKRR-ZZ
+ & \m{QKRR-Angle} & $-0.007$ L & $-0.009$ L & $-0.017$ L\\ % R5.vsbest.k0.HM-4.QKRR-Angle R5.vsbest.k1.HM-4.QKRR-Angle R5.vsbest.k2.HM-4.QKRR-Angle
+\addlinespace
+HM, $d=8$ & \emph{best classical} & \m{LogReg} & \m{MLP} & \m{LogReg}\\ % DES.qubits.d8
+ & \m{QSVM-ZZ} & $-0.133$ L & $-0.085$ L & $-0.121$ L\\ % R5.vsbest.k0.HM-8.QSVM-ZZ R5.vsbest.k1.HM-8.QSVM-ZZ R5.vsbest.k2.HM-8.QSVM-ZZ
+ & \m{QSVM-Angle} & $-0.002$ L & $-0.010$ L & $-0.001$ L\\ % R5.vsbest.k0.HM-8.QSVM-Angle R5.vsbest.k1.HM-8.QSVM-Angle R5.vsbest.k2.HM-8.QSVM-Angle
+ & \m{QKRR-ZZ} & $-0.138$ L & $-0.099$ L & $-0.128$ L\\ % R5.vsbest.k0.HM-8.QKRR-ZZ R5.vsbest.k1.HM-8.QKRR-ZZ R5.vsbest.k2.HM-8.QKRR-ZZ
+ & \m{QKRR-Angle} & $-0.006$ L & $-0.011$ L & $-0.006$ L\\ % R5.vsbest.k0.HM-8.QKRR-Angle R5.vsbest.k1.HM-8.QKRR-Angle R5.vsbest.k2.HM-8.QKRR-Angle
+\addlinespace
+TC, $d=4$ & \emph{best classical} & \m{RBF-SVM} & \m{RBF-KRR} & \m{RBF-KRR}\\ % DES.qubits.d4
+ & \m{QSVM-ZZ} & $-0.050$ L & $-0.030$ L & $+0.019$ \textbf{W}\\ % R5.vsbest.k0.TC-4.QSVM-ZZ R5.vsbest.k1.TC-4.QSVM-ZZ R5.vsbest.k2.TC-4.QSVM-ZZ
+ & \m{QSVM-Angle} & $-0.023$ L & $-0.027$ L & $-0.039$ L\\ % R5.vsbest.k0.TC-4.QSVM-Angle R5.vsbest.k1.TC-4.QSVM-Angle R5.vsbest.k2.TC-4.QSVM-Angle
+ & \m{QKRR-ZZ} & $-0.050$ L & $-0.025$ L & $+0.025$ \textbf{W}\\ % R5.vsbest.k0.TC-4.QKRR-ZZ R5.vsbest.k1.TC-4.QKRR-ZZ R5.vsbest.k2.TC-4.QKRR-ZZ
+ & \m{QKRR-Angle} & $-0.014$ L & $-0.025$ L & $-0.035$ L\\ % R5.vsbest.k0.TC-4.QKRR-Angle R5.vsbest.k1.TC-4.QKRR-Angle R5.vsbest.k2.TC-4.QKRR-Angle
+\addlinespace
+TC, $d=8$ & \emph{best classical} & \m{RBF-SVM} & \m{RBF-KRR} & \m{RBF-KRR}\\ % DES.qubits.d8
+ & \m{QSVM-ZZ} & $-0.091$ L & $-0.049$ L & $-0.082$ L\\ % R5.vsbest.k0.TC-8.QSVM-ZZ R5.vsbest.k1.TC-8.QSVM-ZZ R5.vsbest.k2.TC-8.QSVM-ZZ
+ & \m{QSVM-Angle} & $-0.003$ T & $-0.001$ T & $+0.000$ T\\ % R5.vsbest.k0.TC-8.QSVM-Angle R5.vsbest.k1.TC-8.QSVM-Angle R5.vsbest.k2.TC-8.QSVM-Angle
+ & \m{QKRR-ZZ} & $-0.092$ L & $-0.051$ L & $-0.084$ L\\ % R5.vsbest.k0.TC-8.QKRR-ZZ R5.vsbest.k1.TC-8.QKRR-ZZ R5.vsbest.k2.TC-8.QKRR-ZZ
+ & \m{QKRR-Angle} & $-0.005$ L & $-0.001$ T & $-0.001$ T\\ % R5.vsbest.k0.TC-8.QKRR-Angle R5.vsbest.k1.TC-8.QKRR-Angle R5.vsbest.k2.TC-8.QKRR-Angle
+\bottomrule
+\end{tabular}
+\end{table*}
+% <<END TABLE:K3>>

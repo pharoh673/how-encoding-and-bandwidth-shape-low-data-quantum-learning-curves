@@ -1,0 +1,6 @@
+# Preserve the released bytes across Git platforms.
+* -text
+*.pdf binary
+*.png binary
+*.npy binary
+*.parquet binary

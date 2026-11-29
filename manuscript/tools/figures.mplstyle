@@ -1,0 +1,27 @@
+font.family: serif
+font.serif: Latin Modern Roman, DejaVu Serif
+font.size: 8
+axes.labelsize: 8
+axes.titlesize: 8.5
+xtick.labelsize: 7.5
+ytick.labelsize: 7.5
+mathtext.fontset: cm
+axes.linewidth: 0.55
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.axisbelow: True
+grid.color: 0.83
+grid.linestyle: --
+grid.linewidth: 0.48
+xtick.major.width: 0.55
+ytick.major.width: 0.55
+xtick.major.size: 2.6
+ytick.major.size: 2.6
+lines.linewidth: 1.25
+lines.markersize: 3.4
+figure.facecolor: white
+axes.facecolor: white
+savefig.facecolor: white
+pdf.fonttype: 3
+pdf.compression: 6

@@ -1,0 +1,98 @@
+[
+  {
+    "panel": "hidden_manifold_d4",
+    "pool_rows": 2000,
+    "test_rows": 2000,
+    "pool_duplicate_values": 0,
+    "pool_duplicate_extra_rows": 0,
+    "pool_duplicate_row_excess": 0,
+    "test_duplicate_values": 0,
+    "test_duplicate_extra_rows": 0,
+    "test_duplicate_row_excess": 0,
+    "cross_duplicate_rows": 0
+  },
+  {
+    "panel": "hidden_manifold_d8",
+    "pool_rows": 2000,
+    "test_rows": 2000,
+    "pool_duplicate_values": 0,
+    "pool_duplicate_extra_rows": 0,
+    "pool_duplicate_row_excess": 0,
+    "test_duplicate_values": 0,
+    "test_duplicate_extra_rows": 0,
+    "test_duplicate_row_excess": 0,
+    "cross_duplicate_rows": 0
+  },
+  {
+    "panel": "two_curves_d4",
+    "pool_rows": 2000,
+    "test_rows": 2000,
+    "pool_duplicate_values": 0,
+    "pool_duplicate_extra_rows": 0,
+    "pool_duplicate_row_excess": 0,
+    "test_duplicate_values": 0,
+    "test_duplicate_extra_rows": 0,
+    "test_duplicate_row_excess": 0,
+    "cross_duplicate_rows": 0
+  },
+  {
+    "panel": "two_curves_d8",
+    "pool_rows": 2000,
+    "test_rows": 2000,
+    "pool_duplicate_values": 0,
+    "pool_duplicate_extra_rows": 0,
+    "pool_duplicate_row_excess": 0,
+    "test_duplicate_values": 0,
+    "test_duplicate_extra_rows": 0,
+    "test_duplicate_row_excess": 0,
+    "cross_duplicate_rows": 0
+  },
+  {
+    "panel": "magic_d4",
+    "pool_rows": 14020,
+    "test_rows": 5000,
+    "pool_duplicate_values": 65,
+    "pool_duplicate_extra_rows": 65,
+    "pool_duplicate_row_excess": 65,
+    "test_duplicate_values": 8,
+    "test_duplicate_extra_rows": 8,
+    "test_duplicate_row_excess": 8,
+    "cross_duplicate_rows": 42
+  },
+  {
+    "panel": "magic_d8",
+    "pool_rows": 14020,
+    "test_rows": 5000,
+    "pool_duplicate_values": 65,
+    "pool_duplicate_extra_rows": 65,
+    "pool_duplicate_row_excess": 65,
+    "test_duplicate_values": 8,
+    "test_duplicate_extra_rows": 8,
+    "test_duplicate_row_excess": 8,
+    "cross_duplicate_rows": 42
+  },
+  {
+    "panel": "adhoc_zz_d4",
+    "pool_rows": 2000,
+    "test_rows": 2000,
+    "pool_duplicate_values": 0,
+    "pool_duplicate_extra_rows": 0,
+    "pool_duplicate_row_excess": 0,
+    "test_duplicate_values": 0,
+    "test_duplicate_extra_rows": 0,
+    "test_duplicate_row_excess": 0,
+    "cross_duplicate_rows": 0
+  },
+  {
+    "panel": "adhoc_zz_d8",
+    "pool_rows": 2000,
+    "test_rows": 2000,
+    "pool_duplicate_values": 0,
+    "pool_duplicate_extra_rows": 0,
+    "pool_duplicate_row_excess": 0,
+    "test_duplicate_values": 0,
+    "test_duplicate_extra_rows": 0,
+    "test_duplicate_row_excess": 0,
+    "cross_duplicate_rows": 0
+  }
+]

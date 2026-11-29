@@ -1,0 +1,109 @@
+dataset,d,kernel,param,argmax_N_measured,argmax_N_theory,peak_mse,rank_bound_4d,rank_bound_3d,prediction,met
+adhoc_zz,3,QKRR-Angle,0.5,16,16,1.801540284536014,64,27,P2: argmax <= 3^d,True
+adhoc_zz,3,QKRR-Angle,1.0,16,16,3.2947599282559565,64,27,P2: argmax <= 3^d,True
+adhoc_zz,3,QKRR-Angle,2.0,27,27,5.3517582193677535,64,27,P2: argmax <= 3^d,True
+adhoc_zz,3,QKRR-ZZ,0.5,64,64,4.516291941059987,64,27,,
+adhoc_zz,3,QKRR-ZZ,1.0,64,64,4.539041482318709,64,27,P1: argmax = 4^d,True
+adhoc_zz,3,QKRR-ZZ,2.0,16,16,0.5446123250081086,64,27,P1 (oracle): no interior peak,True
+adhoc_zz,3,RBF-KRR,0.3,16,16,2.429739823033013,64,27,P3: argmax != 4^d,True
+adhoc_zz,3,RBF-KRR,1.0,32,32,2.7250426941826835,64,27,P3: argmax != 4^d,True
+adhoc_zz,3,RBF-KRR,3.0,96,96,2.449328106524383,64,27,P3: argmax != 4^d,True
+adhoc_zz,4,QKRR-Angle,0.5,16,16,2.0428378233114928,256,81,P2: argmax <= 3^d,True
+adhoc_zz,4,QKRR-Angle,1.0,32,48,2.8413330303715627,256,81,P2: argmax <= 3^d,True
+adhoc_zz,4,QKRR-Angle,2.0,81,81,5.008974085952942,256,81,P2: argmax <= 3^d,True
+adhoc_zz,4,QKRR-ZZ,0.5,243,256,4.326758442765121,256,81,,
+adhoc_zz,4,QKRR-ZZ,1.0,256,256,4.861403111461722,256,81,P1: argmax = 4^d,True
+adhoc_zz,4,QKRR-ZZ,2.0,16,16,0.8508925849117673,256,81,P1 (oracle): no interior peak,True
+adhoc_zz,4,RBF-KRR,0.3,16,16,2.1770023217140073,256,81,P3: argmax != 4^d,True
+adhoc_zz,4,RBF-KRR,1.0,64,64,2.4528412150968166,256,81,P3: argmax != 4^d,True
+adhoc_zz,4,RBF-KRR,3.0,243,256,2.3183644937444217,256,81,P3: argmax != 4^d,True
+adhoc_zz,5,QKRR-Angle,0.5,27,16,2.1811900091059573,1024,243,P2: argmax <= 3^d,True
+adhoc_zz,5,QKRR-Angle,1.0,81,96,2.7462095623571066,1024,243,P2: argmax <= 3^d,True
+adhoc_zz,5,QKRR-Angle,2.0,243,243,4.770553408727733,1024,243,P2: argmax <= 3^d,True
+adhoc_zz,5,QKRR-ZZ,0.5,1024,1024,4.9060342464903695,1024,243,,
+adhoc_zz,5,QKRR-ZZ,1.0,1024,1024,5.099787024953257,1024,243,P1: argmax = 4^d,True
+adhoc_zz,5,QKRR-ZZ,2.0,16,16,0.957351605632099,1024,243,P1 (oracle): no interior peak,True
+adhoc_zz,5,RBF-KRR,0.3,27,27,2.244608276183537,1024,243,P3: argmax != 4^d,True
+adhoc_zz,5,RBF-KRR,1.0,81,128,2.287900007139625,1024,243,P3: argmax != 4^d,True
+adhoc_zz,5,RBF-KRR,3.0,768,768,2.1824029307696686,1024,243,P3: argmax != 4^d,True
+hidden_manifold,3,QKRR-Angle,0.5,16,16,0.5208024332029487,64,27,P2: argmax <= 3^d,True
+hidden_manifold,3,QKRR-Angle,1.0,16,16,0.699087015418298,64,27,P2: argmax <= 3^d,True
+hidden_manifold,3,QKRR-Angle,2.0,16,16,1.3446935164586113,64,27,P2: argmax <= 3^d,True
+hidden_manifold,3,QKRR-ZZ,0.5,27,32,1.2108356718516744,64,27,,
+hidden_manifold,3,QKRR-ZZ,1.0,32,48,1.1378723494711858,64,27,P1: argmax = 4^d,False
+hidden_manifold,3,QKRR-ZZ,2.0,64,64,4.153194316224362,64,27,P1: argmax = 4^d,True
+hidden_manifold,3,RBF-KRR,0.3,16,16,0.5795427664313343,64,27,P3: argmax != 4^d,True
+hidden_manifold,3,RBF-KRR,1.0,16,16,0.6936168551102943,64,27,P3: argmax != 4^d,True
+hidden_manifold,3,RBF-KRR,3.0,16,16,0.6575810126073143,64,27,P3: argmax != 4^d,True
+hidden_manifold,4,QKRR-Angle,0.5,16,16,0.5536904150480452,256,81,P2: argmax <= 3^d,True
+hidden_manifold,4,QKRR-Angle,1.0,16,16,0.732541941862215,256,81,P2: argmax <= 3^d,True
+hidden_manifold,4,QKRR-Angle,2.0,32,48,0.98482089914137,256,81,P2: argmax <= 3^d,True
+hidden_manifold,4,QKRR-ZZ,0.5,16,16,0.8906104851952654,256,81,,
+hidden_manifold,4,QKRR-ZZ,1.0,256,256,1.9129833062975061,256,81,P1: argmax = 4^d,True
+hidden_manifold,4,QKRR-ZZ,2.0,256,256,4.137837085890313,256,81,P1: argmax = 4^d,True
+hidden_manifold,4,RBF-KRR,0.3,16,16,0.5502118472273182,256,81,P3: argmax != 4^d,True
+hidden_manifold,4,RBF-KRR,1.0,16,16,0.6375295151710001,256,81,P3: argmax != 4^d,True
+hidden_manifold,4,RBF-KRR,3.0,16,16,0.5572906174604636,256,81,P3: argmax != 4^d,True
+hidden_manifold,5,QKRR-Angle,0.5,16,16,0.7990880886241021,1024,243,P2: argmax <= 3^d,True
+hidden_manifold,5,QKRR-Angle,1.0,16,16,1.1066975632409681,1024,243,P2: argmax <= 3^d,True
+hidden_manifold,5,QKRR-Angle,2.0,48,16,1.1957806893836738,1024,243,P2: argmax <= 3^d,True
+hidden_manifold,5,QKRR-ZZ,0.5,16,16,0.9569603341812352,1024,243,,
+hidden_manifold,5,QKRR-ZZ,1.0,1024,1024,1.554398974926338,1024,243,P1: argmax = 4^d,True
+hidden_manifold,5,QKRR-ZZ,2.0,1024,1024,3.6809518949481292,1024,243,P1: argmax = 4^d,True
+hidden_manifold,5,RBF-KRR,0.3,16,16,0.7859386139055996,1024,243,P3: argmax != 4^d,True
+hidden_manifold,5,RBF-KRR,1.0,16,16,1.0125170291760677,1024,243,P3: argmax != 4^d,True
+hidden_manifold,5,RBF-KRR,3.0,16,16,1.0492540452163068,1024,243,P3: argmax != 4^d,True
+magic,3,QKRR-Angle,0.5,16,16,1.1297281177851308,64,27,P2: argmax <= 3^d,True
+magic,3,QKRR-Angle,1.0,16,16,1.5628356140753183,64,27,P2: argmax <= 3^d,True
+magic,3,QKRR-Angle,2.0,16,27,2.4643480246408473,64,27,P2: argmax <= 3^d,True
+magic,3,QKRR-ZZ,0.5,64,64,2.8397400227304836,64,27,,
+magic,3,QKRR-ZZ,1.0,64,64,3.4026936419335856,64,27,P1: argmax = 4^d,True
+magic,3,QKRR-ZZ,2.0,64,64,4.688220982735728,64,27,P1: argmax = 4^d,True
+magic,3,RBF-KRR,0.3,16,16,1.4330627395989195,64,27,P3: argmax != 4^d,True
+magic,3,RBF-KRR,1.0,16,27,1.8696511677239476,64,27,P3: argmax != 4^d,True
+magic,3,RBF-KRR,3.0,27,96,1.9008376674657554,64,27,P3: argmax != 4^d,True
+magic,4,QKRR-Angle,0.5,16,16,1.0972051843708859,256,81,P2: argmax <= 3^d,True
+magic,4,QKRR-Angle,1.0,16,16,1.5989106479270754,256,81,P2: argmax <= 3^d,True
+magic,4,QKRR-Angle,2.0,48,64,2.058559044608835,256,81,P2: argmax <= 3^d,True
+magic,4,QKRR-ZZ,0.5,192,243,2.4827847681816677,256,81,,
+magic,4,QKRR-ZZ,1.0,256,256,3.292410494604078,256,81,P1: argmax = 4^d,True
+magic,4,QKRR-ZZ,2.0,256,256,4.396347434584517,256,81,P1: argmax = 4^d,True
+magic,4,RBF-KRR,0.3,16,16,1.379389992878072,256,81,P3: argmax != 4^d,True
+magic,4,RBF-KRR,1.0,27,48,1.6601886575971434,256,81,P3: argmax != 4^d,True
+magic,4,RBF-KRR,3.0,48,192,1.6302356127115605,256,81,P3: argmax != 4^d,True
+magic,5,QKRR-Angle,0.5,16,16,1.2426647378540676,1024,243,P2: argmax <= 3^d,True
+magic,5,QKRR-Angle,1.0,16,27,1.5598562553632211,1024,243,P2: argmax <= 3^d,True
+magic,5,QKRR-Angle,2.0,48,192,1.655259156087758,1024,243,P2: argmax <= 3^d,True
+magic,5,QKRR-ZZ,0.5,1024,1024,2.5044142785717582,1024,243,,
+magic,5,QKRR-ZZ,1.0,1024,1024,3.2840874364473804,1024,243,P1: argmax = 4^d,True
+magic,5,QKRR-ZZ,2.0,1024,1024,4.236594360289519,1024,243,P1: argmax = 4^d,True
+magic,5,RBF-KRR,0.3,16,16,1.4354880212610832,1024,243,P3: argmax != 4^d,True
+magic,5,RBF-KRR,1.0,27,64,1.50742784588508,1024,243,P3: argmax != 4^d,True
+magic,5,RBF-KRR,3.0,96,384,1.3069352059330799,1024,243,P3: argmax != 4^d,True
+two_curves,3,QKRR-Angle,0.5,16,16,1.2449988568265737,64,27,P2: argmax <= 3^d,True
+two_curves,3,QKRR-Angle,1.0,16,16,1.36924621628675,64,27,P2: argmax <= 3^d,True
+two_curves,3,QKRR-Angle,2.0,16,16,1.7242340049087397,64,27,P2: argmax <= 3^d,True
+two_curves,3,QKRR-ZZ,0.5,32,32,1.8670183512407073,64,27,,
+two_curves,3,QKRR-ZZ,1.0,64,64,2.962910363233087,64,27,P1: argmax = 4^d,True
+two_curves,3,QKRR-ZZ,2.0,64,64,4.104497001298434,64,27,P1: argmax = 4^d,True
+two_curves,3,RBF-KRR,0.3,16,16,1.2699056900343924,64,27,P3: argmax != 4^d,True
+two_curves,3,RBF-KRR,1.0,16,16,1.3690364052590036,64,27,P3: argmax != 4^d,True
+two_curves,3,RBF-KRR,3.0,16,16,1.4689616419395668,64,27,P3: argmax != 4^d,True
+two_curves,4,QKRR-Angle,0.5,16,16,1.191978035938728,256,81,P2: argmax <= 3^d,True
+two_curves,4,QKRR-Angle,1.0,16,16,1.3785434844990974,256,81,P2: argmax <= 3^d,True
+two_curves,4,QKRR-Angle,2.0,16,16,1.324768466076125,256,81,P2: argmax <= 3^d,True
+two_curves,4,QKRR-ZZ,0.5,192,192,1.4845645933317264,256,81,,
+two_curves,4,QKRR-ZZ,1.0,243,243,2.534132996675731,256,81,P1: argmax = 4^d,False
+two_curves,4,QKRR-ZZ,2.0,256,256,3.662896429596436,256,81,P1: argmax = 4^d,True
+two_curves,4,RBF-KRR,0.3,16,16,1.2036279253293523,256,81,P3: argmax != 4^d,True
+two_curves,4,RBF-KRR,1.0,16,16,1.2747801100140528,256,81,P3: argmax != 4^d,True
+two_curves,4,RBF-KRR,3.0,16,16,1.0511062388972274,256,81,P3: argmax != 4^d,True
+two_curves,5,QKRR-Angle,0.5,16,16,1.2759889562835083,1024,243,P2: argmax <= 3^d,True
+two_curves,5,QKRR-Angle,1.0,16,16,1.535707722831669,1024,243,P2: argmax <= 3^d,True
+two_curves,5,QKRR-Angle,2.0,32,16,1.5168400660498034,1024,243,P2: argmax <= 3^d,True
+two_curves,5,QKRR-ZZ,0.5,768,768,1.5549557460787446,1024,243,,
+two_curves,5,QKRR-ZZ,1.0,1024,1024,2.761694851890761,1024,243,P1: argmax = 4^d,True
+two_curves,5,QKRR-ZZ,2.0,1024,1024,3.61592952595445,1024,243,P1: argmax = 4^d,True
+two_curves,5,RBF-KRR,0.3,16,16,1.347672167906818,1024,243,P3: argmax != 4^d,True
+two_curves,5,RBF-KRR,1.0,16,16,1.507298476993035,1024,243,P3: argmax != 4^d,True
+two_curves,5,RBF-KRR,3.0,32,16,1.3338121965861103,1024,243,P3: argmax != 4^d,True

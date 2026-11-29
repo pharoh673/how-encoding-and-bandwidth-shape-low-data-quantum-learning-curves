@@ -1,0 +1,17 @@
+{
+ "decided": "2026-10-28T00:19:37",
+ "rule": "projection > 13.0 h -> cap d = 8 at N <= 256 (DECISIONS.md #39)",
+ "threshold_h": 13.0,
+ "projection_h": 5.374635199240686,
+ "projection": {
+  "pilot_elapsed_h": 0.197,
+  "cpu_joins_after_r3_r5_h": 1.6939615976851294,
+  "remaining_units": 960,
+  "makespan_after_pilot_h": 5.177635199240686,
+  "projection_h": 5.374635199240686,
+  "worker_hours_cpu_cells": 31.90426225341666
+ },
+ "fallback": false,
+ "cap_d8": null,
+ "smoke": false
+}

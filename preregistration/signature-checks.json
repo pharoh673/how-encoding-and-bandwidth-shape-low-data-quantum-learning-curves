@@ -1,0 +1,70 @@
+{
+  "method": "Local Git SSH signature integrity check using the embedded public keys.",
+  "records": {
+    "0512b2b": {
+      "algorithm": "ED25519",
+      "commit": "0512b2b8321e0637ece4e486eca28af3cb693aa8",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "286725d": {
+      "algorithm": "ED25519",
+      "commit": "286725db997da69eb9ada959ad0c2390562a7d1d",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "2b7bd92": {
+      "algorithm": "ED25519",
+      "commit": "2b7bd92e146e6f667fc0fe71eed69dbb08c642f6",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "3874e54": {
+      "algorithm": "ED25519",
+      "commit": "3874e54e88be30565aa69a940e4a4e77fc0be560",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "485be5c": {
+      "algorithm": "ED25519",
+      "commit": "485be5c059d07ae8cf91ebc99a995b7bcc5f27ea",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "4d83e13": {
+      "algorithm": "ED25519",
+      "commit": "4d83e13e1ca7ba34e79f19242db604664c9c39ba",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "54da5d6": {
+      "algorithm": "ED25519",
+      "commit": "54da5d65f961e62f3203b79ce07adb5a7eac2b57",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "5deacd3": {
+      "commit": "5deacd32749b665104b4036dede4fb984d3174c5",
+      "status": "no_embedded_signature"
+    },
+    "96c165a": {
+      "algorithm": "ED25519",
+      "commit": "96c165a4f662c09881fb5b9e3e47563fec9ea191",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "cab97ec": {
+      "algorithm": "ED25519",
+      "commit": "cab97ece7e160c49757fbb19324ceb8fb553ecc6",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    },
+    "d4971be": {
+      "algorithm": "ED25519",
+      "commit": "d4971be102c6a68cbd164d48e31b2581b6c58741",
+      "public_key_fingerprint": "SHA256:32dP45eSMmVSt/G/CGvcxl/P+MO3Nwj9xeTh/GSA2wc",
+      "status": "valid_embedded_ssh_signature"
+    }
+  },
+  "trust": "Signer identity and independent timestamps were outside the scope of this check."
+}

@@ -1,0 +1,56 @@
+{
+ "dataset": "hidden_manifold",
+ "d": 3,
+ "generator_seed": 103,
+ "manifold_dim": 3,
+ "generator": "qml-benchmarks hidden_manifold @95e5a07",
+ "preprocessor": {
+  "rule": "standardize->robust_minmax",
+  "mean": [
+   0.431272727778364,
+   0.31756805011395084,
+   0.3989965145600634
+  ],
+  "scale": [
+   0.4829755489988548,
+   0.4855441217072814,
+   0.6707392916107189
+  ],
+  "lo": [
+   -2.5604606300257307,
+   -2.3599928305556626,
+   -2.0710972603097186
+  ],
+  "hi": [
+   1.1516295337313947,
+   1.3469585338639296,
+   0.8955889732178409
+  ],
+  "percentiles": [
+   1.0,
+   99.0
+  ],
+  "target_range": [
+   0.0,
+   3.141592653589793
+  ]
+ },
+ "n_pool": 2000,
+ "n_test": 2000,
+ "pool_class_counts": {
+  "+1": 1000,
+  "-1": 1000
+ },
+ "test_class_counts": {
+  "+1": 1000,
+  "-1": 1000
+ },
+ "array_sha256": {
+  "X_pool": "31e4613c255950a343c1fb670cc24348dac741e358bf9c393e023a4099c4636f",
+  "y_pool": "23d18464ce435e8cdb4a57c60d54405acda6c60bd52adca3fdc897b0c472a796",
+  "X_test": "ccad1b53e9a901fa4f2df9d15cebd21139368bfa0a56a072aa78f2348785c6f4",
+  "y_test": "23d18464ce435e8cdb4a57c60d54405acda6c60bd52adca3fdc897b0c472a796",
+  "X_pool_raw": "38aabdf2cb136674e696a4603a2075f8148e8e2ad1826c4f182cb338db6d69dc",
+  "X_test_raw": "7a123891361631ee3d960bcc999284106d31a07051b89645d65f71f8ac560f63"
+ }
+}

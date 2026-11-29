@@ -1,0 +1,24 @@
+[
+  {
+    "panel": "magic_d4",
+    "pool_duplicate_groups": 65,
+    "pool_duplicate_rows": 130,
+    "pool_conflicting_groups": 0,
+    "test_duplicate_groups": 8,
+    "test_duplicate_rows": 16,
+    "test_conflicting_groups": 0,
+    "cross_rows": 42,
+    "cross_label_conflicts": 0
+  },
+  {
+    "panel": "magic_d8",
+    "pool_duplicate_groups": 65,
+    "pool_duplicate_rows": 130,
+    "pool_conflicting_groups": 0,
+    "test_duplicate_groups": 8,
+    "test_duplicate_rows": 16,
+    "test_conflicting_groups": 0,
+    "cross_rows": 42,
+    "cross_label_conflicts": 0
+  }
+]

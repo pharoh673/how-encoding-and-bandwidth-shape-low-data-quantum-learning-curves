@@ -1,0 +1,7 @@
+pytest finished 2026-11-10T20:28:32 exit=1
+passed=148 failed=1 skipped=0
+
+FAILED tests/test_scheduler.py::test_hybrid_cpu_and_gpu_role_share_the_grid_exactly_once (call)
+env = {**os.environ, "QLOWDATA_GPU_ROLE_DEVICE": "cpu", "PYTHONPATH": str(PROJECT_ROOT / "src")}
+E         ModuleNotFoundError: No module named 'pennylane'
+original SHA-256: 60e9dd570c922f64f01ec2d8c833b068fe81742ab5c55db76c12d4f612a538b7
