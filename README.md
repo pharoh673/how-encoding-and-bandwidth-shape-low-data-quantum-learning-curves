@@ -1,6 +1,6 @@
 # How encoding and bandwidth shape low-data quantum learning curves
 
-[Article](manuscript/article.pdf) · [Supplement](manuscript/supplement.pdf) · [Reproduce the results](reproduce/README.md) · [Preregistration records](preregistration/README.md)
+[Article](manuscript/article.pdf) · [Reproduce the results](reproduce/README.md) · [Preregistration records](preregistration/README.md)
 
 ## Abstract
 
