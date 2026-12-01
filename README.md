@@ -1,6 +1,8 @@
 # How encoding and bandwidth shape low-data quantum learning curves
 
-[Article](manuscript/article.pdf) · [Reproduce the results](reproduce/README.md) · [Preregistration records](preregistration/README.md)
+**[Archived code, data and results](https://doi.org/10.5281/zenodo.24720129)**
+
+[Article in the frozen reproduction snapshot](https://github.com/pharoh673/how-encoding-and-bandwidth-shape-low-data-quantum-learning-curves/blob/a12680457beb60b4b4bbe2912e6ab2eb2ce3e9c6/manuscript/article.pdf) · [Supplement in the frozen reproduction snapshot](https://github.com/pharoh673/how-encoding-and-bandwidth-shape-low-data-quantum-learning-curves/blob/a12680457beb60b4b4bbe2912e6ab2eb2ce3e9c6/manuscript/supplement.pdf) · [Reproduce the results](https://github.com/pharoh673/how-encoding-and-bandwidth-shape-low-data-quantum-learning-curves/blob/a12680457beb60b4b4bbe2912e6ab2eb2ce3e9c6/reproduce/README.md) · [Preregistration records](preregistration/README.md)
 
 ## Abstract
 
