@@ -8,9 +8,13 @@
       "bytes": 1116,
       "sha256": "fb2e831a90124be3ce7f6b57691e42313d674aba27ea524d53b45ac634a8d7cb"
     },
+    ".zenodo.json": {
+      "bytes": 645,
+      "sha256": "74242a6172520ccad37a92837d0c79f773548e11a8a073141d25aecbcbeba08a"
+    },
     "CITATION.cff": {
-      "bytes": 784,
-      "sha256": "2db9fc51ad689e16d4416cb8bb316597da713b57f1967508b104ddd14f235c4d"
+      "bytes": 742,
+      "sha256": "8ebf92593c109f04318d4f607ca527fc86b50a153b38e245f982154838b0df05"
     },
     "DECISIONS.md": {
       "bytes": 49118,
@@ -21,20 +25,20 @@
       "sha256": "37b59c16e0e486337f61d66211047d258c156c6fc94bf3405cde8394570dd8e9"
     },
     "NOTICE.md": {
-      "bytes": 833,
-      "sha256": "db972c5dd186e7f93c3ae68fe7e67848593463b0809fce16e483001c434d6a10"
+      "bytes": 643,
+      "sha256": "a6e95c4e221b5d6c3575bc94e6285dc4b8212deba697fb8b9436001f04b878ab"
     },
     "PREREGISTRATION.md": {
       "bytes": 8012,
       "sha256": "f080414e7cb695cd3d8bd8d81d95d770fada143b06e5dbbd134ecf4a254eb923"
     },
     "README.md": {
-      "bytes": 4269,
-      "sha256": "e2398f327007769a1f4a18e9f33e949ff93dab22fc4e1f1c40a51158b51328d0"
+      "bytes": 1030,
+      "sha256": "7ba929ebfb161ac8e54c1e72438f4ed90b45935367d893c2a3ba1804fcd3191a"
     },
     "RELEASE.md": {
-      "bytes": 3161,
-      "sha256": "9e59d2bfa3711447590c31c61ed0e240ae80a456b75c7eeea49f2883c58a6214"
+      "bytes": 1292,
+      "sha256": "42946b2e22a35cda39340d4fe43be71dae30822e382307a049944b4c32d91365"
     },
     "RESULTS.md": {
       "bytes": 9699,
@@ -1000,274 +1004,6 @@
       "bytes": 144100,
       "sha256": "6b6c52b2117de09a253828b89b608fbf5df9b5be8f46c0c40c67a5a9f825a90e"
     },
-    "manuscript/article.pdf": {
-      "bytes": 1088482,
-      "sha256": "8d571d3ba1a25be40d226949034b3da374e757889a2d77c52ace9ca781161f11"
-    },
-    "manuscript/original-layout/main_8.5.pdf": {
-      "bytes": 966500,
-      "sha256": "705ce2e8c40c8309917eb5d755a7923fc9405eaa9465adf7929bcd35b659ace3"
-    },
-    "manuscript/original-layout/main_8.5_supplement.pdf": {
-      "bytes": 899870,
-      "sha256": "be64fb3b2d3d91ff12011321620ecca5bd38531c3a6e6c6384bbca3c7d1e8782"
-    },
-    "manuscript/original-layout/source/figures/architecture.pdf": {
-      "bytes": 139493,
-      "sha256": "b9f5e5fcb0e2787725d2155c1cd549026fcd3311658ea430b6c674a0f5f22429"
-    },
-    "manuscript/original-layout/source/figures/architecture.tex": {
-      "bytes": 4332,
-      "sha256": "cb9c84daa5bb44f9e9b568da575fb494f028e93f44e7174c36a4854cd5d28315"
-    },
-    "manuscript/original-layout/source/figures/bandwidth.pdf": {
-      "bytes": 90649,
-      "sha256": "858ee8a8b745b2306178eb5f7771860024d8ed6838ebe661d1cb1af3ce565519"
-    },
-    "manuscript/original-layout/source/figures/family_vs_encoding_and_depth.pdf": {
-      "bytes": 34049,
-      "sha256": "8e9f8cd64a2b8091507214d7d70ba416d260371bba2e18a428a9deb036999f61"
-    },
-    "manuscript/original-layout/source/figures/learning_curves_and_gaps.pdf": {
-      "bytes": 54560,
-      "sha256": "71e2a2f668542fd5b23ec8b86a9b17ea29a590b88c96b3c2f9c3e092cc6cbe03"
-    },
-    "manuscript/original-layout/source/figures/learning_curves_gaps_companion.pdf": {
-      "bytes": 51300,
-      "sha256": "726daa07dc2afacde91ac4c57b9f76a40ef491f7be338aeb700917af11567171"
-    },
-    "manuscript/original-layout/source/figures/quantum_vs_best_classical.pdf": {
-      "bytes": 51851,
-      "sha256": "711e108a8263c7419b4fb4be3fb4d8c71a0875f76609bd33a41569ff7d14d881"
-    },
-    "manuscript/original-layout/source/main_8.5.tex": {
-      "bytes": 5806,
-      "sha256": "33326d93a66c7461d1c66e2ae3086c9771c7f184b3cfaf7a20969be40ee680dd"
-    },
-    "manuscript/original-layout/source/quantum.bst": {
-      "bytes": 45228,
-      "sha256": "a4639fb11246e5715a51b443a39b6e71842d3256a0ac36cd6c7926317cd3bfe2"
-    },
-    "manuscript/original-layout/source/quantumarticle.cls": {
-      "bytes": 58247,
-      "sha256": "3559fdcf5c7d0a3194d80bb5a7b1e9051643ef875f74087b8892a2f691f7b41d"
-    },
-    "manuscript/original-layout/source/references.bib": {
-      "bytes": 17886,
-      "sha256": "185795d749e2c483821a4d8dec95dea495965fef52884c3c371003d05b2881c3"
-    },
-    "manuscript/original-layout/source/sections/01_introduction.tex": {
-      "bytes": 10754,
-      "sha256": "8e64665cf2ba6e26ede12ef92edf806503bc8f0940a7e58fcb4f6de303eac82f"
-    },
-    "manuscript/original-layout/source/sections/03_setup.tex": {
-      "bytes": 24146,
-      "sha256": "9c2f0a2a0d7e666e94e421aee50e1f498f232ae44a4dde7d9cc1a1e382b60249"
-    },
-    "manuscript/original-layout/source/sections/04_1_rq1.tex": {
-      "bytes": 18500,
-      "sha256": "2ee3a0270d631c278d6b6fd6c89a65386797c21251a0b827ea9bf34872afec59"
-    },
-    "manuscript/original-layout/source/sections/04_2_rq2.tex": {
-      "bytes": 25146,
-      "sha256": "aa2c8528b105a5d9852cde1d90b85d746152ec9661d72e49a8cb3497a2783d74"
-    },
-    "manuscript/original-layout/source/sections/04_4_robustness.tex": {
-      "bytes": 13851,
-      "sha256": "e2559a70d135bc82d96b6dcfccd7ef4441083918820ec4053a5de710a9325345"
-    },
-    "manuscript/original-layout/source/sections/04_depth.tex": {
-      "bytes": 5164,
-      "sha256": "3feb99e4696aedbce17fce22a83d11da78e66b66d52594b9f5c765df45f72369"
-    },
-    "manuscript/original-layout/source/sections/09_conclusion.tex": {
-      "bytes": 4180,
-      "sha256": "43d36b6fa56d0096eecf7b1c0d01134c3ed29c220735214346c1b23c171cbbbe"
-    },
-    "manuscript/original-layout/source/sections/10_statements.tex": {
-      "bytes": 1747,
-      "sha256": "ab028ef9e4c79c127dce14d987c5bb4a0b35edb740454a05c3b65c12dbf06fe2"
-    },
-    "manuscript/original-layout/source/sections/technical.tex": {
-      "bytes": 3050,
-      "sha256": "2f0de133005e143ec782e1a0e6af5e3079057240a563910df4b789c25cbc9900"
-    },
-    "manuscript/original-layout/source/supplement-labels.aux": {
-      "bytes": 10488,
-      "sha256": "7d38bf1dff59ef3fa9f5d9b1c6d193741b56e1b034fa33003b0ff8652dc1e2ae"
-    },
-    "manuscript/previews/architecture.png": {
-      "bytes": 165254,
-      "sha256": "241c9fc5e963b4ee5f0f89e4b28aa8be5bbc956e61abcaf035fab518971a5a96"
-    },
-    "manuscript/previews/bandwidth.png": {
-      "bytes": 86331,
-      "sha256": "ec3d4cb3eb3dc26af112b1e640aec0e05db578aad7e7f7d9f7b4c7d7e2208983"
-    },
-    "manuscript/previews/learning_curves_and_gaps.png": {
-      "bytes": 120392,
-      "sha256": "ccda4cfed75a830ac489ca0a2ee4976e745355c0939fdbb603835acd3ebfe8cd"
-    },
-    "manuscript/qmi/ESM_1.pdf": {
-      "bytes": 900444,
-      "sha256": "42ff7286afed62052f3008fe725d258943b018037df0920388119f53acaa90ab"
-    },
-    "manuscript/qmi/README.md": {
-      "bytes": 1684,
-      "sha256": "b610b1c3e968232f7125b5eb1d1f5174c1c6fc2e928187afa7c64884bba5f804"
-    },
-    "manuscript/qmi/main_8.5_QMI.pdf": {
-      "bytes": 969240,
-      "sha256": "869999adbf7bbf9c78e3e487222776c93cfdcf469239f0b4d002825fb8a6ef25"
-    },
-    "manuscript/qmi/main_8.5_QMI_LaTeX.zip": {
-      "bytes": 409868,
-      "sha256": "4817307a84efb602a8c2a623e02a2025b7edba9573e6aeca178cbaec534c1544"
-    },
-    "manuscript/qmi/source/Fig1.pdf": {
-      "bytes": 54560,
-      "sha256": "71e2a2f668542fd5b23ec8b86a9b17ea29a590b88c96b3c2f9c3e092cc6cbe03"
-    },
-    "manuscript/qmi/source/Fig2.pdf": {
-      "bytes": 51300,
-      "sha256": "726daa07dc2afacde91ac4c57b9f76a40ef491f7be338aeb700917af11567171"
-    },
-    "manuscript/qmi/source/Fig3.pdf": {
-      "bytes": 51851,
-      "sha256": "711e108a8263c7419b4fb4be3fb4d8c71a0875f76609bd33a41569ff7d14d881"
-    },
-    "manuscript/qmi/source/Fig4.pdf": {
-      "bytes": 139493,
-      "sha256": "b9f5e5fcb0e2787725d2155c1cd549026fcd3311658ea430b6c674a0f5f22429"
-    },
-    "manuscript/qmi/source/Fig5.pdf": {
-      "bytes": 34049,
-      "sha256": "8e9f8cd64a2b8091507214d7d70ba416d260371bba2e18a428a9deb036999f61"
-    },
-    "manuscript/qmi/source/Fig6.pdf": {
-      "bytes": 90649,
-      "sha256": "858ee8a8b745b2306178eb5f7771860024d8ed6838ebe661d1cb1af3ce565519"
-    },
-    "manuscript/qmi/source/main_8.5_QMI.bbl": {
-      "bytes": 12277,
-      "sha256": "27dec00e5b19dd9631ee20e5580a9a1b59eaf1e398d024b02dfe13c675400b52"
-    },
-    "manuscript/qmi/source/main_8.5_QMI.tex": {
-      "bytes": 116576,
-      "sha256": "f3898b4686635f098a3d899336b4e116a49296df7b5da14987c7cfefedbdce0b"
-    },
-    "manuscript/qmi/source/references.bib": {
-      "bytes": 18039,
-      "sha256": "4cb592c58b2af7a12f599ef58b9cb0cad74d921a3c5793f8a17146f064995dfa"
-    },
-    "manuscript/qmi/source/sn-basic.bst": {
-      "bytes": 35515,
-      "sha256": "4b368414cc5593169907933b417aacfdb0ce905866a39bdf55d21aad65e9d46c"
-    },
-    "manuscript/qmi/source/sn-jnl.cls": {
-      "bytes": 55857,
-      "sha256": "36d0c3273a59d48dc6a9c7b080dfa1ec50dc10229d8751568d1f2e490ffa5ecc"
-    },
-    "manuscript/supplement-source/ESM_1.tex": {
-      "bytes": 3923,
-      "sha256": "45fcabaa2a76bc9bd677c95e117d4781da66ea0fcf837750ce93f09ea3989959"
-    },
-    "manuscript/supplement-source/appendices/A_learning_curves.tex": {
-      "bytes": 8253,
-      "sha256": "8802f264dd183a3c53e27cffbd15ebdc51533924c56faf0c96693e2d63be7456"
-    },
-    "manuscript/supplement-source/appendices/B_bandwidth.tex": {
-      "bytes": 17401,
-      "sha256": "72c722da768ae51267f1372b7df2438cccc1abc89c0c201b93b4f8c124bf1a59"
-    },
-    "manuscript/supplement-source/appendices/C_spectral.tex": {
-      "bytes": 11630,
-      "sha256": "30d1b63579b80421b634afd1bc5629b793c324b0b61038adbad3b016a4c2efef"
-    },
-    "manuscript/supplement-source/appendices/D_double_descent.tex": {
-      "bytes": 8936,
-      "sha256": "f8e62c22106ef5775d7dbde38db049131dd60da5d664c15daaa0eed89a476000"
-    },
-    "manuscript/supplement-source/appendices/E_light_cone.tex": {
-      "bytes": 5605,
-      "sha256": "2c7d8a582d3c88ae04ea8d131cec039844835797d88835b9555f2e371b6e88e7"
-    },
-    "manuscript/supplement-source/appendices/G_compute.tex": {
-      "bytes": 10470,
-      "sha256": "aee344ecce891086e68b8186df72ad178cb1878e77259733b7d4af338fd26b2e"
-    },
-    "manuscript/supplement-source/appendices/H_diagnostics.tex": {
-      "bytes": 7717,
-      "sha256": "dcbe9d3dd026f884d84cdc0e996c9873cebd03407eb699b2688bbbe1e15a2ab0"
-    },
-    "manuscript/supplement-source/appendices/I_reproducibility.tex": {
-      "bytes": 15388,
-      "sha256": "0686a10f3b3d18221aa3b007c8f6cd8db1f90603bb5666be442ffe71ea1ade48"
-    },
-    "manuscript/supplement-source/appendices/J_expectations.tex": {
-      "bytes": 22853,
-      "sha256": "1f60aa5587fa6e9a9b41ee72654119203753131bfb37e56d8cc01cef24333461"
-    },
-    "manuscript/supplement-source/appendices/K_finite_shots.tex": {
-      "bytes": 9298,
-      "sha256": "335990e0af8b6a5bc1de3b013f91c65cf40f9545bbfb00b28cf3f4252e9265e3"
-    },
-    "manuscript/supplement-source/appendices/L_instances.tex": {
-      "bytes": 12381,
-      "sha256": "339b5d34907b1343a82f9254f17ffb89de397dad1a7785f168e8afc2ff40989b"
-    },
-    "manuscript/supplement-source/appendices/M_preprocessing.tex": {
-      "bytes": 14260,
-      "sha256": "15d7e5e60ee655d633b2a61e02a02d95dc9bc19780cfba41a3acff1021c7be57"
-    },
-    "manuscript/supplement-source/appendices/N_equivalence_sensitivity.tex": {
-      "bytes": 2848,
-      "sha256": "e5983179a4b006a058c01490dafc895353ba90efa619ff7c21065711bf06efce"
-    },
-    "manuscript/supplement-source/figures/appendix_classical_contrasts.pdf": {
-      "bytes": 25140,
-      "sha256": "b512eef9d4f5eab82b46b5b550670f89254856515dafce7b5fe37beaee810b28"
-    },
-    "manuscript/supplement-source/figures/appendix_curves_kernels.pdf": {
-      "bytes": 56604,
-      "sha256": "31710df57530cc6f4cb872e6d0249fac6d89ecff8765265476c3fd7172e12d6c"
-    },
-    "manuscript/supplement-source/figures/appendix_curves_other.pdf": {
-      "bytes": 55711,
-      "sha256": "dfa0adb5a81cfb60cedacf5514b46aed3306ca95dc9e7d1bd7682688ed4847b1"
-    },
-    "manuscript/supplement-source/figures/finite_shots.pdf": {
-      "bytes": 42668,
-      "sha256": "ed5bece7a8e3aed14e583091818954433548e8253a8617876e05c515aa7aa4fd"
-    },
-    "manuscript/supplement-source/figures/geometric_difference.pdf": {
-      "bytes": 26751,
-      "sha256": "f8d89e5f77cd1012b015f87784b3f0071b97eaff2fe08365b833550ed892f2ee"
-    },
-    "manuscript/supplement-source/figures/scaling_with_qubits.pdf": {
-      "bytes": 36239,
-      "sha256": "4cf1a6084e3858039e4b67b4d53030f3d620953bfc6a72b308b2de6995d021f9"
-    },
-    "manuscript/supplement-source/main_8.5_supplement.tex": {
-      "bytes": 3870,
-      "sha256": "ef8bc56a77f16444d5df9095eec49b0886160677eacb16726162e64f8043a22a"
-    },
-    "manuscript/supplement-source/quantum.bst": {
-      "bytes": 45228,
-      "sha256": "a4639fb11246e5715a51b443a39b6e71842d3256a0ac36cd6c7926317cd3bfe2"
-    },
-    "manuscript/supplement-source/quantumarticle.cls": {
-      "bytes": 58247,
-      "sha256": "3559fdcf5c7d0a3194d80bb5a7b1e9051643ef875f74087b8892a2f691f7b41d"
-    },
-    "manuscript/supplement-source/references.bib": {
-      "bytes": 17886,
-      "sha256": "185795d749e2c483821a4d8dec95dea495965fef52884c3c371003d05b2881c3"
-    },
-    "manuscript/supplement.pdf": {
-      "bytes": 1036973,
-      "sha256": "ece2833193b7a29f0abcc5c05397ee9182888a90f0cfe977d011fed8e8a527cb"
-    },
     "manuscript/tools/figure_styles.json": {
       "bytes": 481,
       "sha256": "b51fd009471b9845809be169ba9fbd1f482b8ec2145c2188f62c7eb770179054"
@@ -1313,180 +1049,16 @@
       "sha256": "30fb0120331ed76369092221e150d73084bee84fb834dbb4437aa9e03f53e0b5"
     },
     "reproduce/ENVIRONMENT.md": {
-      "bytes": 1358,
-      "sha256": "aebc1c3887c95c12a48f65f660caab742a0ef88668c3b389502ab4ddbedfbb8d"
+      "bytes": 1333,
+      "sha256": "7a4e1ad2ae256cf00c82d16772f6c9060d79c64098287e6c4e84500c5ef1ba45"
     },
     "reproduce/README.md": {
-      "bytes": 5471,
-      "sha256": "73b332acd42d5b83dc87a9457a396fd51144a175c9ce55281d7bbb60c48572b7"
+      "bytes": 1988,
+      "sha256": "fc67051a516a2eabee2bc62f6acce77d8049d763d4e575afa60f515f4f469ba6"
     },
     "reproduce/VALIDATION.md": {
-      "bytes": 1450,
-      "sha256": "18b560b06b16b83a102ba96ad634a7037779971d8da5a38ac6ef631df82e62e5"
-    },
-    "reproduce/build_manuscripts.py": {
-      "bytes": 4809,
-      "sha256": "9fb382a2809b03735d9bf879d976a8bfa2ef54638aa364ed315e6c3f7f8c4204"
-    },
-    "reproduce/paper/appendices/A_learning_curves.tex": {
-      "bytes": 8244,
-      "sha256": "db59dfcd71194f4caad8fe42ae87dba13f5f956184660a42ebf3e49f575b0e80"
-    },
-    "reproduce/paper/appendices/B_bandwidth.tex": {
-      "bytes": 17399,
-      "sha256": "e7d0df256e5414a9cdbfc74d3c82bdfb8a0841eab5b2138e4388d19a27b43905"
-    },
-    "reproduce/paper/appendices/C_spectral.tex": {
-      "bytes": 11598,
-      "sha256": "1c607eef59e9ab7c85398febabbc9212dc41f6633ec50b968ce670bc27ce5fa2"
-    },
-    "reproduce/paper/appendices/D_double_descent.tex": {
-      "bytes": 8936,
-      "sha256": "f8e62c22106ef5775d7dbde38db049131dd60da5d664c15daaa0eed89a476000"
-    },
-    "reproduce/paper/appendices/E_light_cone.tex": {
-      "bytes": 5605,
-      "sha256": "2c7d8a582d3c88ae04ea8d131cec039844835797d88835b9555f2e371b6e88e7"
-    },
-    "reproduce/paper/appendices/G_compute.tex": {
-      "bytes": 10470,
-      "sha256": "aee344ecce891086e68b8186df72ad178cb1878e77259733b7d4af338fd26b2e"
-    },
-    "reproduce/paper/appendices/H_diagnostics.tex": {
-      "bytes": 7717,
-      "sha256": "dcbe9d3dd026f884d84cdc0e996c9873cebd03407eb699b2688bbbe1e15a2ab0"
-    },
-    "reproduce/paper/appendices/I_reproducibility.tex": {
-      "bytes": 15341,
-      "sha256": "01a221ffa3e3a675ee72e9f3e0940d091aa63b2bb74d32b068c02e0983d03d7f"
-    },
-    "reproduce/paper/appendices/J_expectations.tex": {
-      "bytes": 22853,
-      "sha256": "1f60aa5587fa6e9a9b41ee72654119203753131bfb37e56d8cc01cef24333461"
-    },
-    "reproduce/paper/appendices/K_finite_shots.tex": {
-      "bytes": 9298,
-      "sha256": "335990e0af8b6a5bc1de3b013f91c65cf40f9545bbfb00b28cf3f4252e9265e3"
-    },
-    "reproduce/paper/appendices/L_instances.tex": {
-      "bytes": 12381,
-      "sha256": "339b5d34907b1343a82f9254f17ffb89de397dad1a7785f168e8afc2ff40989b"
-    },
-    "reproduce/paper/appendices/M_preprocessing.tex": {
-      "bytes": 14260,
-      "sha256": "15d7e5e60ee655d633b2a61e02a02d95dc9bc19780cfba41a3acff1021c7be57"
-    },
-    "reproduce/paper/appendices/N_equivalence_sensitivity.tex": {
-      "bytes": 2848,
-      "sha256": "e5983179a4b006a058c01490dafc895353ba90efa619ff7c21065711bf06efce"
-    },
-    "reproduce/paper/article.tex": {
-      "bytes": 5743,
-      "sha256": "70f0fe960badb7f4a9e9710418c7937b72199083b9422789ef4addc5922e2fcb"
-    },
-    "reproduce/paper/figures/appendix_classical_contrasts.pdf": {
-      "bytes": 25140,
-      "sha256": "b512eef9d4f5eab82b46b5b550670f89254856515dafce7b5fe37beaee810b28"
-    },
-    "reproduce/paper/figures/appendix_curves_kernels.pdf": {
-      "bytes": 56604,
-      "sha256": "31710df57530cc6f4cb872e6d0249fac6d89ecff8765265476c3fd7172e12d6c"
-    },
-    "reproduce/paper/figures/appendix_curves_other.pdf": {
-      "bytes": 55711,
-      "sha256": "dfa0adb5a81cfb60cedacf5514b46aed3306ca95dc9e7d1bd7682688ed4847b1"
-    },
-    "reproduce/paper/figures/architecture.pdf": {
-      "bytes": 139493,
-      "sha256": "b9f5e5fcb0e2787725d2155c1cd549026fcd3311658ea430b6c674a0f5f22429"
-    },
-    "reproduce/paper/figures/architecture.tex": {
-      "bytes": 4332,
-      "sha256": "cb9c84daa5bb44f9e9b568da575fb494f028e93f44e7174c36a4854cd5d28315"
-    },
-    "reproduce/paper/figures/bandwidth.pdf": {
-      "bytes": 90757,
-      "sha256": "116cfee13c3ae52f06ed32a77238a7a12d36960c42157a5a0367d313f9a8db2c"
-    },
-    "reproduce/paper/figures/family_vs_encoding_and_depth.pdf": {
-      "bytes": 34049,
-      "sha256": "8e9f8cd64a2b8091507214d7d70ba416d260371bba2e18a428a9deb036999f61"
-    },
-    "reproduce/paper/figures/finite_shots.pdf": {
-      "bytes": 42668,
-      "sha256": "ed5bece7a8e3aed14e583091818954433548e8253a8617876e05c515aa7aa4fd"
-    },
-    "reproduce/paper/figures/geometric_difference.pdf": {
-      "bytes": 26751,
-      "sha256": "f8d89e5f77cd1012b015f87784b3f0071b97eaff2fe08365b833550ed892f2ee"
-    },
-    "reproduce/paper/figures/learning_curves_and_gaps.pdf": {
-      "bytes": 54582,
-      "sha256": "7cbf71350ce9e537644f9607cb6af1818631d923973266ac9ea1fe525eb4dc8e"
-    },
-    "reproduce/paper/figures/learning_curves_gaps_companion.pdf": {
-      "bytes": 51300,
-      "sha256": "726daa07dc2afacde91ac4c57b9f76a40ef491f7be338aeb700917af11567171"
-    },
-    "reproduce/paper/figures/quantum_vs_best_classical.pdf": {
-      "bytes": 51876,
-      "sha256": "d335d651755df539c4ed799f31dc6295bbae0ce3f6ae7d2878c93120149daf81"
-    },
-    "reproduce/paper/figures/scaling_with_qubits.pdf": {
-      "bytes": 36239,
-      "sha256": "4cf1a6084e3858039e4b67b4d53030f3d620953bfc6a72b308b2de6995d021f9"
-    },
-    "reproduce/paper/quantum.bst": {
-      "bytes": 45228,
-      "sha256": "a4639fb11246e5715a51b443a39b6e71842d3256a0ac36cd6c7926317cd3bfe2"
-    },
-    "reproduce/paper/quantumarticle.cls": {
-      "bytes": 58247,
-      "sha256": "3559fdcf5c7d0a3194d80bb5a7b1e9051643ef875f74087b8892a2f691f7b41d"
-    },
-    "reproduce/paper/references.bib": {
-      "bytes": 17203,
-      "sha256": "a4c2b9036abf5ad96f27ba1f816f1c7ab15cc24d0a234825c8bdbe09921973fe"
-    },
-    "reproduce/paper/sections/01_introduction.tex": {
-      "bytes": 10462,
-      "sha256": "06f1472d5734bdf3773f55f6fddbde32966122d146420a2ea6766eb8b8bdfd5b"
-    },
-    "reproduce/paper/sections/03_setup.tex": {
-      "bytes": 23580,
-      "sha256": "2f683d3e1316c8593e90a532f429bde77372739d0c15013c08546f0a9bc71d7f"
-    },
-    "reproduce/paper/sections/04_1_rq1.tex": {
-      "bytes": 18373,
-      "sha256": "0357a72b28841af75a7339c6689ab045840cf0c0dccea4eaf23b92aad0363e7c"
-    },
-    "reproduce/paper/sections/04_2_rq2.tex": {
-      "bytes": 24990,
-      "sha256": "8a2bb2a075c16669ff656da61fca78226d8a8887108e24e82bd0747e7b43bda3"
-    },
-    "reproduce/paper/sections/04_4_robustness.tex": {
-      "bytes": 13788,
-      "sha256": "5216d5cd86c125f6668bc1a3bb069011841df0e12b36b4899c27f6e06f4823c8"
-    },
-    "reproduce/paper/sections/04_depth.tex": {
-      "bytes": 5164,
-      "sha256": "3feb99e4696aedbce17fce22a83d11da78e66b66d52594b9f5c765df45f72369"
-    },
-    "reproduce/paper/sections/09_conclusion.tex": {
-      "bytes": 4180,
-      "sha256": "43d36b6fa56d0096eecf7b1c0d01134c3ed29c220735214346c1b23c171cbbbe"
-    },
-    "reproduce/paper/sections/10_statements.tex": {
-      "bytes": 1529,
-      "sha256": "7d000807c2cdd70219212aae157e146613683749f68309c25af3d85e0be3d4e2"
-    },
-    "reproduce/paper/sections/technical.tex": {
-      "bytes": 3050,
-      "sha256": "2f0de133005e143ec782e1a0e6af5e3079057240a563910df4b789c25cbc9900"
-    },
-    "reproduce/paper/supplement.tex": {
-      "bytes": 3846,
-      "sha256": "6f175206837035822ace9ffa0da474406627fdc5ffb1517538e648d2889d0e0a"
+      "bytes": 787,
+      "sha256": "a2405aae384109b4a64a18d729a2f366ab51fa0ef621b0794bd17dfbd3a651f3"
     },
     "reproduce/reference/banks/number_bank_magic_prior.csv": {
       "bytes": 1205,
@@ -1499,6 +1071,10 @@
     "reproduce/reference/banks/number_bank_phase10_m4_addendum.csv": {
       "bytes": 1764,
       "sha256": "c150c2f1366020eb20743dd35a920f5558f50733f7a59042577475d0d0167d27"
+    },
+    "reproduce/reference/checked_number_ids.txt": {
+      "bytes": 25436,
+      "sha256": "02e05c40de2fe94ca680ce4d6531f40fe3eab0baa729c1aefb54b149a72ef281"
     },
     "reproduce/reference/execution/r2-r6-sessions.csv": {
       "bytes": 705,
@@ -1549,32 +1125,28 @@
       "sha256": "0b0bdb440ce40d9942b266018d7a707839498b1a67a68835a7917c94bb0478a9"
     },
     "reproduce/reference/manifest.json": {
-      "bytes": 56164,
-      "sha256": "d5bfcbc2331bb7dcfc68076a765a9c5bcab51346f5d9c28cd6f8f0aede637ade"
+      "bytes": 49963,
+      "sha256": "f30fbed3924597ddc8f9689e0c4ce2fa0b56735b0b5070600c66090e51033b86"
     },
     "reproduce/reproduce.ipynb": {
-      "bytes": 1831,
-      "sha256": "26aa668f945d9db808998c6d2393f8f85b737565fda5265493df21f6da91aa07"
+      "bytes": 1834,
+      "sha256": "40a67cf66efb0d6b91c8666c20f1bc207b9131ee66e71e642f7f0470a7c83329"
     },
     "reproduce/run.py": {
-      "bytes": 2734,
-      "sha256": "eeaf50bae0ceb91b694baf8b554ee0ee4a6ab5d516d166051d7b9ba39a2deca8"
+      "bytes": 2740,
+      "sha256": "c42be54dc5db6593854deaebf5f8774efebec87b04603bd8ac9d3c354bf0714e"
     },
     "reproduce/supplement.py": {
       "bytes": 14255,
       "sha256": "c425d82179f7989bfc3143d4ffd00a5ee883222796d9c3add7eeaadc49ca5b72"
-    },
-    "reproduce/tools/check_numbers.py": {
-      "bytes": 15675,
-      "sha256": "8d7af3be0646a5baccab0fcc44b30eabb918d5ba7b1fd8b0c268a33358de6d9b"
     },
     "reproduce/tools/verify_datasets.py": {
       "bytes": 1680,
       "sha256": "4c1662a1a36e7b273a164399e06ca5f7b64fa91d368e7d9021304ef28a85b8e4"
     },
     "reproduce/workflow.py": {
-      "bytes": 23692,
-      "sha256": "56ee024a669f6c6e7467d604e03e64691400631a449cbefaeb3c3ce1571e256a"
+      "bytes": 20136,
+      "sha256": "a79f00871cf68bd73e325e0d45ba6f2239a5714c73c0a3dbd1b2d74f26e89c87"
     },
     "requirements-replay.txt": {
       "bytes": 163,

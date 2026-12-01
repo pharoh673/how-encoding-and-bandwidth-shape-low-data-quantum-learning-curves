@@ -13,8 +13,8 @@ same configurations and returned the same test AUCs on CPU and GPU.
 
 The study uses the PennyLane `default.qubit` statevector simulator.
 `lightning.qubit` was used as a statevector cross-check. Finite-shot
-experiments simulate sampling noise. Supplement Section S1 records the
-historical package versions and configuration hashes. [Supplement](../manuscript/supplement.pdf)
+experiments simulate sampling noise. The run records and configuration files
+contain the historical package versions and configuration hashes.
 
 The [original environment freeze](../preregistration/5deacd3/requirements.txt)
 is archived for provenance. Use the [reviewer requirements](../requirements.txt)

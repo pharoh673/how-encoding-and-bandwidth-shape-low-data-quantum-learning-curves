@@ -1,4 +1,4 @@
-"""Fit the published experiment design and build the checked paper pair."""
+"""Replay or refit the benchmark and verify numerical evidence."""
 from __future__ import annotations
 
 import csv
@@ -7,12 +7,9 @@ import importlib.metadata
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
-
-from tools import check_numbers
 
 ROOT = Path(__file__).resolve().parents[1]
 DESIGN = ("configs/tier1.yaml", "configs/robustness_bandwidth.yaml", *(
@@ -20,7 +17,6 @@ DESIGN = ("configs/tier1.yaml", "configs/robustness_bandwidth.yaml", *(
     ("r2", "r3_s100", "r3_s1000", "r3_s10000", "r4", "r5_k1", "r5_k2", "r6")
 ))
 STRICT = "audit/phase3_preprocessing_sensitivity_2026-11-10"
-PAPER = ("article", "supplement")
 LIMITS = dict(OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", OMP_NUM_THREADS="1",
               NUMEXPR_NUM_THREADS="1", SOURCE_DATE_EPOCH="1794700800", FORCE_SOURCE_DATE="1",
               MPLBACKEND="Agg")
@@ -159,7 +155,8 @@ class Workflow:
                      "results/r39/r2_fallback.json",
                      "results/tier1/analysis/outside_budget_runs.csv",
                      "reproduce/supplement.py", "reproduce/workflow.py", "reproduce/run.py",
-                     "reproduce/tools/check_numbers.py", "reproduce/tools/verify_datasets.py",
+                     "reproduce/tools/verify_datasets.py",
+                     "reproduce/reference/checked_number_ids.txt",
                      "manuscript/tools/make_figures_v2.py", "manuscript/tools/figure_styles.json",
                      "manuscript/tools/figures.mplstyle",
                      "requirements.txt", "requirements-replay.txt"):
@@ -286,7 +283,7 @@ class Workflow:
 
     def number_bank(self, results):
         generated = self.work / "numeric-evidence"
-        self.python("extract-paper-numbers", ROOT / "handoff/extract_numbers.py",
+        self.python("extract-number-bank", ROOT / "handoff/extract_numbers.py",
                     "--repo", str(results), "--out", str(generated),
                     "--commit", self.manifest["benchmark_source_commit"] if self.mode == "quick" else "fresh-refit",
                     cwd=results)
@@ -294,70 +291,16 @@ class Workflow:
             reference = {row["id"]: row for row in csv.DictReader(stream)}
         with (generated / "number_bank.csv").open(encoding="utf-8", newline="") as stream:
             replay = {row["id"]: row for row in csv.DictReader(stream)}
-        used = set()
-        for path in (ROOT / "reproduce/paper").rglob("*.tex"):
-            for line in path.read_text(encoding="utf-8").splitlines():
-                _, notes = check_numbers.split_comment(line)
-                used.update(token for token in notes.split() if token in reference)
-        historical = ("DES.compute.", "DES.wall.", "DES.runs.T1.outside_budget")
+        checked = ROOT / "reproduce/reference/checked_number_ids.txt"
+        used = checked.read_text(encoding="utf-8").splitlines()
         differences = [
-            key for key in sorted(used) if not key.startswith(historical)
-            and (key not in replay or any(reference[key][field] != replay[key][field]
-                                          for field in ("display", "display_ci")))
+            key for key in used
+            if key not in reference or key not in replay
+            or any(reference[key][field] != replay[key][field] for field in ("display", "display_ci"))
         ]
         if differences:
-            raise RuntimeError(f"{len(differences)} printed primary bank entries differ: " + ", ".join(differences[:12]))
+            raise RuntimeError(f"{len(differences)} reference number-bank entries differ: " + ", ".join(differences[:12]))
         return generated
-
-    def figures(self, generated):
-        output = self.work / "data-figures"
-        self.python("data-figures", ROOT / "manuscript/tools/make_figures_v2.py",
-                    "--tables", str(generated / "tables"), "--output-dir", str(output), cwd=ROOT)
-        diagram = output / "architecture.tex"
-        shutil.copy2(ROOT / "reproduce/paper/figures/architecture.tex", diagram)
-        self.command("circuit-diagram", "pdflatex", "-halt-on-error", "-interaction=nonstopmode",
-                     diagram.name, cwd=output)
-        return output
-
-    def paper(self):
-        source = self.work / "paper"
-        shutil.copytree(ROOT / "reproduce/paper", source, dirs_exist_ok=True)
-        for tool in ("pdflatex", "bibtex"):
-            if shutil.which(tool) is None:
-                raise RuntimeError(f"{tool} is required to build the paper. See reproduce/README.md.")
-        prior = None
-        for pass_number in range(1, 9):
-            for name in PAPER:
-                self.command(f"{name}-tex-{pass_number}", "pdflatex", "-halt-on-error",
-                             "-interaction=nonstopmode", f"{name}.tex", cwd=source)
-                if pass_number == 1:
-                    self.command(f"{name}-bibtex", "bibtex", name, cwd=source)
-            state = [digest(source / f"{name}.{suffix}") for name in PAPER for suffix in ("aux", "out")]
-            if pass_number >= 3 and state == prior:
-                break
-            prior = state
-        else:
-            raise RuntimeError("Cross-document references did not stabilize.")
-
-        check_numbers.MS = str(source)
-        check_numbers.BIB = str(source / "references.bib")
-        check_numbers.GRAPHICS = [str(source / "figures")]
-        start = Path.cwd()
-        try:
-            os.chdir(source)
-            for name in PAPER:
-                log = Path(f"{name}.log").read_text(encoding="utf-8", errors="replace")
-                if re.search(r"(?i)(undefined references|(?:citation|reference) .* undefined)", log):
-                    raise RuntimeError(f"Unresolved references in {name}.log")
-                tex = Path(f"{name}.tex")
-                parts = re.findall(r"\\input\{([^}]+)\}", tex.read_text(encoding="utf-8"))
-                if check_numbers.main([tex.name, *(f"{p}.tex" for p in parts)]):
-                    raise RuntimeError(f"Number provenance check failed for {name}.")
-                for ext in ("csv", "md"):
-                    shutil.copy2(Path(f"build/number_check.{ext}"), self.work / f"{name}-numbers.{ext}")
-        finally:
-            os.chdir(start)
-        return {name: digest(source / f"{name}.pdf") for name in PAPER}
 
     def execute(self):
         self.initialize()
@@ -372,35 +315,29 @@ class Workflow:
         if self.mode == "smoke":
             self.smoke()
             return
+        paths = []
         if self.mode == "full":
+            results = self.refit()
             paths.append(self.consolidate_h2())
             paths.append(self.run / "dataset-regeneration.json")
-            results = self.refit()
         else:
             results = ROOT
             self.python("supplement-replay", ROOT / "reproduce/supplement.py", "quick",
                         "--reference", str(ROOT), "--work", str(self.work / "supplement"), cwd=ROOT)
         summary = collect_grids(results, self.work / "consolidated-runs.parquet", self.mode)
-        self.python("paper-statistics", ROOT / "reproduce/supplement.py", "claims", "--reference", str(ROOT),
-                    "--work", str(self.work / "supplement"), "--results", str(results), cwd=ROOT)
+        self.python("reference-statistics", ROOT / "reproduce/supplement.py", "claims",
+                    "--reference", str(ROOT), "--work", str(self.work / "supplement"),
+                    "--results", str(results), cwd=ROOT)
         generated = self.number_bank(results)
-        figures = self.figures(generated)
-        pdfs = self.paper()
-        paths = [*self.work.glob("supplement/*.csv"), *self.work.glob("*numbers.*"),
-                 self.work / "consolidated-runs.parquet", *(self.work / "paper" / f"{name}.pdf" for name in PAPER)]
+        paths.append(self.work / "consolidated-runs.parquet")
+        paths.extend(self.work.glob("supplement/*.csv"))
         paths.extend(p for p in generated.rglob("*") if p.is_file())
-        paths.extend(figures.glob("*.pdf"))
         if self.mode == "full":
-            for output in ("results", "figures"):
-                paths.extend(p for p in (self.run / output).rglob("*") if p.is_file()
-                             and p.suffix in {".csv", ".pdf", ".parquet", ".json"})
-        save_json(self.report, {"status": "passed", "mode": self.mode, "paper": self.manifest["paper"],
-                               "pdfs": pdfs, "archived_pdf_byte_matches": {
-                                   name: value == self.manifest["archived_paper_sha256"][name]
-                                   for name, value in pdfs.items()
-                               }, "grids": summary, "outputs": {
-                                   p.relative_to(self.work).as_posix(): digest(p) for p in sorted(paths)
-                               }})
+            paths.extend(p for p in (self.run / "results").rglob("*") if p.is_file()
+                         and p.suffix in {".csv", ".parquet", ".json"})
+        save_json(self.report, {"status": "passed", "mode": self.mode, "grids": summary, "outputs": {
+            path.relative_to(self.work).as_posix(): digest(path) for path in sorted(set(paths))
+        }})
 
 
 def write_parquet(path, frame):

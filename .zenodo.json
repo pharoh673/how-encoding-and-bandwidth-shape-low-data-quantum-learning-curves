@@ -1,0 +1,19 @@
+{
+  "title": "How encoding and bandwidth shape low-data quantum learning curves: numerical reproduction",
+  "description": "<p>Code, data, configurations, archived run records, and numerical evidence for the low-data quantum learning-curve benchmark. The archive supports replay of 75,775 saved fits, regeneration of the statistical tables, and resumable benchmark refitting.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Amanolahi, Farhad"
+    },
+    {
+      "name": "Afshar, Davood"
+    },
+    {
+      "name": "Jaghouri, Hakimeh"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "v1.1.0"
+}

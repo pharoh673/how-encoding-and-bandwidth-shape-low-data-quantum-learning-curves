@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: Cite the paper and identify the version of the reproduction package you used.
+message: Cite the numerical reproduction release you used.
 title: How encoding and bandwidth shape low-data quantum learning curves
 type: software
 repository-code: https://github.com/pharoh673/how-encoding-and-bandwidth-shape-low-data-quantum-learning-curves
-doi: 10.5281/zenodo.24720129
+version: 1.1.0
 authors:
   - family-names: Amanolahi
     given-names: Farhad

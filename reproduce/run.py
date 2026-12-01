@@ -1,4 +1,4 @@
-"""Run the benchmark and build the article and supplement."""
+"""Run or replay the benchmark and verify the numerical results."""
 from __future__ import annotations
 
 import argparse
