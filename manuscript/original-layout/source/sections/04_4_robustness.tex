@@ -1,0 +1,91 @@
+\FloatBarrier
+\subsection{Spectral prediction and the MAGIC discrepancy}\label{sec:spectrum}
+Eigenlearning theory~\cite{simon2023eigenlearning,canatar2021spectral} predicts fixed-regularisation kernel-ridge test MSE. Its unrefitted prediction score on log seed-mean MSE was $R^2=0.966$ pooled and $0.559$ across the historical MAGIC cells (H2a, preregistered, supported). % T1.H2a.R2.all.all T1.H2a.R2.dataset.magic
+In a later post hoc diagnostic on MAGIC, matching training class proportions to the pool while holding the spectrum, predictions and test cases fixed reduced absolute relative prediction error in 8 of 12 selected settings. % PH.magicprior.improved PH.magicprior.cells
+The fitted models' mean test MSE fell in 11 of 12. Supplement Section~\ref{ext-app:spectral} separates model performance from prediction accuracy and gives the kernel-specific results. % PH.magicprior.mse_lower PH.magicprior.cells
+
+\begin{table}[tbp]\centering
+\caption{Unrefitted prediction score for fixed-regularisation ridge test mean squared error (MSE, H2a preregistered). Supplement Table~\ref{ext-tab:h2a} also groups by kernel and gives the uncorrected scores.}\label{tab:score}
+\begin{tabular}{lr}\toprule Scoring group & Primary $R^2$\\\midrule
+all points  & 0.966\\ % T1.H2a.R2.all.all
+Hidden Manifold  & 0.991\\ % T1.H2a.R2.dataset.hidden_manifold
+Two Curves  & 0.978\\ % T1.H2a.R2.dataset.two_curves
+MAGIC  & 0.559\\ % T1.H2a.R2.dataset.magic
+Ad-hoc ZZ  & 0.981\\ % T1.H2a.R2.dataset.adhoc_zz
+\bottomrule\end{tabular}\end{table}
+For a kernel, size and setting, the measured quantity is the mean squared test error averaged across seeds. Let $y_j$ be its logarithm and $p_j$ the logarithm of the spectral prediction. Then $R^2=1-\sum_j(y_j-p_j)^2/\sum_j(y_j-\bar y)^2$ within the scoring group. No fitted slope or offset can absorb a systematic calibration error. The primary formula corrects for training examples belonging to the eigen-sample on the synthetic panels; the historical MAGIC calculation uses the raw prediction. The score concerns ridge regression at fixed $\alpha=0.01$, rather than a ranking AUC for the tuned classification models. % DES.h2_alpha formula:1
+
+On MAGIC the balanced labelled subsets and the natural class mix used for the spectrum and test scoring sample different distributions. Changing the training proportions while keeping the predictions fixed makes two effects observable separately. A lower measured MSE means a better fitted ridge predictor. It improves the spectral prediction only if the measured error also comes closer to the predicted value in relative terms. For QKRR-ZZ, absolute relative error fell at all four tested sizes; for the angle and RBF ridge models it fell at two sizes each. The RBF median signed error moved towards zero although the median absolute error increased. A reduction of signed bias can thus conceal errors in opposite directions. The selected settings describe one four-qubit MAGIC instance. The broader historical MAGIC score and registered decision in Table~\ref{tab:score} retain their original scoring groups.
+The direction of a signed error has to be read relative to the observation. In this diagnostic the relative error is the prediction minus the mean observed MSE, divided by that observed mean. A negative value therefore represents underprediction. Holding the prediction fixed while decreasing test MSE can move the two quantities closer, move them past one another, or take them further apart if the prediction already exceeds the observed error. This explains why the two reported counts need not agree, without attributing every MAGIC discrepancy to class imbalance. The earlier illustration held training balanced and changed the spectrum sample and test scoring. Supplement Section~\ref{ext-app:spectral} distinguishes those data from the matched training comparison.
+
+Error peaks pose a different spectral question. Kempkes et al.\ study double descent in ridgeless quantum-kernel regression~\cite{kempkes2026double}; Kamisoyama et al.\ examine how regularisation changes the asymptotic test risk of kernel ridge regression~\cite{kamisoyama2026double}. Our follow-up locates maxima only among the sampled training sizes and uses a separate boundary criterion on the oracle cells (Supplement Section~\ref{ext-app:dd}). For the complexity comparison we also use the label-dependent quadratic form studied by Huang et al.~\cite{huang2021power}. Its historical correlation with the train--test AUC gap is a diagnostic; the squared-error bound does not supply a sign prediction for that ranking gap (Supplement Section~\ref{ext-app:spectral}).
+
+\subsection{Robustness across instances and sampled kernels}\label{sec:robust}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Robustness checks recorded in DECISIONS \#39 before the corresponding runs in the repository sequence. The width-matched grid was % ref:39
+chosen after the main results were seen. Finite shots: range over the panels of the median AULC loss (exact $-$ $S$ shots).
+Angle--RBF counts are signed-rank equivalence passes out of 16 at AULC margins of 0.005, 0.01 and 0.02, respectively. % DES.R4.family DES.tost.margin_low DES.tost_margin DES.tost.margin_high
+Each instance column gives 16 quantum-kernel comparisons against the test-selected classical comparator. An advantage is a Holm-significant predictive AULC lead for the quantum kernel under the registered procedure. % DES.R5.vsbest.family
+No detected advantage covers a significant classical lead or no significant difference detected. Supplement Section~\ref{ext-app:instances} gives the three-way counts.}
+\label{tab:robust}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r r@{}}
+\toprule
+\emph{Finite shots}, $S$ & 100 & 1{,}000 & 10{,}000\\ % DES.R3.S100 DES.R3.S1000 DES.R3.S10000
+\midrule
+\m{QSVM-ZZ} & $+0.018$--0.037 & $+0.002$--0.021 & $+0.000$--0.006\\ % R3.lossmin.S100.QSVM-ZZ R3.lossmax.S100.QSVM-ZZ R3.lossmin.S1000.QSVM-ZZ R3.lossmax.S1000.QSVM-ZZ R3.lossmin.S10000.QSVM-ZZ R3.lossmax.S10000.QSVM-ZZ
+\m{QSVM-Angle} & $-0.004$--0.062 & $-0.001$--0.023 & $+0.000$--0.006\\ % R3.lossmin.S100.QSVM-Angle R3.lossmax.S100.QSVM-Angle R3.lossmin.S1000.QSVM-Angle R3.lossmax.S1000.QSVM-Angle R3.lossmin.S10000.QSVM-Angle R3.lossmax.S10000.QSVM-Angle
+\m{QKRR-ZZ} & $+0.022$--0.157 & $+0.003$--0.075 & $+0.000$--0.020\\ % R3.lossmin.S100.QKRR-ZZ R3.lossmax.S100.QKRR-ZZ R3.lossmin.S1000.QKRR-ZZ R3.lossmax.S1000.QKRR-ZZ R3.lossmin.S10000.QKRR-ZZ R3.lossmax.S10000.QKRR-ZZ
+\m{QKRR-Angle} & $-0.002$--0.225 & $-0.001$--0.127 & $-0.001$--0.054\\ % R3.lossmin.S100.QKRR-Angle R3.lossmax.S100.QKRR-Angle R3.lossmin.S1000.QKRR-Angle R3.lossmax.S1000.QKRR-Angle R3.lossmin.S10000.QKRR-Angle R3.lossmax.S10000.QKRR-Angle
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabularx}{\columnwidth}{@{}Y r@{}}
+\toprule
+\emph{Width-matched grid} & \\
+\midrule
+ZZ $-$ RBF at or above $-0.01$ & 6 of 12\\ % DES.R4.branch.threshold R4.branch.n_ge DES.R4.branch.contrasts
+ZZ shortfall below RBF (median) & 0.002--0.019 (0.011)\\ % R4.resid.min R4.resid.max R4.resid.median
+Angle--RBF passes by margin & 13 / 14 / 16 of 16\\ % R4.tost.count0.005 R4.tost.count0.01 R4.tost.count0.02 DES.R4.family
+\m{QSVM-ZZ} on Ad-hoc ZZ, $d=4$, AULC & 0.871 $\to$ 0.510\\ % DES.qubits.d4 R4.adhoc4.qsvmzz.prereg R4.adhoc4.qsvmzz.aulc
+\bottomrule
+\end{tabularx}
+\par\medskip
+\begin{tabularx}{\columnwidth}{@{}Y r r r@{}}
+\toprule
+\emph{New instances} & orig. & $k=1$ & $k=2$\\ % DES.R5.k1 DES.R5.k2
+\midrule
+Angle--RBF, signed-rank passes (of 8) & 6 & 6 & 4\\ % DES.R5.tost.family R5.tost.count.k0.0.01 R5.tost.count.k1.0.01 R5.tost.count.k2.0.01
+\mbox{No detected advantage / advantage} & 16 / 0 & 16 / 0 & 14 / 2\\ % formula:16 R5.vsbest.count.k0.win formula:16 R5.vsbest.count.k1.win formula:14 R5.vsbest.count.k2.win
+spread over the instances, TC, $d=4$ & \multicolumn{3}{r}{0.03--0.16}\\ % DES.qubits.d4 R5.spread.TC4.min R5.spread.TC4.max
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:robust} places the width comparison alongside two limits on generalisation. Changing the generator instance changed which predictive leads were detected under the registered procedure. 
+The two detected advantages occurred on instance~2 of Two Curves at $d=4$ against the selected \m{RBF-KRR}: % DES.R5.k2 DES.qubits.d4
+$+0.019$ $[+0.004, +0.025]$ AULC for \m{QSVM-ZZ} and $+0.025$ $[+0.002, +0.031]$ for \m{QKRR-ZZ}. % R5.vsbest.k2.TC-4.QSVM-ZZ R5.vsbest.k2.TC-4.QKRR-ZZ
+On Two Curves at $d=4$, the across-instance AULC range is 0.11--0.16 for 8 of the 9 models (0.03 for \m{LogReg}). % DES.qubits.d4 R5.spread.TC4.min_ge010 R5.spread.TC4.max R5.spread.TC4.n_ge_0.10 DES.R5.models R5.spread.TC4.min
+These paired leads compare learners within one instance. The across-instance range measures how much a given learner changed when the task was redrawn. The tests condition on the selected classical model (Supplement Tables~\ref{ext-tab:instances} and~\ref{ext-tab:instances_best}). \paragraph{Sampling the entries.} The finite-shot experiment estimated a fidelity from the proportion of compute--uncompute measurements returning the all-zero outcome. Each off-diagonal training similarity was sampled once and mirrored across the diagonal. The learners then selected configurations on the sampled kernel and were compared with their exact-kernel counterparts. At 1{,}000 shots per entry, the largest median loss for a support-vector model was 0.023 AULC and the largest for ridge regression was 0.127 AULC. % DES.R3.S1000 R3.qsvm.S1000.lossmax R3.qkrr.S1000.lossmax
+
+These are paired differences in area over the training curve; a shot count applies to one similarity estimate, not the entire training procedure. Greater sensitivity of a regularised inverse to perturbations of small eigenvalues is consistent with the observed ridge losses. It does not determine how much of an individual loss arose from sampling, spectral clipping or a changed tuning decision. Neither registered shot prediction was supported. Here the projected training matrix and independently sampled test similarities need not admit a common positive-semidefinite representation (Supplement Section~\ref{ext-app:shots}).
+
+Thanasilp et al.\ relate concentration of fidelity kernels to the sampling effort needed to distinguish entries~\cite{thanasilp2024exponential}. Wang et al.\ analyse finite measurements and noise in quantum-kernel learning~\cite{wang2021towards}. Our shot experiment varies sampling alone. Gradient variance poses a different question: McClean et al.\ derive gradient suppression for random parameterised circuits~\cite{mcclean2018barren}, and Cerezo et al.\ show how its scaling can depend on the cost observable~\cite{cerezo2021cost}. The separate training-free sweep measures kernel-entry and circuit-gradient variances through $d=12$ (Supplement Fig.~\ref{ext-fig:scaling}); it neither measures classification performance there nor establishes an asymptotic gradient law. % DES.M3.d_max
+
+Clipping negative eigenvalues uses the full sampled training Gram matrix before validation folds are sliced. Validation features can therefore influence the clipped training block, even though validation labels and final test cases do not enter the projection. Final test--train similarities are independently sampled without a matching projection. This distinction matters for interpreting differences between ridge and support-vector losses: the observed losses describe this procedure and do not identify a unique mechanism or a hardware error rate.
+
+\section{Discussion}\label{sec:discussion}
+\subsection{Limitations}\label{sec:limits}
+The learning curves use exact statevector simulation at four and eight qubits. Eight-qubit VQCs stop at $N=512$, and the eight-qubit ZZ VQC was trained only on the circuit-labelled control. The larger-qubit sweep measures variance without training. The depth result concerns the implemented gate order, readout and single-start optimisation. Other observables or ansatzes may expose different inputs. Where preprocessing is fitted, the models also have access to unlabelled pool features beyond the labelled training subset. % DES.amend1.max_N
+
+Named RBF equivalence depends on the stated margin and shifted signed-rank procedure. Tests and intervals against a retrospectively selected classical comparator condition on its identity and omit selection uncertainty. The finite-shot losses describe sampled kernel entries, full-Gram clipping and independently sampled test similarities. They do not quantify device noise or the cost of training a variational circuit with shots.
+
+\subsection{Benchmark Design Lessons}\label{sec:lessons}
+\paragraph{Check the generating scale.} On the four-qubit control, width matching met its overlap targets without including the bandwidth used to generate the labels. Checking the candidate widths against that known scale distinguishes a restricted search from a failure of the feature family (Table~\ref{tab:levels}).
+
+\paragraph{Trace the measured observable.} In the one-layer circuit, backward propagation of the single-qubit readout eliminates the first input for every parameter setting. The AllZ follow-up measures how much changing the readout helped on Two Curves; it cannot apportion the depth gain to that input (Fig.~\ref{fig:family}(b), Appendix~\ref{app:physics}).
+
+\paragraph{Name the comparator, metric and range.} Equivalence to a named RBF model concerns AULC across a specified curve. A conditional test-AUC lead over a selected classical learner concerns one training size. For eight-qubit VQC contrasts the shared curve ends at $N=512$; an endpoint lead measured beyond that cap belongs to a different model (Fig.~\ref{fig:classical}). % DES.amend1.max_N

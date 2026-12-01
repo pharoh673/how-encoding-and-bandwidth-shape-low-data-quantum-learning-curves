@@ -1,0 +1,124 @@
+% appendices/C_spectral.tex -- Appendix C, spectral theory of the kernel curves (handoff Part C.6 App. C): H2a,
+% the M2 MAGIC check, the post-hoc class-balance check (A1, illustration only) and the s_K identity behind H4b.
+% Table C1 is written by tools/make_tables.py. Numbers carry their bank IDs.
+\section{Spectral theory of the kernel curves}\label{app:spectral}
+
+\paragraph{Prediction (H2a).} The preregistration tests whether the kernel spectrum predicts the learning curves of
+kernel ridge regression at a fixed regulariser, $\alpha=0.01$, for \m{QKRR-ZZ} and \m{QKRR-Angle} at % DES.h2_alpha
+$\gamma\in\{0.5, 1, 2\}$ and \m{RBF-KRR} at $c\in\{0.3, 1, 3\}$, with targets $\pm1$ and the nested training sets of % DES.h2.gamma DES.h2.rbf_c formula:1
+the main experiment. Eigenlearning~\cite{simon2023eigenlearning,canatar2021spectral} takes the eigenvalues $\eta_i$
+of $K/M$ on an eigen-sample of $M$ points (the synthetic pool, or a fixed subset of the MAGIC pool of the same size)
+and the target coefficients $v_i$ in that eigenbasis; the effective regulariser $\kappa$ solves
+$\sum_i\eta_i/(\eta_i+\kappa)+\alpha/\kappa=N$, and with $L_i=\eta_i/(\eta_i+\kappa)$ the predicted test error is
+\begin{equation}\label{eq:eigenlearning}
+E=\frac{N}{N-\sum_iL_i^2}\,\sum_i(1-L_i)^2v_i^2 . % formula:1
+\end{equation}
+On the synthetic data the training points belong to the eigen-sample, so the primary prediction is the
+off-training-set error $(ME-NE_{\rm tr})/(M-N)$ with $E_{\rm tr}=\alpha^2E/(N^2\kappa^2)$; on MAGIC it is $E$
+itself. For cell $j$, let $y_j$ be the log of mean test MSE across seeds and $p_j$ the log of its spectral
+prediction. The score is the prediction
+\[
+R^2=1-\frac{\sum_j (y_j-p_j)^2}{\sum_j (y_j-\bar y)^2}, % formula:1
+\]
+with $\bar y$ the observed mean within each scoring group. We fit no slope or intercept. The pooled score is
+$R^2=0.966$ over 576 points, and $0.559$ on MAGIC (preregistered; H2a supported; Table~\ref{tab:h2a}). % T1.H2a.R2.all.all T1.H2a.npoints T1.H2a.R2.dataset.magic
+The correction raises the $R^2$ of the ZZ kernel from
+0.680 to 0.878. % T1.H2a.R2raw.kernel.QKRR-ZZ T1.H2a.R2.kernel.QKRR-ZZ
+
+% <<TABLE:C1>>
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Eigenlearning prediction of the fixed-regularisation kernel-ridge curves (H2a, preregistered):
+Prediction $R^2$ on log seed-mean test MSE, with the off-training-set correction (primary;
+not applied on MAGIC) and without it.}
+\label{tab:h2a}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l r r@{}}
+\toprule
+Points & Primary & Uncorrected\\
+\midrule
+all points & 0.966 & 0.926\\ % T1.H2a.R2.all.all T1.H2a.R2raw.all.all
+\addlinespace
+\m{QKRR-ZZ} & 0.878 & 0.680\\ % T1.H2a.R2.kernel.QKRR-ZZ T1.H2a.R2raw.kernel.QKRR-ZZ
+\m{QKRR-Angle} & 0.975 & 0.951\\ % T1.H2a.R2.kernel.QKRR-Angle T1.H2a.R2raw.kernel.QKRR-Angle
+\m{RBF-KRR} & 0.977 & 0.963\\ % T1.H2a.R2.kernel.RBF-KRR T1.H2a.R2raw.kernel.RBF-KRR
+\addlinespace
+Hidden Manifold & 0.991 & 0.956\\ % T1.H2a.R2.dataset.hidden_manifold T1.H2a.R2raw.dataset.hidden_manifold
+Two Curves & 0.978 & 0.918\\ % T1.H2a.R2.dataset.two_curves T1.H2a.R2raw.dataset.two_curves
+MAGIC & 0.559 & 0.559\\ % T1.H2a.R2.dataset.magic T1.H2a.R2raw.dataset.magic
+Ad-hoc ZZ & 0.981 & 0.796\\ % T1.H2a.R2.dataset.adhoc_zz T1.H2a.R2raw.dataset.adhoc_zz
+\bottomrule
+\end{tabular*}
+\end{table}
+% <<END TABLE:C1>>
+
+\paragraph{MAGIC (registered follow-up).} The first set of follow-ups asked whether the under-prediction on MAGIC is
+an artefact of the eigen-sample. The median signed relative error of the prediction is $-0.097$ with the original % M2.magic.tier1_M2000.pred_raw.relerr
+eigen-sample, $-0.111$ with a new random one of the same size, $-0.094$ and $-0.083$ with larger ones, and % M2.magic.M2000.pred_raw.relerr M2.magic.M4000.pred_raw.relerr M2.magic.M8000.pred_raw.relerr
+$-0.094$ with the test set as eigen-sample. The registered rule needed a move at least halfway to zero, so the % M2.magic.test_set_M5000.pred_raw.relerr
+eigen-sample changes did not meet the registered criterion for treating the result as an eigen-sample artefact. The rule does not identify the source of the error. The larger eigen-samples improve the unrefitted prediction score, with $R^2$ rising from 0.559 to 0.731 at the largest. % M2.magic.tier1_M2000.pred_raw.R2 M2.magic.M8000.pred_raw.R2
+
+\paragraph{Class balance (post hoc, illustration only).} The MAGIC training sets are balanced by class, while
+the eigen-sample and test set keep their natural class ratio. The training and evaluation class priors differ,
+so $\mu_{\rm train}(x,y)\ne\mu_{\rm test}(x,y)$ and the same-measure premise of Eq.~\eqref{eq:eigenlearning} does not hold.
+In one draw, a balanced eigen-sample scored on a balanced test subset moves the relative error from $-0.097$ to $-0.049$ and $R^2$ from 0.559 to 0.782 (post hoc). % PH.magicbal.pred_mse_primary.test_mse_mean.relerr PH.magicbal.pred_balanced_eigen_sample.test_mse_balanced.relerr PH.magicbal.pred_mse_primary.test_mse_mean.R2 PH.magicbal.pred_balanced_eigen_sample.test_mse_balanced.R2
+Repeated over 5 balanced subsamples (post hoc), the relative error ranges from $-0.049$ to $-0.024$ and $R^2$ from 0.78 to 0.84; the spread of the error is 0.025, above the 0.02 spread threshold, so the verdict remains ``illustration only''. % DES.A1.subsamples A1.like.rel_min A1.like.rel_max A1.like.R2_min A1.like.R2_max A1.like.rel_spread formula:0.02
+The post hoc check illustrates a possible contribution from distribution shift to the MAGIC under-prediction.
+
+\paragraph{Changing the training proportions (post hoc).} The historical MAGIC underprediction prompted a separate follow-up whose protocol was locked before fitting. The earlier check kept training balanced and changed the spectrum sample and test scoring. Here we kept the original spectrum sample, its unrefitted predictions and the full test set, and changed the class counts in each training subset to the nearest attainable pool proportions. On the same MAGIC instance at $d=4$, we used % DES.qubits.d4
+\m{QKRR-ZZ} and \m{QKRR-Angle} at $\gamma=1$ and \m{RBF-KRR} at $c=1$, with bandwidth set from the full preprocessed pool. % DES.h2.gamma.1 DES.h2.rbf_c.1
+At fixed $\alpha=0.01$ and $N=16,64,256,512$, % DES.h2_alpha DES.N.grid.16 DES.N.grid.64 DES.N.grid.256 DES.N.grid.512
+the 300 new fits were paired with the historical balanced-training fits by kernel, size and seed, using the same within-class sampling order for each of the 25 seeds. % PH.magicprior.fits DES.seeds
+
+Mean test MSE across seeds fell in 11 of 12 settings. % PH.magicprior.mse_lower PH.magicprior.cells
+The spectral prediction became more accurate in 8 of 12, measured by the absolute difference between predicted and observed mean MSE divided by the observed mean. % PH.magicprior.improved PH.magicprior.cells
+For \m{QKRR-ZZ} this error fell at every size. For \m{QKRR-Angle} it fell at $N=256,512$, and for \m{RBF-KRR} at $N=16,512$. % DES.N.grid.256 DES.N.grid.512 DES.N.grid.16 DES.N.grid.512
+For \m{RBF-KRR}, the median signed relative error across sizes moved closer to zero even though the median absolute relative error increased. The evidence bundle reports both arms and the fixed prediction for each setting in the MAGIC training-proportion diagnostic (\path{reproduce/reference/magic_prior/cells.csv}).
+
+\paragraph{The $s_K$ identity and H4b.} H4b compared $\sqrt{s_K/N}$ with $\sqrt{T/N}$, where $T$ is the
+recorded parameter count and $s_K=y^{\mathsf T}(K+\lambda I)^{-1}y$~\cite{huang2021power}.
+The diagnostic uses $\lambda=\alpha$ for kernel ridge regression (KRR) and the substitution
+$\lambda=1/(2C)$ as a proxy for SVM runs. With training Gram eigenpairs $(\mu_i,u_i)$ and % formula:1
+$p_i=(u_i^{\mathsf T}y)^2/N$, the identity is
+\begin{equation}\label{eq:sk}
+\frac{s_K}{N}=\sum_i\frac{p_i}{\mu_i+\lambda}=\frac{R(\lambda)}{\lambda},\quad
+R(\lambda)=\sum_i\frac{\lambda\,p_i}{\mu_i+\lambda}.
+\end{equation}
+For KRR with the diagonal shift in Section~\ref{ext-sec:models}, the fitted values and the residual--target
+alignment satisfy
+\[
+\hat y=K(K+\lambda I)^{-1}y,\qquad R(\lambda)=\frac{y^{\mathsf T}(y-\hat y)}{N}.
+\]
+The squared training residual instead uses squared spectral weights:
+\[
+\frac{\|y-\hat y\|^2}{N}
+ = \sum_i\left(\frac{\lambda}{\mu_i+\lambda}\right)^2p_i.
+\]
+For the binary targets used here, the fitted--target alignment is $y^{\mathsf T}\hat y/N=1-R(\lambda)$. % formula:1
+The diagnostic clips numerical negative eigenvalues to zero. For SVMs the same formulas describe the ridge
+proxy evaluated on the Gram matrix; they do not describe SVM residuals or its objective. The identity alone
+does not identify the cause of the observed correlation signs. Across the kernel runs the gap correlates negatively with
+$\sqrt{s_K/N}$, $\rho=-0.157$, and positively with $\sqrt{T/N}$, $\rho=+0.448$, a difference of % T1.H4b.rho_sK.all T1.H4b.rho_T.all
+$-0.605$ $[-0.636, -0.571]$ (preregistered; not supported, with the opposite sign). The difference is negative on every % T1.H4b.diff.all
+dataset, from $-0.278$ $[-0.335, -0.224]$ on Ad-hoc ZZ to $-0.965$ $[-1.009, -0.917]$ on MAGIC. The effective % T1.H4b.diff.adhoc_zz T1.H4b.diff.magic
+dimension of the regularised fit tracks the gap better (Table~\ref{tab:diagnostics}).
+\paragraph{Memorisation and complexity.} At $N=16$ the quantum models can fit noise: with random labels, % DES.random_label_N.16
+\m{QSVM-ZZ} and \m{QKRR-ZZ} meet the H4a rule in all 8 panels and \m{VQC-L4} in 7. H4a as a whole is not % T1.H4a.panels_fit.QSVM-ZZ T1.H4a.panels_fit.VQC-L4
+supported: 57 model--panel cells (64.8\,\%) meet it. Neither \m{LogReg} nor \m{VQC-L1} met the rule in any tested panel. % T1.H4a.cells_met T1.H4a.fraction
+Random-label test AUC stays between 0.419 and 0.558. H4b is not supported either, and with the opposite sign: % T1.H4a.test_auc_min T1.H4a.test_auc_max
+across the kernel runs the gap correlates negatively with $\sqrt{s_K/N}$ ($\rho=-0.157$) and positively with % T1.H4b.rho_sK.all
+$\sqrt{T/N}$ ($\rho=+0.448$), a difference of $-0.605$ $[-0.636, -0.571]$ (preregistered). % T1.H4b.rho_T.all T1.H4b.diff.all
+The registered spectral follow-up links $s_K/N$ to the residual--target alignment of a ridge fit, using a
+ridge proxy for SVMs (Appendix~\ref{app:spectral}).
+
+As a post hoc interpretation, limited model capacity and reuse of the true-label hyperparameters may have contributed.
+The affine decision class limits \m{LogReg}, and the readout limits \m{VQC-L1} to $d-1$ active features. % formula:1
+These restrictions do not establish that either model was unable to reach the registered threshold.
+
+H4b applied $\sqrt{s_K/N}$ outside the setting for which Huang et al.~\cite{huang2021power} derived it: an $L_2$
+regression test-error upper bound for interpolating or fixed-regularisation kernels. Here the target was a threshold-free
+ranking gap, $\mathrm{AUC}_{\rm train}-\mathrm{AUC}_{\rm test}$, across cross-validated runs with varying $\lambda$.
+The identity in Eq.~\eqref{eq:sk} describes how regularisation weights target components in the ridge diagnostic.
+The opposite directions of the two correlations are empirical observations; the identity alone does not explain
+their signs. Effective dimension per sample correlates positively with the gap ($\rho=+0.61$). % M2.rho.all_kernels.d_eff_over_N
+In the registered SVM-only follow-up, the correlation between the gap and \(\sqrt{T/N}\) was \(+0.76\), where \(T\) counts the support vectors plus the intercept. % M2.rho.SVMs.sqrt_T_over_N

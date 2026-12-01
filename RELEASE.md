@@ -7,10 +7,10 @@
 | `data/`, `vendor/` | The raw MAGIC data, archived benchmark arrays and splits, checksums, and the fixed upstream generators. |
 | `results/`, `RESULTS.md`, `FOLLOWUP_RESULTS.md` | Archived experimental outputs and interpretive result summaries. |
 | `handoff/`, `audit/`, `reproduce/reference/` | Numeric provenance, paper-facing tables, post hoc fit records, and historical execution evidence. |
-| `manuscript/`, `reproduce/paper/` | The reference PDFs, final editable sources and figure inputs, and the data-figure generator named by the supplement. |
+| `manuscript/`, `reproduce/paper/` | The final 8.5 PDFs, editable sources and figure inputs, the frozen reference edition, and the data-figure generator. |
 | `reproduce/`, `requirements*.txt` | Independent replay and refit entry points, a notebook, and dependencies. |
 
-The article and companion supplement are in `manuscript/`. Their PDF cross-links use the filenames in this repository. The accompanying LaTeX source uses the same filenames.
+The final 8.5 sources and PDFs are under `manuscript/qmi/`, `manuscript/original-layout/` and `manuscript/supplement-source/`. Keep each PDF pair together to follow its cross-links. The older `manuscript/article.pdf`, `manuscript/supplement.pdf` and `reproduce/paper/` are the reference edition for saved-results replay. The [Zenodo data and code DOI](https://doi.org/10.5281/zenodo.24720129) identifies that frozen snapshot.
 
 The numeric code reads the consolidated archived run files and the selected
 post hoc records. It regenerates the primary number bank and figure data.
@@ -33,10 +33,7 @@ The original Git history remains in the research repository. The
 commit IDs, Git dates, and exact blob checksums. The dates are Git metadata.
 No separate time of registration is asserted by packaging this snapshot.
 
-The [release manifest](RELEASE_MANIFEST.json) lists every distributed file
-and its raw SHA-256, with the manifest itself excluded from its list. The
-TeX sources preserve the archived wording, including publication fields
-pending author completion.
+The [release manifest](RELEASE_MANIFEST.json) lists the raw SHA-256 for each distributed file other than the manifest itself. The 8.5 submission files in `manuscript/qmi/` carry the final declarations.
 
 The supplement cites the [original frozen environment](preregistration/5deacd3/requirements.txt).
 It is evidence of the recorded environment. The top-level requirements files

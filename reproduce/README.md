@@ -1,6 +1,16 @@
 # Reproduce the paper
 
-This workflow builds [How encoding and bandwidth shape low-data quantum learning curves](../manuscript/article.pdf) and its [companion supplement](../manuscript/supplement.pdf). Run the commands from the repository root.
+Run the commands below from the repository root. The numerical workflow targets the frozen [reference article](../manuscript/article.pdf) and its [companion](../manuscript/supplement.pdf). The final 8.5 manuscripts have a separate build command.
+
+## Build the final 8.5 PDFs
+
+With `pdflatex` and `bibtex` on `PATH`, run:
+
+```console
+python reproduce/build_manuscripts.py
+```
+
+This command uses the Python standard library and the TeX tools and fonts listed below. It rebuilds both article and supplement pairs, refreshing the cross-references between each pair. The PDFs go to `reproduction-output/manuscripts/`. The [QMI file map](../manuscript/qmi/README.md) explains the portal upload roles.
 
 ## Install
 

@@ -1,0 +1,150 @@
+% appendices/B_bandwidth.tex -- Bandwidth robustness (handoff Part C.6 App. B): the three grids, their AULC, grid edges,
+% the small-bandwidth limit of the ZZ kernel (M1.G). Tables B1, B2 are written by tools/make_tables.py.
+\section{Bandwidth robustness}\label{app:bandwidth}
+
+\begin{table*}[tbp]
+\centering
+\footnotesize
+\caption{Models and hyperparameter grids. Every model has 12 configurations, tuned by the same inner % DES.configs
+cross-validation. Parameter counts are given for $d=4$ / $d=8$; \#SV is the number of support vectors. % DES.qubits.d4 DES.qubits.d8
+Models marked ``(R)'' were added by registered follow-ups; all others are preregistered.}
+\label{tab:models}
+\begin{tabularx}{\textwidth}{@{}l Y Y l@{}}
+\toprule
+Model & Definition & Grid (12 configurations) & Parameters\\ % DES.configs
+\midrule
+\multicolumn{4}{@{}l}{\emph{Quantum kernels}}\\
+\m{QSVM-ZZ} & SVM on the ZZ fidelity kernel, Eqs.~\eqref{ext-eq:fidelity}--\eqref{ext-eq:zz} & $\gamma\in\{0.25, 0.5, 1, 2\}\times C\in\{0.1, 1, 10\}$ & \#SV${}+1$\\ % DES.grid.T1.gamma DES.grid.T1.C formula:1
+\m{QSVM-Angle} & SVM on the angle kernel $\prod_i\cos^2(\gamma(x_i-x_i')/2)$ & as \m{QSVM-ZZ} & \#SV${}+1$\\ % formula:2 formula:1
+\m{QKRR-ZZ} & kernel ridge regression on the ZZ kernel & $\gamma\in\{0.25, 0.5, 1, 2\}\times\alpha\in\{0.001, 0.01, 0.1\}$ & $N$\\ % DES.grid.T1.gamma DES.grid.T1.alpha
+\m{QKRR-Angle} & kernel ridge regression on the angle kernel & as \m{QKRR-ZZ} & $N$\\
+\multicolumn{4}{@{}l}{\emph{Variational classifiers}}\\
+\m{VQC-L1} & one re-uploading layer, output $a\langle Z_0\rangle+b$; depends on $d-1$ features & $\gamma\in\{0.25, 0.5, 1, 2\}\times$ learning rate $\in\{0.01, 0.03, 0.1\}$ & 14 / 26\\ % formula:1 DES.grid.T1.gamma DES.grid.T1.vqc_lr DES.vqc_params.L1.d4 DES.vqc_params.L1.d8
+\m{VQC-L4} & four re-uploading layers of the same block & as \m{VQC-L1} & 50 / 98\\ % DES.vqc_params.L4.d4 DES.vqc_params.L4.d8
+\m{VQC-ZZ-L4} (R) & ZZ feature map, then four trainable layers, no re-uploading & as \m{VQC-L1} & 50 / 98\\ % DES.vqc_params.L4.d4 DES.vqc_params.L4.d8
+\m{VQC-L1-AllZ} (R) & \m{VQC-L1} read out as $(1/d)\sum_i\langle Z_i\rangle$ & as \m{VQC-L1} & 14 / --\\ % formula:1 DES.vqc_params.L1.d4
+\multicolumn{4}{@{}l}{\emph{Classical models}}\\
+\m{RBF-SVM} & SVM, $\gamma_{\rm RBF}=c/(d\,\mathrm{Var}(X_{\rm train}))$ & $c\in\{0.1, 0.3, 1, 3\}\times C\in\{0.1, 1, 10\}$ & \#SV${}+1$\\ % DES.grid.T1.rbf_c DES.grid.T1.C formula:1
+\m{RBF-KRR} & kernel ridge regression, same kernel & $c\in\{0.1, 0.3, 1, 3\}\times\alpha\in\{0.001, 0.01, 0.1\}$ & $N$\\ % DES.grid.T1.rbf_c DES.grid.T1.alpha
+\m{GBDT} & histogram gradient boosting, no early stopping & 12 settings sampled once (seed 7) from depth $\{2,3,4,\mathrm{none}\}$, learning rate $\{0.01,0.03,0.1,0.3\}$, iterations $\{50,100,200,400\}$, minimum leaf size $\{1,2,5,20\}$ & total leaves\\ % DES.configs DES.gbdt.sample_seed DES.gbdt.max_depth DES.gbdt.learning_rate DES.gbdt.max_iter DES.gbdt.min_samples_leaf
+\m{MLP} & one tanh hidden layer of width 8 / 10, trained like the VQCs & learning rate $\in\{0.003, 0.01, 0.03\}\times$ weight decay $\in\{0, 0.0001, 0.001, 0.01\}$ & 49 / 101\\ % DES.mlp_width.d4 DES.mlp_width.d8 DES.grid.T1.mlp_lr DES.grid.T1.mlp_wd DES.mlp_params.d4 DES.mlp_params.d8
+\m{LogReg} & $L_2$-regularised logistic regression (lbfgs) & $C=\mathrm{logspace}(-3, 3, 12)$ & $d+1$\\ % DES.grid.T1.logreg_C_logspace formula:1
+\bottomrule
+\end{tabularx}
+\end{table*}
+\paragraph{Three grids.} The preregistered grid gives both quantum kernels $\gamma\in\{0.25, 0.5, 1, 2\}$ and the % DES.grid.T1.gamma
+RBF models $c\in\{0.1, 0.3, 1, 3\}$ in $\gamma_{\rm RBF}=c/(d\,\mathrm{Var}(X_{\rm train}))$ (Table~\ref{tab:models}). % DES.grid.T1.rbf_c
+The widened grid of the first set of registered follow-ups takes $\gamma\in\{0.03125, 0.125, 0.5, 2\}$, % DES.grid.M1.gamma
+$c\in\{0.03, 0.3, 3, 30\}$, $C\in\{1, 10, 100\}$ and $\alpha\in\{0.0001, 0.01, 1\}$, again 12 configurations per % DES.grid.M1.rbf_c DES.grid.M1.C DES.grid.M1.alpha DES.configs
+model. The width-matched grid of the second set takes, for each kernel family and panel, the four bandwidths at
+which the median off-diagonal kernel value on 500 unlabelled pool points is 0.9, 0.6, 0.3 and 0.1 (first crossing % DES.r4_npoints DES.R4.target.0.9 DES.R4.target.0.6 DES.R4.target.0.3 DES.R4.target.0.1
+on a logarithmic grid, refined by bisection), with the regularisation values of the widened grid; for RBF the
+bandwidth is the absolute $\gamma_{\rm RBF}$ of $\exp(-\gamma_{\rm RBF}|x-x'|^2)$, so the matched width holds for
+every training set. The selected bandwidths are in the table \path{configs/r39/r4_bandwidths.csv} in the evidence bundle (Appendix~\ref{app:repro}).
+Table~\ref{tab:grids} gives the AULC of every kernel model on the three grids. On the panels without quantum
+structure, widening the grid raises the AULC of the ZZ kernels by $+0.022$ to $+0.106$, but ZZ $-$ RBF reaches % M1.zz_gain_from_widening.TC-4.QSVM-ZZ[widened]-QSVM-ZZ[preregistered] M1.zz_gain_from_widening.HM-8.QKRR-ZZ[widened]-QKRR-ZZ[preregistered]
+$-0.01$ or above in only 4 of the 12 contrasts (the registered branch rule returns ``mixed''); the angle kernels and % DES.M1.branch.threshold M1.branch.n_within DES.M1.branch.contrasts
+RBF change by at most 0.007 between the preregistered and the width-matched grid. % R4.angle_rbf.vs_prereg.maxabs
+
+% <<TABLE:B1>>
+\begin{table*}[tbp]
+\centering
+\footnotesize
+\caption{Median AULC of the six kernel models on the three bandwidth grids: preregistered, widened (first set
+of follow-ups) and width-matched (second set). Registered follow-ups except the preregistered row; intervals
+and per-$N$ values are in the evidence-bundle tables.}
+\label{tab:grids}
+\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Panel & Grid & \m{QSVM-ZZ} & \m{QKRR-ZZ} & \m{QSVM-Angle} & \m{QKRR-Angle} & \m{RBF-SVM} & \m{RBF-KRR}\\
+\midrule
+HM, $d=4$ & preregistered & 0.870 & 0.876 & 0.972 & 0.966 & 0.974 & 0.971\\ % DES.qubits.d4 T1.AULC.HM-4.QSVM-ZZ T1.AULC.HM-4.QKRR-ZZ T1.AULC.HM-4.QSVM-Angle T1.AULC.HM-4.QKRR-Angle T1.AULC.HM-4.RBF-SVM T1.AULC.HM-4.RBF-KRR
+ & widened & 0.972 & 0.964 & 0.971 & 0.968 & 0.973 & 0.969\\ % M1.AULC.HM-4.QSVM-ZZ M1.AULC.HM-4.QKRR-ZZ M1.AULC.HM-4.QSVM-Angle M1.AULC.HM-4.QKRR-Angle M1.AULC.HM-4.RBF-SVM M1.AULC.HM-4.RBF-KRR
+ & width-matched & 0.970 & 0.964 & 0.973 & 0.965 & 0.973 & 0.967\\ % R4.AULC.HM-4.QSVM-ZZ R4.AULC.HM-4.QKRR-ZZ R4.AULC.HM-4.QSVM-Angle R4.AULC.HM-4.QKRR-Angle R4.AULC.HM-4.RBF-SVM R4.AULC.HM-4.RBF-KRR
+\addlinespace
+HM, $d=8$ & preregistered & 0.857 & 0.852 & 0.985 & 0.981 & 0.985 & 0.980\\ % DES.qubits.d8 T1.AULC.HM-8.QSVM-ZZ T1.AULC.HM-8.QKRR-ZZ T1.AULC.HM-8.QSVM-Angle T1.AULC.HM-8.QKRR-Angle T1.AULC.HM-8.RBF-SVM T1.AULC.HM-8.RBF-KRR
+ & widened & 0.966 & 0.955 & 0.987 & 0.981 & 0.986 & 0.979\\ % M1.AULC.HM-8.QSVM-ZZ M1.AULC.HM-8.QKRR-ZZ M1.AULC.HM-8.QSVM-Angle M1.AULC.HM-8.QKRR-Angle M1.AULC.HM-8.RBF-SVM M1.AULC.HM-8.RBF-KRR
+ & width-matched & 0.977 & 0.970 & 0.984 & 0.979 & 0.985 & 0.979\\ % R4.AULC.HM-8.QSVM-ZZ R4.AULC.HM-8.QKRR-ZZ R4.AULC.HM-8.QSVM-Angle R4.AULC.HM-8.QKRR-Angle R4.AULC.HM-8.RBF-SVM R4.AULC.HM-8.RBF-KRR
+\addlinespace
+TC, $d=4$ & preregistered & 0.796 & 0.796 & 0.827 & 0.837 & 0.854 & 0.851\\ % DES.qubits.d4 T1.AULC.TC-4.QSVM-ZZ T1.AULC.TC-4.QKRR-ZZ T1.AULC.TC-4.QSVM-Angle T1.AULC.TC-4.QKRR-Angle T1.AULC.TC-4.RBF-SVM T1.AULC.TC-4.RBF-KRR
+ & widened & 0.821 & 0.822 & 0.827 & 0.827 & 0.846 & 0.842\\ % M1.AULC.TC-4.QSVM-ZZ M1.AULC.TC-4.QKRR-ZZ M1.AULC.TC-4.QSVM-Angle M1.AULC.TC-4.QKRR-Angle M1.AULC.TC-4.RBF-SVM M1.AULC.TC-4.RBF-KRR
+ & width-matched & 0.828 & 0.832 & 0.825 & 0.834 & 0.843 & 0.845\\ % R4.AULC.TC-4.QSVM-ZZ R4.AULC.TC-4.QKRR-ZZ R4.AULC.TC-4.QSVM-Angle R4.AULC.TC-4.QKRR-Angle R4.AULC.TC-4.RBF-SVM R4.AULC.TC-4.RBF-KRR
+\addlinespace
+TC, $d=8$ & preregistered & 0.838 & 0.822 & 0.919 & 0.911 & 0.919 & 0.916\\ % DES.qubits.d8 T1.AULC.TC-8.QSVM-ZZ T1.AULC.TC-8.QKRR-ZZ T1.AULC.TC-8.QSVM-Angle T1.AULC.TC-8.QKRR-Angle T1.AULC.TC-8.RBF-SVM T1.AULC.TC-8.RBF-KRR
+ & widened & 0.913 & 0.908 & 0.913 & 0.906 & 0.912 & 0.916\\ % M1.AULC.TC-8.QSVM-ZZ M1.AULC.TC-8.QKRR-ZZ M1.AULC.TC-8.QSVM-Angle M1.AULC.TC-8.QKRR-Angle M1.AULC.TC-8.RBF-SVM M1.AULC.TC-8.RBF-KRR
+ & width-matched & 0.908 & 0.908 & 0.911 & 0.910 & 0.915 & 0.911\\ % R4.AULC.TC-8.QSVM-ZZ R4.AULC.TC-8.QKRR-ZZ R4.AULC.TC-8.QSVM-Angle R4.AULC.TC-8.QKRR-Angle R4.AULC.TC-8.RBF-SVM R4.AULC.TC-8.RBF-KRR
+\addlinespace
+MAGIC, $d=4$ & preregistered & 0.677 & 0.662 & 0.771 & 0.770 & 0.773 & 0.776\\ % DES.qubits.d4 T1.AULC.MAGIC-4.QSVM-ZZ T1.AULC.MAGIC-4.QKRR-ZZ T1.AULC.MAGIC-4.QSVM-Angle T1.AULC.MAGIC-4.QKRR-Angle T1.AULC.MAGIC-4.RBF-SVM T1.AULC.MAGIC-4.RBF-KRR
+ & widened & 0.754 & 0.750 & 0.773 & 0.771 & 0.771 & 0.772\\ % M1.AULC.MAGIC-4.QSVM-ZZ M1.AULC.MAGIC-4.QKRR-ZZ M1.AULC.MAGIC-4.QSVM-Angle M1.AULC.MAGIC-4.QKRR-Angle M1.AULC.MAGIC-4.RBF-SVM M1.AULC.MAGIC-4.RBF-KRR
+ & width-matched & 0.752 & 0.752 & 0.770 & 0.774 & 0.770 & 0.770\\ % R4.AULC.MAGIC-4.QSVM-ZZ R4.AULC.MAGIC-4.QKRR-ZZ R4.AULC.MAGIC-4.QSVM-Angle R4.AULC.MAGIC-4.QKRR-Angle R4.AULC.MAGIC-4.RBF-SVM R4.AULC.MAGIC-4.RBF-KRR
+\addlinespace
+MAGIC, $d=8$ & preregistered & 0.671 & 0.653 & 0.798 & 0.791 & 0.800 & 0.796\\ % DES.qubits.d8 T1.AULC.MAGIC-8.QSVM-ZZ T1.AULC.MAGIC-8.QKRR-ZZ T1.AULC.MAGIC-8.QSVM-Angle T1.AULC.MAGIC-8.QKRR-Angle T1.AULC.MAGIC-8.RBF-SVM T1.AULC.MAGIC-8.RBF-KRR
+ & widened & 0.764 & 0.748 & 0.802 & 0.785 & 0.801 & 0.782\\ % M1.AULC.MAGIC-8.QSVM-ZZ M1.AULC.MAGIC-8.QKRR-ZZ M1.AULC.MAGIC-8.QSVM-Angle M1.AULC.MAGIC-8.QKRR-Angle M1.AULC.MAGIC-8.RBF-SVM M1.AULC.MAGIC-8.RBF-KRR
+ & width-matched & 0.788 & 0.777 & 0.798 & 0.793 & 0.800 & 0.794\\ % R4.AULC.MAGIC-8.QSVM-ZZ R4.AULC.MAGIC-8.QKRR-ZZ R4.AULC.MAGIC-8.QSVM-Angle R4.AULC.MAGIC-8.QKRR-Angle R4.AULC.MAGIC-8.RBF-SVM R4.AULC.MAGIC-8.RBF-KRR
+\addlinespace
+Ad-hoc ZZ, $d=4$ & preregistered & 0.871 & 0.868 & 0.511 & 0.512 & 0.509 & 0.510\\ % DES.qubits.d4 T1.AULC.ADHOC-4.QSVM-ZZ T1.AULC.ADHOC-4.QKRR-ZZ T1.AULC.ADHOC-4.QSVM-Angle T1.AULC.ADHOC-4.QKRR-Angle T1.AULC.ADHOC-4.RBF-SVM T1.AULC.ADHOC-4.RBF-KRR
+ & widened & 0.872 & 0.864 & 0.511 & 0.512 & 0.510 & 0.512\\ % M1.AULC.ADHOC-4.QSVM-ZZ M1.AULC.ADHOC-4.QKRR-ZZ M1.AULC.ADHOC-4.QSVM-Angle M1.AULC.ADHOC-4.QKRR-Angle M1.AULC.ADHOC-4.RBF-SVM M1.AULC.ADHOC-4.RBF-KRR
+ & width-matched & 0.510 & 0.509 & 0.507 & 0.508 & 0.508 & 0.509\\ % R4.AULC.ADHOC-4.QSVM-ZZ R4.AULC.ADHOC-4.QKRR-ZZ R4.AULC.ADHOC-4.QSVM-Angle R4.AULC.ADHOC-4.QKRR-Angle R4.AULC.ADHOC-4.RBF-SVM R4.AULC.ADHOC-4.RBF-KRR
+\addlinespace
+Ad-hoc ZZ, $d=8$ & preregistered & 0.538 & 0.539 & 0.498 & 0.499 & 0.497 & 0.498\\ % DES.qubits.d8 T1.AULC.ADHOC-8.QSVM-ZZ T1.AULC.ADHOC-8.QKRR-ZZ T1.AULC.ADHOC-8.QSVM-Angle T1.AULC.ADHOC-8.QKRR-Angle T1.AULC.ADHOC-8.RBF-SVM T1.AULC.ADHOC-8.RBF-KRR
+ & widened & 0.533 & 0.536 & 0.499 & 0.499 & 0.498 & 0.497\\ % M1.AULC.ADHOC-8.QSVM-ZZ M1.AULC.ADHOC-8.QKRR-ZZ M1.AULC.ADHOC-8.QSVM-Angle M1.AULC.ADHOC-8.QKRR-Angle M1.AULC.ADHOC-8.RBF-SVM M1.AULC.ADHOC-8.RBF-KRR
+ & width-matched & 0.495 & 0.496 & 0.496 & 0.497 & 0.498 & 0.498\\ % R4.AULC.ADHOC-8.QSVM-ZZ R4.AULC.ADHOC-8.QKRR-ZZ R4.AULC.ADHOC-8.QSVM-Angle R4.AULC.ADHOC-8.QKRR-Angle R4.AULC.ADHOC-8.RBF-SVM R4.AULC.ADHOC-8.RBF-KRR
+\bottomrule
+\end{tabular}
+\end{table*}
+% <<END TABLE:B1>>
+
+\paragraph{Grid edges.} On the preregistered grid the ZZ kernels select their smallest bandwidth in 76\,\% % PH.edge.T1.QSVM-ZZ.gamma.min
+(\m{QSVM-ZZ}) and 75\,\% (\m{QKRR-ZZ}) of the runs at $N\ge256$, and \m{RBF-SVM} its largest $C$ in 77\,\% % PH.edge.T1.QKRR-ZZ.gamma.min DES.N.grid.256 PH.edge.T1.RBF-SVM.C.max
+(Table~\ref{tab:edges}; post hoc). On the widened grid \m{QSVM-ZZ} still takes its smallest $\gamma$ in 100\,\% % M1.edge.QSVM-ZZ.gamma.HM-8
+of these runs on Hidden Manifold and in 97\,\% on MAGIC at $d=8$ (registered follow-up). On the width-matched grid, % M1.edge.QSVM-ZZ.gamma.MAGIC-8 DES.qubits.d8
+\m{QSVM-Angle} on Two Curves at $d=4$ selects the % DES.qubits.d4
+narrowest kernel in 67\,\% of these runs and \m{RBF-SVM} in 47\,\% (registered follow-up). % R4.edge.TC-4.QSVM-Angle.narrowest R4.edge.TC-4.RBF-SVM.narrowest
+
+% <<TABLE:B2>>
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Grid edges on the preregistered grid: share of the runs at $N\ge256$ whose selected bandwidth % DES.N.grid.256
+($\gamma$ or $c$) or regularisation ($C$ or $\alpha$) is the smallest or the largest grid value (post hoc).}
+\label{tab:edges}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+ & \multicolumn{2}{c}{bandwidth} & \multicolumn{2}{c}{regularisation}\\
+Model & smallest & largest & smallest & largest\\
+\midrule
+\m{QSVM-ZZ} & 76\,\% & 23\,\% & 0\,\% & 53\,\%\\ % PH.edge.T1.QSVM-ZZ.gamma.min PH.edge.T1.QSVM-ZZ.gamma.max PH.edge.T1.QSVM-ZZ.C.min PH.edge.T1.QSVM-ZZ.C.max
+\m{QKRR-ZZ} & 75\,\% & 23\,\% & 11\,\% & 82\,\%\\ % PH.edge.T1.QKRR-ZZ.gamma.min PH.edge.T1.QKRR-ZZ.gamma.max PH.edge.T1.QKRR-ZZ.alpha.min PH.edge.T1.QKRR-ZZ.alpha.max
+\m{QSVM-Angle} & 6\,\% & 32\,\% & 5\,\% & 74\,\%\\ % PH.edge.T1.QSVM-Angle.gamma.min PH.edge.T1.QSVM-Angle.gamma.max PH.edge.T1.QSVM-Angle.C.min PH.edge.T1.QSVM-Angle.C.max
+\m{QKRR-Angle} & 15\,\% & 20\,\% & 19\,\% & 60\,\%\\ % PH.edge.T1.QKRR-Angle.gamma.min PH.edge.T1.QKRR-Angle.gamma.max PH.edge.T1.QKRR-Angle.alpha.min PH.edge.T1.QKRR-Angle.alpha.max
+\m{RBF-SVM} & 12\,\% & 40\,\% & 5\,\% & 77\,\%\\ % PH.edge.T1.RBF-SVM.rbf_c.min PH.edge.T1.RBF-SVM.rbf_c.max PH.edge.T1.RBF-SVM.C.min PH.edge.T1.RBF-SVM.C.max
+\m{RBF-KRR} & 19\,\% & 22\,\% & 16\,\% & 68\,\%\\ % PH.edge.T1.RBF-KRR.rbf_c.min PH.edge.T1.RBF-KRR.rbf_c.max PH.edge.T1.RBF-KRR.alpha.min PH.edge.T1.RBF-KRR.alpha.max
+\bottomrule
+\end{tabular}
+\end{table}
+% <<END TABLE:B2>>
+
+In Gaussian precision units, the angle kernel's local precision is $s=\gamma^2/4$ and spans a 64-fold range on the tested grid. % formula:4 DES.audit.precision.Angle.fold
+The RBF precision $s=c/[d\operatorname{Var}(X_{\mathrm{train}})]$ spans a 30-fold range for a fixed training set. % DES.audit.precision.RBF.fold
+The ZZ kernel has no single Gaussian precision. Table~\ref{tab:edges} reports grid endpoint selections (post hoc).
+At $N\ge256$, \m{QSVM-ZZ} selected the smallest and largest quantum bandwidths in 76\% and 23\% of runs, % DES.N.grid.256 PH.edge.T1.QSVM-ZZ.gamma.min PH.edge.T1.QSVM-ZZ.gamma.max
+while \m{RBF-SVM} selected the smallest and largest RBF scales in 12\% and 40\%. % PH.edge.T1.RBF-SVM.rbf_c.min PH.edge.T1.RBF-SVM.rbf_c.max
+\paragraph{Angle kernels versus the angle VQC.}
+With the angle encoding, the variational classifier trained by gradient descent is compared with an unentangled product-state quantum baseline, classically computable in $O(d)$ time. At $d=4$ the AULC of % DES.qubits.d4
+\m{VQC-L4} and \m{QSVM-Angle} differ by at most 0.002, and over all panels the two angle-encoded kernels % R2.fam_angle.d4.maxabs
+meet the registered shifted signed-rank criterion against \m{VQC-L4} at 0.01 AULC in 11 of 16 comparisons. % DES.tost_margin M5.angle_vs_vqc.count0.01 DES.M5.family.angle_vs_vqc
+Figure~\ref{ext-fig:family}(a) illustrates the \m{QSVM-Angle} family contrast.
+The criterion is met by 0 of 16 comparisons at 0.005 and 16 of 16 at 0.02 (post hoc). % M5.angle_vs_vqc.count0.005 DES.M5.family.angle_vs_vqc DES.tost.margin_low M5.angle_vs_vqc.count0.02 DES.M5.family.angle_vs_vqc DES.tost.margin_high
+The classifications also depend on the test criterion (Appendix~\ref{app:eq_sensitivity}).
+With the ZZ encoding, \m{VQC-ZZ-L4} ends within 0.02 AULC of \m{QSVM-ZZ} in 3 of the 4 panels at $d=4$ and on Ad-hoc ZZ at $d=8$, so the registered rule is satisfied. % DES.R2.band R2.rule.within002_d4 DES.R2.panels_d4 DES.qubits.d4 DES.qubits.d8
+The intervals for \m{VQC-ZZ-L4} minus \m{QSVM-ZZ} lie below zero in all 5 tested panels. On the ordinary panels, % R2.rule.kernel_ahead
+the kernel leads by 0.006--0.019 AULC. On Ad-hoc ZZ, the signed VQC-minus-kernel difference is $-0.086$ $[-0.093, -0.079]$ % R2.kernel_lead.ord.min R2.kernel_lead.ord.max R2.reg.ADHOC-4
+at $d=4$ and $-0.019$ $[-0.025, -0.011]$ at $d=8$. % DES.qubits.d4 R2.reg.ADHOC-8 DES.qubits.d8
+At Ad-hoc ZZ and $d=8$, the per-$N$ medians are 0.562 and 0.612 for \m{QSVM-ZZ}, versus 0.500 and 0.500 for \m{VQC-ZZ-L4}, at $N=256$ and $N=512$, respectively. % DES.qubits.d8 T1.AUC.ADHOC-8.QSVM-ZZ.N256 T1.AUC.ADHOC-8.QSVM-ZZ.N512 R2.AUC.ADHOC-8.VQC-ZZ-L4.N256 R2.AUC.ADHOC-8.VQC-ZZ-L4.N512 DES.N.grid.256 DES.N.grid.512
+The registered AULC rule is therefore a statement about the capped integration window, not evidence that the two models learn equally at the informative sample sizes. These statements cover two encodings and one variational ansatz per encoding, not variational models in general; Section~\ref{ext-sec:intro} places the comparison alongside the kernel-optimality argument and the constructed separation for explicit models.
+The product-state angle kernel of Sec.~\ref{ext-sec:models} is periodic and classically computable.
+When every $|\gamma\Delta_i|\ll1$, its leading RBF approximation follows from % formula:1
+\[
+\log K_\gamma=-\frac{\gamma^2}{4}\|\Delta\|^2+O\!\left(\gamma^4\sum_i\Delta_i^4\right). % formula:4
+\]
+This local approximation does not establish predictive equivalence. Main Section~\ref{ext-sec:rq3} reports the named-baseline comparisons, including the Two Curves exception.

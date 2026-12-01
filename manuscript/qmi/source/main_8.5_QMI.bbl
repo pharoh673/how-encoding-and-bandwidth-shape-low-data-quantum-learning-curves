@@ -1,0 +1,244 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Anthony et~al.(2026)Anthony, Burov, Piro, Dal~Peraro, and
+  Javerzac}]{anthony2026experimental}
+Anthony L, Burov A, Piro N, et~al (2026) Experimental evidence of
+  generalization in quantum machine learning in small-data regime.
+  \doi{10.48550/arXiv.2609.24666}, {Preprint},
+  {\href{https://arxiv.org/abs/2609.24666v1}{{arXiv:2609.24666v1}}}
+
+\bibitem[{Bergholm et~al.(2018)Bergholm, Izaac, Schuld, Gogolin, Ahmed
+  et~al.}]{bergholm2018pennylane}
+Bergholm V, Izaac J, Schuld M, et~al (2018) {PennyLane}: Automatic
+  differentiation of hybrid quantum-classical computations.
+  \doi{10.48550/arXiv.1811.04968},
+  {\href{https://arxiv.org/abs/1811.04968}{{arXiv:1811.04968}}}
+
+\bibitem[{Bock(2004)}]{bock2004magic}
+Bock R (2004) {MAGIC} gamma telescope. UCI Machine Learning Repository,
+  \doi{10.24432/C52C8B}
+
+\bibitem[{Bowles et~al.(2024)Bowles, Ahmed, and Schuld}]{bowles2024better}
+Bowles J, Ahmed S, Schuld M (2024) Better than classical? {T}he subtle art of
+  benchmarking quantum machine learning models.
+  \doi{10.48550/arXiv.2403.07059},
+  {\href{https://arxiv.org/abs/2403.07059}{{arXiv:2403.07059}}}
+
+\bibitem[{Canatar et~al.(2021)Canatar, Bordelon, and
+  Pehlevan}]{canatar2021spectral}
+Canatar A, Bordelon B, Pehlevan C (2021) Spectral bias and task-model alignment
+  explain generalization in kernel regression and infinitely wide neural
+  networks. Nature Communications 12:2914. \doi{10.1038/s41467-021-23103-1}
+
+\bibitem[{Canatar et~al.(2023)Canatar, Peters, Pehlevan, Wild, and
+  Shaydulin}]{canatar2023bandwidth}
+Canatar A, Peters E, Pehlevan C, et~al (2023) Bandwidth enables generalization
+  in quantum kernel models. Transactions on Machine Learning Research
+  \urlprefix\url{https://openreview.net/forum?id=A1N2qp4yAq},
+  {\href{https://arxiv.org/abs/2206.06686}{{arXiv:2206.06686}}}
+
+\bibitem[{Caro et~al.(2022)Caro, Huang, Cerezo, Sharma, Sornborger, Cincio, and
+  Coles}]{caro2022generalization}
+Caro MC, Huang HY, Cerezo M, et~al (2022) Generalization in quantum machine
+  learning from few training data. Nature Communications 13:4919.
+  \doi{10.1038/s41467-022-32550-3}
+
+\bibitem[{Cerezo et~al.(2021)Cerezo, Sone, Volkoff, Cincio, and
+  Coles}]{cerezo2021cost}
+Cerezo M, Sone A, Volkoff T, et~al (2021) Cost function dependent barren
+  plateaus in shallow parametrized quantum circuits. Nature Communications
+  12(1):1791. \doi{10.1038/s41467-021-21728-w}
+
+\bibitem[{Efron(1979)}]{efron1979bootstrap}
+Efron B (1979) Bootstrap methods: Another look at the jackknife. The Annals of
+  Statistics 7(1):1--26. \doi{10.1214/aos/1176344552}
+
+\bibitem[{Egginger et~al.(2024)Egginger, Sakhnenko, and
+  Lorenz}]{egginger2024hyperparameter}
+Egginger S, Sakhnenko A, Lorenz JM (2024) A hyperparameter study for quantum
+  kernel methods. Quantum Machine Intelligence 6(2):44.
+  \doi{10.1007/s42484-024-00172-1}
+
+\bibitem[{Fl{\'o}rez-Ablan et~al.(2025)Fl{\'o}rez-Ablan, Roth, and
+  Schnabel}]{florezablan2025similarity}
+Fl{\'o}rez-Ablan R, Roth M, Schnabel J (2025) On the similarity of
+  bandwidth-tuned quantum kernels and classical kernels. Quantum Science and
+  Technology 10(3):035051. \doi{10.1088/2058-9565/ade7ad},
+  {\href{https://arxiv.org/abs/2503.05602}{{arXiv:2503.05602}}}
+
+\bibitem[{Gil-Fuster et~al.(2024)Gil-Fuster, Eisert, and
+  Bravo-Prieto}]{gilfuster2024understanding}
+Gil-Fuster E, Eisert J, Bravo-Prieto C (2024) Understanding quantum machine
+  learning also requires rethinking generalization. Nature Communications
+  15:2277. \doi{10.1038/s41467-024-45882-z}
+
+\bibitem[{Goldt et~al.(2020)Goldt, M{\'e}zard, Krzakala, and
+  Zdeborov{\'a}}]{goldt2020hidden}
+Goldt S, M{\'e}zard M, Krzakala F, et~al (2020) Modeling the influence of data
+  structure on learning in neural networks: The hidden manifold model. Physical
+  Review X 10(4):041044. \doi{10.1103/PhysRevX.10.041044}
+
+\bibitem[{Havl{\'i}{\v{c}}ek et~al.(2019)Havl{\'i}{\v{c}}ek, C{\'o}rcoles,
+  Temme, Harrow, Kandala, Chow, and Gambetta}]{havlicek2019supervised}
+Havl{\'i}{\v{c}}ek V, C{\'o}rcoles AD, Temme K, et~al (2019) Supervised
+  learning with quantum-enhanced feature spaces. Nature 567(7747):209--212.
+  \doi{10.1038/s41586-019-0980-2}
+
+\bibitem[{Holm(1979)}]{holm1979simple}
+Holm S (1979) A simple sequentially rejective multiple test procedure.
+  Scandinavian Journal of Statistics 6(2):65--70.
+  \urlprefix\url{https://www.jstor.org/stable/4615733}, {JSTOR} 4615733
+
+\bibitem[{Huang et~al.(2021)Huang, Broughton, Mohseni, Babbush, Boixo, Neven,
+  and McClean}]{huang2021power}
+Huang HY, Broughton M, Mohseni M, et~al (2021) Power of data in quantum machine
+  learning. Nature Communications 12:2631. \doi{10.1038/s41467-021-22539-9}
+
+\bibitem[{Jerbi et~al.(2023)Jerbi, Fiderer, Poulsen~Nautrup, K{\"u}bler,
+  Briegel, and Dunjko}]{jerbi2023beyond}
+Jerbi S, Fiderer LJ, Poulsen~Nautrup H, et~al (2023) Quantum machine learning
+  beyond kernel methods. Nature Communications 14:517.
+  \doi{10.1038/s41467-023-36159-y}
+
+\bibitem[{Kakavand et~al.(2026)Kakavand, Strohmeyer, and
+  Schlotter}]{kakavand2026benchmarking}
+Kakavand S, Strohmeyer C, Schlotter M (2026) Benchmarking quantum kernel
+  support vector machines against classical baselines on tabular data: A
+  rigorous empirical study with hardware validation.
+  \doi{10.48550/arXiv.2604.18837}, {Preprint, submitted 20 April 2026},
+  {\href{https://arxiv.org/abs/2604.18837}{{arXiv:2604.18837}}}
+
+\bibitem[{Kamisoyama et~al.(2026)Kamisoyama, Nagano, and
+  Terashi}]{kamisoyama2026double}
+Kamisoyama K, Nagano L, Terashi K (2026) Double descent in quantum kernel ridge
+  regression. \doi{10.48550/arXiv.2604.17202}, {Preprint},
+  {\href{https://arxiv.org/abs/2604.17202v2}{{arXiv:2604.17202v2}}}
+
+\bibitem[{Kempkes et~al.(2026)Kempkes, Ijaz, Gil-Fuster, Bravo-Prieto,
+  Spiegelberg, van Nieuwenburg, and Dunjko}]{kempkes2026double}
+Kempkes M, Ijaz A, Gil-Fuster E, et~al (2026) Double descent in quantum kernel
+  methods. PRX Quantum 7(1):010312. \doi{10.1103/cn64-gs6b},
+  {\href{https://arxiv.org/abs/2501.10077}{{arXiv:2501.10077}}}
+
+\bibitem[{Kingma and Ba(2015)}]{kingma2015adam}
+Kingma DP, Ba J (2015) Adam: A method for stochastic optimization. In: 3rd
+  International Conference on Learning Representations (ICLR),
+  {\href{https://arxiv.org/abs/1412.6980}{{arXiv:1412.6980}}}
+
+\bibitem[{K{\"u}bler et~al.(2021)K{\"u}bler, Buchholz, and
+  Sch{\"o}lkopf}]{kubler2021inductive}
+K{\"u}bler JM, Buchholz S, Sch{\"o}lkopf B (2021) The inductive bias of quantum
+  kernels. In: Advances in Neural Information Processing Systems, vol~34.
+  Curran Associates, Inc., pp 12661--12673,
+  \urlprefix\url{https://proceedings.neurips.cc/paper/2021/hash/69adc1e107f7f7d035d7baf04342e1ca-Abstract.html},
+  {\href{https://arxiv.org/abs/2106.03747}{{arXiv:2106.03747}}}
+
+\bibitem[{McClean et~al.(2018)McClean, Boixo, Smelyanskiy, Babbush, and
+  Neven}]{mcclean2018barren}
+McClean JR, Boixo S, Smelyanskiy VN, et~al (2018) Barren plateaus in quantum
+  neural network training landscapes. Nature Communications 9:4812.
+  \doi{10.1038/s41467-018-07090-4}
+
+\bibitem[{{Mohammed Siraj B} et~al.(2026){Mohammed Siraj B}, Habib, and {Ruban
+  S}}]{siraj2026matched}
+{Mohammed Siraj B}, Habib G, {Ruban S} (2026) Matched but not better: An
+  equivalence-tested benchmark of quantum machine learning on six clinical
+  datasets and the {QML-Health-READY} reporting framework.
+  \doi{10.48550/arXiv.2611.05442}, {Preprint},
+  {\href{https://arxiv.org/abs/2611.05442v1}{{arXiv:2611.05442v1}}}
+
+\bibitem[{Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury
+  et~al.}]{paszke2019pytorch}
+Paszke A, Gross S, Massa F, et~al (2019) {PyTorch}: An imperative style,
+  high-performance deep learning library. In: Advances in Neural Information
+  Processing Systems, vol~32. Curran Associates, Inc., pp 8024--8035,
+  \urlprefix\url{https://proceedings.neurips.cc/paper_files/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html}
+
+\bibitem[{Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel,
+  Thirion, Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos,
+  Cournapeau, Brucher, Perrot, and Duchesnay}]{pedregosa2011scikit}
+Pedregosa F, Varoquaux G, Gramfort A, et~al (2011) Scikit-learn: Machine
+  learning in {P}ython. Journal of Machine Learning Research 12(85):2825--2830.
+  \urlprefix\url{https://jmlr.org/papers/v12/pedregosa11a.html}
+
+\bibitem[{P{\'e}rez-Salinas et~al.(2020)P{\'e}rez-Salinas, Cervera-Lierta,
+  Gil-Fuster, and Latorre}]{perezsalinas2020reuploading}
+P{\'e}rez-Salinas A, Cervera-Lierta A, Gil-Fuster E, et~al (2020) Data
+  re-uploading for a universal quantum classifier. Quantum 4:226.
+  \doi{10.22331/q-2020-02-06-226}
+
+\bibitem[{Peters and Schuld(2023)}]{peters2023generalization}
+Peters E, Schuld M (2023) Generalization despite overfitting in quantum machine
+  learning models. Quantum 7:1210. \doi{10.22331/q-2023-12-20-1210}
+
+\bibitem[{Sakhnenko et~al.(2026)Sakhnenko, Mendl, and
+  Lorenz}]{sakhnenko2026efficient}
+Sakhnenko A, Mendl CB, Lorenz JM (2026) Is data-efficient learning feasible
+  with quantum models? Quantum Machine Intelligence 8(2):123.
+  \doi{10.1007/s42484-026-00461-x}
+
+\bibitem[{Schnabel and Roth(2025)}]{schnabel2025scrutiny}
+Schnabel J, Roth M (2025) Quantum kernel methods under scrutiny: a benchmarking
+  study. Quantum Machine Intelligence 7(1):58. \doi{10.1007/s42484-025-00273-5}
+
+\bibitem[{Schuirmann(1987)}]{schuirmann1987comparison}
+Schuirmann DJ (1987) A comparison of the two one-sided tests procedure and the
+  power approach for assessing the equivalence of average bioavailability.
+  Journal of Pharmacokinetics and Biopharmaceutics 15(6):657--680.
+  \doi{10.1007/BF01068419}
+
+\bibitem[{Schuld(2021)}]{schuld2021kernel}
+Schuld M (2021) Supervised quantum machine learning models are kernel methods.
+  \doi{10.48550/arXiv.2101.11020},
+  {\href{https://arxiv.org/abs/2101.11020}{{arXiv:2101.11020}}}
+
+\bibitem[{Schuld et~al.(2021)Schuld, Sweke, and Meyer}]{schuld2021effect}
+Schuld M, Sweke R, Meyer JJ (2021) Effect of data encoding on the expressive
+  power of variational quantum-machine-learning models. Physical Review A
+  103(3):032430. \doi{10.1103/PhysRevA.103.032430}
+
+\bibitem[{Shaydulin and Wild(2022)}]{shaydulin2022importance}
+Shaydulin R, Wild SM (2022) Importance of kernel bandwidth in quantum machine
+  learning. Physical Review A 106(4):042407. \doi{10.1103/PhysRevA.106.042407}
+
+\bibitem[{Simon et~al.(2023)Simon, Dickens, Karkada, and
+  DeWeese}]{simon2023eigenlearning}
+Simon JB, Dickens M, Karkada D, et~al (2023) The eigenlearning framework: A
+  conservation law perspective on kernel ridge regression and wide neural
+  networks. Transactions on Machine Learning Research
+  \urlprefix\url{https://openreview.net/forum?id=FDbQGCAViI},
+  {\href{https://arxiv.org/abs/2110.03922}{{arXiv:2110.03922}}}
+
+\bibitem[{Slattery et~al.(2023)Slattery, Shaydulin, Chakrabarti, Pistoia,
+  Khairy, and Wild}]{slattery2023numerical}
+Slattery L, Shaydulin R, Chakrabarti S, et~al (2023) Numerical evidence against
+  advantage with quantum fidelity kernels on classical data. Physical Review A
+  107(6):062417. \doi{10.1103/PhysRevA.107.062417}
+
+\bibitem[{Thanasilp et~al.(2024)Thanasilp, Wang, Cerezo, and
+  Holmes}]{thanasilp2024exponential}
+Thanasilp S, Wang S, Cerezo M, et~al (2024) Exponential concentration in
+  quantum kernel methods. Nature Communications 15:5200.
+  \doi{10.1038/s41467-024-49287-w}
+
+\bibitem[{Wang et~al.(2021)Wang, Du, Luo, and Tao}]{wang2021towards}
+Wang X, Du Y, Luo Y, et~al (2021) Towards understanding the power of quantum
+  kernels in the {NISQ} era. Quantum 5:531. \doi{10.22331/q-2021-08-30-531}
+
+\bibitem[{Wilcoxon(1945)}]{wilcoxon1945individual}
+Wilcoxon F (1945) Individual comparisons by ranking methods. Biometrics
+  Bulletin 1(6):80--83. \doi{10.2307/3001968}
+
+\bibitem[{{Xanadu}(2025)}]{qmlbenchmarks}
+{Xanadu} (2025) qml-benchmarks: tools for benchmarking quantum machine learning
+  models.
+  \urlprefix\url{https://github.com/XanaduAI/qml-benchmarks/commit/95e5a07e8e9e75ba7e24e67fb32b030112a1309a},
+  software, commit 95e5a07
+
+\end{thebibliography}
