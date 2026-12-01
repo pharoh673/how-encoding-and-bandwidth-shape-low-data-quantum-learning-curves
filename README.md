@@ -2,12 +2,6 @@
 
 [Reproduce the results](https://github.com/pharoh673/how-encoding-and-bandwidth-shape-low-data-quantum-learning-curves/blob/a12680457beb60b4b4bbe2912e6ab2eb2ce3e9c6/reproduce/README.md) · [Preregistration records](preregistration/README.md)
 
-## Manuscript 8.5
-
-[QMI manuscript](manuscript/qmi/main_8.5_QMI.pdf) · [Online Resource 1](manuscript/qmi/ESM_1.pdf) · [LaTeX ZIP for QMI](manuscript/qmi/main_8.5_QMI_LaTeX.zip)
-
-Run `python reproduce/build_manuscripts.py` to rebuild both manuscript layouts and their companions. The [QMI file map](manuscript/qmi/README.md) gives the upload roles, and the [local reproduction guide](reproduce/README.md) covers the data and code.
-
 ## Abstract
 
 Can quantum classifiers learn from fewer labels than classical models? Fixed-size
