@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: Cite the paper and identify the version of the reproduction package you used.
-title: Reproduction package for Feature-map dependence of low-data learning curves in quantum classifiers
+title: How encoding and bandwidth shape low-data quantum learning curves
 type: software
-version: main_7.8
+repository-code: https://github.com/pharoh673/how-encoding-and-bandwidth-shape-low-data-quantum-learning-curves
 authors:
   - family-names: Amanolahi
     given-names: Farhad
@@ -12,7 +12,7 @@ authors:
     given-names: Hakimeh
 preferred-citation:
   type: article
-  title: "Feature-map dependence of low-data learning curves in quantum classifiers: a preregistered benchmark of kernel and variational models"
+  title: How encoding and bandwidth shape low-data quantum learning curves
   authors:
     - family-names: Amanolahi
       given-names: Farhad

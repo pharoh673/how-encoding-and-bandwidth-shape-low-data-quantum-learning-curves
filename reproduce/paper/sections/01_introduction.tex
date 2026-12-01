@@ -25,7 +25,7 @@ Widening the original grid retains the control's generating bandwidth while addi
 
 These comparisons address different sources of variation. The paired subsets test what changes as labels accumulate on a fixed task. Redrawing the synthetic generator tests whether an ordering persists across task instances. The named classical comparison pairs each efficiently computable angle kernel with an RBF learner using the same loss; selecting the strongest observed classical model asks a separate question about competitiveness. Throughout, a test-AUC difference at one size and an AULC difference across a training range describe different aspects of a learning curve.
 
-\noindent\begin{minipage}{\columnwidth}
+\noindent
 \textbf{RQ1.} How do test performance and train--test gaps change as labelled training size grows?
 \textbf{RQ2.} How do kernel and variational learners compare under the tested encodings, tuning grids and circuit configurations?
 \textbf{RQ3.} How do the quantum models compare with tuned classical baselines across training sizes?
@@ -36,4 +36,3 @@ These comparisons address different sources of variation. The paired subsets tes
 \item \textbf{RQ2.} Both alternative kernel grids narrowed the ordinary-panel ZZ--Angle contrasts in both kernel families (post hoc). On the four-qubit control, registered width matching excluded the generating scale (Tables~\ref{tab:levels} and~\ref{tab:contrastgrid}). Under the original VQC protocol, the one-layer readout was exactly blind to the first input (Appendix~\ref{app:physics}).
 \item \textbf{RQ3.} The angle kernels met the registered Holm-adjusted shifted signed-rank equivalence criterion against their named RBF counterparts in 14 of 16 comparisons at a margin of 0.01 AULC. The post hoc median-tail criterion gave 13 of 16 (Table~\ref{tab:named}). The few post hoc ordinary-panel per-size leads were small and conditional on the test-selected classical comparator; the four-qubit control showed larger curve-wide leads (Sec.~\ref{sec:rq3}, Fig.~\ref{fig:classical}). % M5.angle_vs_rbf.count0.01 DES.M5.family.angle_vs_rbf DES.tost_margin PH.eqtail.M5.rbf.count DES.M5.family.angle_vs_rbf
 \end{itemize}
-\end{minipage}

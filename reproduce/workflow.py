@@ -20,7 +20,7 @@ DESIGN = ("configs/tier1.yaml", "configs/robustness_bandwidth.yaml", *(
     ("r2", "r3_s100", "r3_s1000", "r3_s10000", "r4", "r5_k1", "r5_k2", "r6")
 ))
 STRICT = "audit/phase3_preprocessing_sensitivity_2026-11-10"
-PAPER = ("main_7", "main_7_supplement")
+PAPER = ("article", "supplement")
 LIMITS = dict(OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", OMP_NUM_THREADS="1",
               NUMEXPR_NUM_THREADS="1", SOURCE_DATE_EPOCH="1794700800", FORCE_SOURCE_DATE="1",
               MPLBACKEND="Agg")

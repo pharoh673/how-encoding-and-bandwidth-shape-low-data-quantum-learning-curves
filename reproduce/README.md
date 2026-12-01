@@ -1,6 +1,6 @@
 # Reproduce the paper
 
-This workflow targets the article revision `main_7.8` and its companion supplement. Run the commands from the repository root.
+This workflow builds [How encoding and bandwidth shape low-data quantum learning curves](../manuscript/article.pdf) and its [companion supplement](../manuscript/supplement.pdf). Run the commands from the repository root.
 
 ## Install
 
@@ -39,9 +39,9 @@ Outputs go under `reproduction-output/<mode>/` by default.
 
 - `consolidated-runs.parquet` has one row per analysed grid key and identifies its experiment. It retains the original low-training-AUC flag. Missing keys, duplicate keys, and nonfinite test results fail validation.
 - `run/results/` contains fresh per-run parts, the individual experiment Parquets and analysis tables in full mode. `fixed-hyperparameter-runs.parquet` combines the fresh H2 fits. `supplement/` contains the strict-preprocessing contrasts, MAGIC training-class-proportion diagnostic, and control and equivalence checks. The post hoc preprocessing fit grids use the key sets behind the published tables, including the observed subset of the compute-capped classical extension.
-- `numeric-evidence/` holds the regenerated number bank and the figure and table data. `data-figures/` contains regenerated plots. `paper/` uses the included final artwork for typesetting the article and supplement. The original job names preserve the cross-document links.
+- `numeric-evidence/` holds the regenerated number bank and the figure and table data. `data-figures/` contains regenerated plots. `paper/` uses the included final artwork for typesetting the article and supplement. The outputs are `article.pdf` and `supplement.pdf`.
 - `report.json` records per-experiment counts and output hashes. Full mode compares coverage, configurations, data fingerprints and test AUC against the archive. Dataset regeneration compares labels and split indices exactly and floating-point arrays with tolerance. Model fits use the checksummed arrays to hold the tasks fixed. The paper checks compare the printed primary results and the specified supplementary decisions. PDF byte agreement is reported separately because the TeX and font environment can affect the build.
 
-The `reference/manifest.json` lists the frozen inputs. Listed text files are hashed with LF line endings, and benchmark data and binary artifacts are hashed as stored. `code_and_data_availability.tex` contains the draft statement for the future release.
+The `reference/manifest.json` lists the frozen inputs. Listed text files are hashed with LF line endings, and benchmark data and binary artifacts are hashed as stored.
 
-Saved-result replay was verified on Windows and Ubuntu 24.04. Both builds resolved all 73 companion-document links and passed the numeric provenance checks. Fresh-fit validation on Windows CPU covered the smoke grid, the balanced and natural-proportion MAGIC fits, and representative training-subset preprocessing fits. The complete fresh benchmark run remains to be verified.
+See [release checks](VALIDATION.md) for the tested environments, companion-document links, and numeric provenance checks. Fresh-fit validation on Windows CPU covered the smoke grid, the balanced and natural-proportion MAGIC fits, and representative training-subset preprocessing fits. The complete fresh benchmark run remains to be verified.

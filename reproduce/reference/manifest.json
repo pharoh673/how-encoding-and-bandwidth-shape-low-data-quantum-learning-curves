@@ -1,7 +1,7 @@
 {
   "archived_paper_sha256": {
-    "main_7": "2994be8259d3c2d5d48be2af209c54f57a0e278038908e8007bddc01a2fc6db4",
-    "main_7_supplement": "9a6ce574a08d590fac15a9ba12f3ebc75d85d18c5937887f10cc2d1a08a6c834"
+    "article": "8d571d3ba1a25be40d226949034b3da374e757889a2d77c52ace9ca781161f11",
+    "supplement": "ece2833193b7a29f0abcc5c05397ee9182888a90f0cfe977d011fed8e8a527cb"
   },
   "benchmark_source_commit": "54da5d6",
   "files": {
@@ -223,12 +223,13 @@
     "reproduce/paper/appendices/E_light_cone.tex": "3f59f24aff50966eaaf5280ea0f69e10e01f7833ef21d31968b3157d1bd519ba",
     "reproduce/paper/appendices/G_compute.tex": "4a663c581152044372b4c19e743bb8178a8eb776b1307d01002a6bfab916988e",
     "reproduce/paper/appendices/H_diagnostics.tex": "9fc296974b95874d2dc9742c959aca3177126a923c8bd1ab1def7eb3266ceec6",
-    "reproduce/paper/appendices/I_reproducibility.tex": "7b63135421b91f5bb6322565063bd7f019bed5729ab359a2cdda1d4df373818a",
+    "reproduce/paper/appendices/I_reproducibility.tex": "96b9f5939851ee854e5d3d99de24d2e2b9e66466d5fef8789de44eaffc3820bd",
     "reproduce/paper/appendices/J_expectations.tex": "f91f4fe1ab0bba87d0fc167da9a2c16d0d954f3c2ffbe80ab8a177c152648794",
     "reproduce/paper/appendices/K_finite_shots.tex": "1786455c8a9b25d055a4c702f9b546703c213ae567d1c06d03d1b27bbb9480cc",
     "reproduce/paper/appendices/L_instances.tex": "cbe7c4900854eeaba905a1c642a81f6e29833412f679442d9c0dfd3d745842b5",
     "reproduce/paper/appendices/M_preprocessing.tex": "e9745bbf9defc4ff5c0280f59038669e1ad713d48d4a696d4970fa96bd742a4c",
     "reproduce/paper/appendices/N_equivalence_sensitivity.tex": "28b946a12e4b072fa3d4ca6469c580c772797b67dbc48e493c6fc6cb86a5e44f",
+    "reproduce/paper/article.tex": "5680fd80e2331508d92939bb13076ad82926efc0797b251de185b027bb712315",
     "reproduce/paper/figures/appendix_classical_contrasts.pdf": "b512eef9d4f5eab82b46b5b550670f89254856515dafce7b5fe37beaee810b28",
     "reproduce/paper/figures/appendix_curves_kernels.pdf": "31710df57530cc6f4cb872e6d0249fac6d89ecff8765265476c3fd7172e12d6c",
     "reproduce/paper/figures/appendix_curves_other.pdf": "dfa0adb5a81cfb60cedacf5514b46aed3306ca95dc9e7d1bd7682688ed4847b1",
@@ -242,20 +243,19 @@
     "reproduce/paper/figures/learning_curves_gaps_companion.pdf": "726daa07dc2afacde91ac4c57b9f76a40ef491f7be338aeb700917af11567171",
     "reproduce/paper/figures/quantum_vs_best_classical.pdf": "d335d651755df539c4ed799f31dc6295bbae0ce3f6ae7d2878c93120149daf81",
     "reproduce/paper/figures/scaling_with_qubits.pdf": "4cf1a6084e3858039e4b67b4d53030f3d620953bfc6a72b308b2de6995d021f9",
-    "reproduce/paper/main_7.tex": "ca4d982d6115c577f56647834012861c986db6e470c3030909a241b916434652",
-    "reproduce/paper/main_7_supplement.tex": "05a258a6dd5276f66acbe78c6bccaac738050194f8b4986a491e9b3d52f13a06",
     "reproduce/paper/quantum.bst": "a4639fb11246e5715a51b443a39b6e71842d3256a0ac36cd6c7926317cd3bfe2",
     "reproduce/paper/quantumarticle.cls": "3559fdcf5c7d0a3194d80bb5a7b1e9051643ef875f74087b8892a2f691f7b41d",
     "reproduce/paper/references.bib": "a4c2b9036abf5ad96f27ba1f816f1c7ab15cc24d0a234825c8bdbe09921973fe",
-    "reproduce/paper/sections/01_introduction.tex": "27b0b7ce693e1537b6d95e156d8c5ac3b48a47932585ba9e7f6da8816341a45e",
-    "reproduce/paper/sections/03_setup.tex": "938368113252e9d7bc211c8daf33350917d1bb14cf34ce279b91a31e1823b863",
+    "reproduce/paper/sections/01_introduction.tex": "06f1472d5734bdf3773f55f6fddbde32966122d146420a2ea6766eb8b8bdfd5b",
+    "reproduce/paper/sections/03_setup.tex": "2f683d3e1316c8593e90a532f429bde77372739d0c15013c08546f0a9bc71d7f",
     "reproduce/paper/sections/04_1_rq1.tex": "0357a72b28841af75a7339c6689ab045840cf0c0dccea4eaf23b92aad0363e7c",
     "reproduce/paper/sections/04_2_rq2.tex": "8a2bb2a075c16669ff656da61fca78226d8a8887108e24e82bd0747e7b43bda3",
     "reproduce/paper/sections/04_4_robustness.tex": "66eaa5970135e76af35cc5c368b477c5b48d861645407f95fb73c3f5262d8ab5",
     "reproduce/paper/sections/04_depth.tex": "23c0d966d7bec91e8b5a7951a0e5f9bdff3c359a80604ee0b1e6328d4c1e64b0",
     "reproduce/paper/sections/09_conclusion.tex": "43d36b6fa56d0096eecf7b1c0d01134c3ed29c220735214346c1b23c171cbbbe",
-    "reproduce/paper/sections/10_statements.tex": "27def0642b11a83b31423e3428db7682023926900982d7a64a4e3310090b0ab9",
+    "reproduce/paper/sections/10_statements.tex": "7d000807c2cdd70219212aae157e146613683749f68309c25af3d85e0be3d4e2",
     "reproduce/paper/sections/technical.tex": "d9fae589be5436c30a5ee563dee50e09190a0323b4d7107cd68481fa8b3abb27",
+    "reproduce/paper/supplement.tex": "6f175206837035822ace9ffa0da474406627fdc5ffb1517538e648d2889d0e0a",
     "reproduce/reference/banks/number_bank_magic_prior.csv": "bfa322e979d23d7c090347b7459c36f1b86e2f411e1a1d4cae1a8678f16b2691",
     "reproduce/reference/banks/number_bank_phase10_diagnostics_addendum.csv": "bd8f40213911365db7796e5601bf68013defa19b11fd2e5c6249e89335591695",
     "reproduce/reference/banks/number_bank_phase10_m4_addendum.csv": "c150c2f1366020eb20743dd35a920f5558f50733f7a59042577475d0d0167d27",
@@ -431,9 +431,8 @@
     "reproduce/paper/appendices/L_instances.tex",
     "reproduce/paper/appendices/M_preprocessing.tex",
     "reproduce/paper/appendices/N_equivalence_sensitivity.tex",
+    "reproduce/paper/article.tex",
     "reproduce/paper/figures/architecture.tex",
-    "reproduce/paper/main_7.tex",
-    "reproduce/paper/main_7_supplement.tex",
     "reproduce/paper/quantum.bst",
     "reproduce/paper/quantumarticle.cls",
     "reproduce/paper/references.bib",
@@ -446,6 +445,7 @@
     "reproduce/paper/sections/09_conclusion.tex",
     "reproduce/paper/sections/10_statements.tex",
     "reproduce/paper/sections/technical.tex",
+    "reproduce/paper/supplement.tex",
     "reproduce/reference/banks/number_bank_magic_prior.csv",
     "reproduce/reference/banks/number_bank_phase10_diagnostics_addendum.csv",
     "reproduce/reference/banks/number_bank_phase10_m4_addendum.csv",
@@ -561,5 +561,5 @@
     "results/timing/full_run_estimate.csv",
     "results/timing/timing.csv"
   ],
-  "paper": "main_7.8"
+  "paper": "How encoding and bandwidth shape low-data quantum learning curves"
 }

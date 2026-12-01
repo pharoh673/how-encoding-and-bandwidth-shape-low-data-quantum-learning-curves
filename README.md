@@ -1,34 +1,31 @@
-# Feature-map dependence of low-data learning curves in quantum classifiers
+# How encoding and bandwidth shape low-data quantum learning curves
 
-Reproduction package for article revision **main_7.8** and its supplement.
-
-[Article](manuscript/main_7.pdf) · [Supplement](manuscript/main_7_supplement.pdf) · [Reproduce the results](reproduce/README.md) · [Preregistration records](preregistration/README.md)
+[Article](manuscript/article.pdf) · [Supplement](manuscript/supplement.pdf) · [Reproduce the results](reproduce/README.md) · [Preregistration records](preregistration/README.md)
 
 ## Abstract
 
-How do quantum classifiers learn as labelled examples accumulate? In
-preregistered noiseless simulations, we compared quantum kernels,
-variational circuits and five tuned classical baselines on Hidden Manifold,
-Two Curves, MAGIC telescope events and a circuit-labelled control. The
-benchmark pairs runs across 25 seeds at four and eight qubits, with 8 to
-1,024 labelled examples. Eight-qubit variational circuits ran through 512
-examples.
-
-On the ordinary tasks, quantum models showed no consistent low-data
-advantage over the test-selected classical comparators. The registered
-equivalence comparison between angle kernels and their named tuned RBF
-counterparts passed in 10 of 12 ordinary-task comparisons at a 0.01 AULC
-margin. Four-qubit Two Curves favoured RBF. Post hoc, both alternative
-grids narrowed the absolute ZZ–Angle AULC difference in both kernel
-families. All ten Holm-significant variational-circuit wins in the
-preregistered small-sample comparison were against the ZZ kernel SVM.
-
-On the four-qubit circuit-labelled control, the ZZ kernel SVM reached
-median AULCs of 0.871 on the primary grid and 0.510 on the width-matched
-grid, which omitted the generating bandwidth. The primary-grid score
-was 0.538 at eight qubits. For the tested circuit order, the one-layer
-single-qubit readout is exactly insensitive to the first input, which
-complicates interpretation of the depth gain on four-qubit Two Curves.
+Can quantum classifiers learn from fewer labels than classical models? Fixed-size
+benchmarks can miss early leads. Preregistered noiseless simulations paired quantum
+support-vector machines (QSVMs), ridge regressors and variational quantum circuits (VQCs)
+using angle or entangling ZZ encodings with five tuned classical baselines. Across 25
+seeds, four- and eight-qubit models received 8–1,024 labels (eight-qubit VQCs stopped at
+512). Ordinary tasks comprised Hidden Manifold, Two Curves and simulated MAGIC (Major
+Atmospheric Gamma Imaging Cherenkov) events. A ZZ-encoded circuit generated control
+labels. In registered tests, angle kernels were equivalent to tuned radial-basis-function
+(RBF) kernels within 0.01 in area under the learning curve (AULC) in 10 of 12 ordinary
+comparisons. Four-qubit Two Curves favoured RBF. Eight-qubit ZZ kernels retained large
+train–test gaps on MAGIC at 1,024 labels (preregistered). Post hoc, ZZ trailed angle
+across ordinary panels on the preregistered grid, and both alternative grids narrowed the
+gap. At 8–64 labels, QSVMs failed preregistered expectations to match or exceed VQC
+performance. All ten Holm-significant VQC wins came against QSVM-ZZ, none against
+QSVM-Angle. The one-layer readout excluded the first input (post hoc derivation),
+complicating the Two Curves depth comparison. On the four-qubit control, paired median
+AULC leads over test-selected boosted trees were +0.358 for QSVM-ZZ (preregistered) and
++0.261 for the four-layer ZZ VQC (registered). QSVM-ZZ median AULC reached 0.871 when
+tuning included the label-generating scale. Registered width matching, chosen after the
+main results, excluded that scale, yielding 0.510. Ordinary tasks showed no consistent
+few-label advantage. A lead’s interpretation depends on training size, baseline and
+searched bandwidths.
 
 ## Figures
 

@@ -4,8 +4,7 @@
 \section{Reproducibility}\label{app:repro}
 
 \paragraph{Repository.} The project repository contains the code, configurations, preregistration, decision
-log, run records and analysis outputs. See Code and data availability for the pending public repository
-and archive details. The results in this paper are those at commit 54da5d6 (2026-10-28). Table~\ref{tab:commits} lists the recorded repository sequence of registration, runs and analysis. The dates are Git dates. % date:2026-10-28
+log, run records and analysis outputs. The article's Code and data availability statement identifies the private reproduction repository. The results in this paper are those at commit 54da5d6 (2026-10-28). Table~\ref{tab:commits} lists the recorded repository sequence of registration, runs and analysis. The dates are Git dates. % date:2026-10-28
 
 \begin{table}[tbp]
 \centering
@@ -36,12 +35,12 @@ workstation (CPU workers and one GPU process) with Python 3.12.0; the first set 
 container with Python 3.12.3 and the same pinned packages (CPU build of PyTorch). % DES.audit.python.linux
 The packages are numpy 2.3.5, SciPy 1.16.3, scikit-learn 1.8.0, pandas 2.3.3, PyTorch 2.10.0 % ver:2.3.5 ver:1.16.3 ver:1.8.0 ver:2.3.3 ver:2.10.0
 (\texttt{+cu128} on the workstation) and PennyLane 0.43.2 (\texttt{default.qubit}; \texttt{lightning.qubit} 0.43.0 only as % ver:+cu128 ver:0.43.2 ver:0.43.0
-a cross-check); the full list is \texttt{requirements.txt}, frozen in commit 5deacd3 and unchanged since. Every
+a cross-check); the historical freeze is preserved at \path{preregistration/5deacd3/requirements.txt}. Every
 run record stores the package versions, the platform, the git commit and the configuration hash.
-The audit environment used Python 3.12.12 with the pinned packages. Of 149 tests, 148 pass. % DES.audit.python.audit DES.audit.tests.total DES.audit.tests.passed
+The historical audit environment used Python 3.12.12 with the pinned packages. Of 149 tests, 148 passed in that audit. % DES.audit.python.audit DES.audit.tests.total DES.audit.tests.passed
 The failing scheduler test is \path{tests/test_scheduler.py::test_hybrid_cpu_and_gpu_role_share_the_grid_exactly_once}.
 The test sets the subprocess's \texttt{PYTHONPATH} to the source directory, which hides PennyLane in the audit environment.
-This is a test-harness failure.
+This was a test-harness failure. In the later release validation on Windows, 148 tests passed and one CUDA-only test was skipped. % cfg:148@reproduce/VALIDATION.md
 
 \paragraph{Seeds and configuration hashes.} Every random stream is a NumPy seed sequence of the base seed
 20261016 and the run's coordinates; the bootstrap uses seed 2026. Each experiment has one configuration hash, % DES.base_seed DES.bootstrap_seed
@@ -80,18 +79,17 @@ single-threaded linear algebra and are bit-identical when rebuilt on the same ma
 entries differ in the last bit, so every analysis loads the committed, checksummed processed data, and one test
 that asks for bitwise equality of regenerated data passes on the workstation and fails on Linux.
 
-\paragraph{Reproducing the numbers.} The evidence bundle contains the tables and scripts intended for the release described in the code and data availability statement.
+\paragraph{Reproducing the numbers.} The reproduction repository contains the tables and scripts described in the code and data availability statement.
 In that bundle, \texttt{extract\_numbers.py} extracts the main
 values from the saved runs and records their source file, commit and query in \texttt{number\_bank.csv}.
 The script \path{manuscript/tools/make_figures_v2.py} regenerates the manuscript figures from the bundle's tables. % ref:2
 The source comments identify the bank or addendum entries for the reported results.
 
-\paragraph{Reproducing the runs.} \texttt{README.md} gives the steps in Windows PowerShell. The launchers
-\texttt{scripts/run\_stage6.ps1} (main experiment), \texttt{scripts/run\_followups.ps1} (first set of follow-ups)
-and \texttt{scripts/run\_r39.ps1} (second set) check the commit before they start and skip finished runs when
-restarted; each finished run is one part file of a parquet dataset plus one JSON record with its configuration,
-the cross-validation AUC of every configuration, its out-of-fold scores and its loss curves.
+\paragraph{Reproducing the runs.} From the repository root, use a clean 64-bit Python 3.12 environment. For saved-results replay, install the dependencies with \texttt{python -m pip install -r} \path{requirements-replay.txt} and run \texttt{python reproduce/run.py quick}. With the TeX tools and fonts listed in the reviewer guide, this regenerates the numerical evidence and data figures and rebuilds the archived article and supplement using their final artwork. % cfg:64@reproduce/README.md ver:3.12
 
+For a fresh fit, install the root \path{requirements.txt} and run \texttt{python reproduce/run.py full}. The workflow writes outputs and checkpoints to a separate working directory. Repeating the same command resumes the run. The PowerShell launchers document the original execution.
+
+Saved-results replay was validated on Windows and Ubuntu. Each replay consolidated 75,775 archived grid runs. All 24 Windows CPU smoke fits matched the archived test AUCs. Fresh-fit checks also covered selected supplementary diagnostics. The full dry run enumerated the expected grid; the complete fresh refit remains unverified. % cfg:75,775@reproduce/VALIDATION.md cfg:24@reproduce/VALIDATION.md
 \paragraph{Licences and data sources.} \placeholder{Code and results licence details pending}. The Hidden
 Manifold and Two Curves generators are vendored from qml-benchmarks~\cite{qmlbenchmarks} (Apache-2.0, % ver:2.0
 unmodified); MAGIC is taken from the UCI Machine Learning Repository~\cite{bock2004magic}.

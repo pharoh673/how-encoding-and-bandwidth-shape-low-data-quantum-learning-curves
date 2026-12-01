@@ -1,7 +1,7 @@
 \section{Materials and Methods}\label{sec:setup}
 \subsection{Data and access to features}\label{sec:data}
 Each dataset at one qubit count defines a panel. Hidden Manifold and Two Curves each use one generator call per original panel~\cite{goldt2020hidden,qmlbenchmarks,bowles2024better}. MAGIC comprises simulated Cherenkov telescope events~\cite{bock2004magic}. The held-out test rows are disjoint from the training pool. Synthetic pools and test sets are balanced; MAGIC retains its natural proportions in the pool and test set and uses balanced training subsets in the main benchmark. The supplement gives generator settings and seed identities in Table~\ref{ext-tab:datafull}.
-\begin{table}[tbp]\centering
+\begin{table}[b]\centering
 \caption{Dataset roles and features supplied to the models. The same preprocessing is used for all learners on a panel.}\label{tab:datasets}
 \begin{tabularx}{\columnwidth}{@{}l Y@{}}\toprule
 Dataset & Source of labels and feature preparation\\\midrule

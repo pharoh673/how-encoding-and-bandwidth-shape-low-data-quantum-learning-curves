@@ -2,7 +2,7 @@
 """Check every number in the manuscript against the number bank (stdlib only).
 
 The reproduction runner checks the article and supplement in the build copy.
-Default files: main_7.tex, main_7_supplement.tex, sections/*.tex, appendices/*.tex.
+Default files: article.tex, supplement.tex, sections/*.tex, appendices/*.tex.
 
 Convention (see the header of main.tex): a number in the text is followed, on the same source line, by a
 comment whose tokens name its source, in the order the numbers appear:
@@ -153,7 +153,7 @@ def residual_numbers(text: str):
 
 def main(argv):
     os.chdir(MS)
-    files = argv or (["main_7.tex", "main_7_supplement.tex"] + sorted(glob.glob("sections/*.tex"))
+    files = argv or (["article.tex", "supplement.tex"] + sorted(glob.glob("sections/*.tex"))
                      + sorted(glob.glob("appendices/*.tex")))
     bank = load_bank()
     bib = open(BIB, encoding="utf-8").read()

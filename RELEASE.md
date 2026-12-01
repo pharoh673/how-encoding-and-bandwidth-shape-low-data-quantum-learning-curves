@@ -10,10 +10,7 @@
 | `manuscript/`, `reproduce/paper/` | The reference PDFs, final editable sources and figure inputs, and the data-figure generator named by the supplement. |
 | `reproduce/`, `requirements*.txt` | Independent replay and refit entry points, a notebook, and dependencies. |
 
-The article PDF is called `main_7.pdf` in the package so the supplement's
-existing cross-document links work. Its bytes are those of revision
-`main_7.8`. The final scientific text, tables, figures, and reference PDFs
-remain as archived.
+The article and companion supplement are in `manuscript/`. Their PDF cross-links use the filenames in this repository. The accompanying LaTeX source uses the same filenames.
 
 The numeric code reads the consolidated archived run files and the selected
 post hoc records. It regenerates the primary number bank and figure data.
@@ -39,8 +36,7 @@ No separate time of registration is asserted by packaging this snapshot.
 The [release manifest](RELEASE_MANIFEST.json) lists every distributed file
 and its raw SHA-256, with the manifest itself excluded from its list. The
 TeX sources preserve the archived wording, including publication fields
-pending author completion. The availability text under `reproduce/` is a
-separate draft for that editorial step.
+pending author completion.
 
 The supplement cites the [original frozen environment](preregistration/5deacd3/requirements.txt).
 It is evidence of the recorded environment. The top-level requirements files
