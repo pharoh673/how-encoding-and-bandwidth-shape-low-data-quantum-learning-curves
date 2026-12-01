@@ -56,8 +56,6 @@ refit. Both write their outputs to a separate work directory.
 
 [Preregistration](PREREGISTRATION.md) · [Decision log](DECISIONS.md) · [Data and results](results/) · [Compute environment](reproduce/ENVIRONMENT.md) · [Release checks](reproduce/VALIDATION.md) · [File inventory](RELEASE_MANIFEST.json)
 
-## Contact
+## Contributors
 
-Repository maintainer and contact for code and reproduction questions
-
-Farhad Amanolahi, [farhadamaniphysics@gmail.com](mailto:farhadamaniphysics@gmail.com)
+[Farhad Amanolahi](https://github.com/pharoh673) maintains the repository and handles code and reproduction questions. Contact [farhadamaniphysics@gmail.com](mailto:farhadamaniphysics@gmail.com)

@@ -29,8 +29,8 @@
       "sha256": "f080414e7cb695cd3d8bd8d81d95d770fada143b06e5dbbd134ecf4a254eb923"
     },
     "README.md": {
-      "bytes": 3648,
-      "sha256": "89326bf6ac5d8d6e4f4844ff14699b6a48ae220ce5da6dd077ac45046e1fd4cf"
+      "bytes": 3691,
+      "sha256": "610a8cd295c8843c5454cc09edc6367a0d0dee5dcd85c0a657a1904a22addd9c"
     },
     "RELEASE.md": {
       "bytes": 2955,
@@ -1129,8 +1129,8 @@
       "sha256": "e5983179a4b006a058c01490dafc895353ba90efa619ff7c21065711bf06efce"
     },
     "reproduce/paper/article.tex": {
-      "bytes": 5736,
-      "sha256": "5680fd80e2331508d92939bb13076ad82926efc0797b251de185b027bb712315"
+      "bytes": 5743,
+      "sha256": "70f0fe960badb7f4a9e9710418c7937b72199083b9422789ef4addc5922e2fcb"
     },
     "reproduce/paper/figures/appendix_classical_contrasts.pdf": {
       "bytes": 25140,
@@ -1298,7 +1298,7 @@
     },
     "reproduce/reference/manifest.json": {
       "bytes": 56164,
-      "sha256": "a15bf5efa8d20b988a79638532a862df286a80a40ed5984393b5c84910d5a036"
+      "sha256": "d5bfcbc2331bb7dcfc68076a765a9c5bcab51346f5d9c28cd6f8f0aede637ade"
     },
     "reproduce/reproduce.ipynb": {
       "bytes": 1831,
