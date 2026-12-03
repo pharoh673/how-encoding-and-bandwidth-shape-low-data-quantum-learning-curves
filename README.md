@@ -2,6 +2,9 @@
 
 [Reproduce the results](https://github.com/pharoh673/how-encoding-and-bandwidth-shape-low-data-quantum-learning-curves/blob/a12680457beb60b4b4bbe2912e6ab2eb2ce3e9c6/reproduce/README.md) · [Preregistration records](preregistration/README.md)
 
+### Message from the Project Author : i have tested the Reproduction files on 3 different devices, if you had any problem contact me , the email is at bottom of this page
+This project took a piece of my soul , hope you like it.
+
 ## Abstract
 
 Can quantum classifiers learn from fewer labels than classical models? Fixed-size
